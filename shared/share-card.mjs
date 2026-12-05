@@ -83,7 +83,7 @@ export function composeShareCard({ document, image, title, url, qrcode }) {
   context.fillText(clippedText(context, title || 'AI Demo', layout.textMaxWidth), layout.textX, layout.textY);
   context.fillStyle = '#53666f';
   context.font = '14px system-ui, "Microsoft YaHei", sans-serif';
-  context.fillText('扫码打开当前预览 · AI Demo', layout.textX, layout.textY + 26);
+  context.fillText('QR로 현재 미리보기 열기 · AI Demo', layout.textX, layout.textY + 26);
   if (layout.beside) {
     context.font = '12px system-ui, sans-serif';
     context.fillText(clippedText(context, currentUrl, layout.textMaxWidth), layout.textX, layout.textY + 50);

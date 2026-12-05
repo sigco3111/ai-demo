@@ -7,7 +7,7 @@ export function renderSiteVisitTotal({ document, stats }) {
   if (!value) return false;
   value.textContent = formatter.format(stats.sitePv);
   value.dataset.state = 'live';
-  link?.setAttribute('aria-label', `项目统计：全站累计访问 ${formatter.format(stats.sitePv)} 次`);
+  link?.setAttribute('aria-label', `프로젝트 통계: 전체 누적 방문 ${formatter.format(stats.sitePv)}회`);
   return true;
 }
 

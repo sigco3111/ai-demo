@@ -18,26 +18,26 @@
   const backToTopBtn = document.getElementById('back-to-top');
 
   const CATEGORIES = [
-    { id: 'all', label: '全部项目', match: () => true },
+    { id: 'all', label: '전체 프로젝트', match: () => true },
     {
       id: 'arch',
-      label: '建筑与古建',
-      match: (txt) => /(教堂|祈年殿|圣家堂|古建筑|哥特式|建筑|三坊七巷|校园|栖居|3d home|天空岛|霓虹)/.test(txt),
+      label: '건축과 고건축',
+      match: (txt) => /(教堂|祈年殿|圣家堂|古建筑|哥特式|建筑|三坊七巷|校园|栖居|3d home|天空岛|霓虹|성당|성가족|기년전|고건축|고딕|건축|싼팡치샹|캠퍼스|HABITAT|천공|네온)/.test(txt),
     },
     {
       id: 'diorama',
-      label: '微缩与体素',
-      match: (txt) => /(体素|微缩|沙盘|voxel|miniature|小镇|街角|游乐园|收藏箱|房车|牧场|虹桥|山城|幼儿园|拉面摊|工地|港口|瓶中)/.test(txt),
+      label: '미니어처와 복셀',
+      match: (txt) => /(体素|微缩|沙盘|voxel|miniature|小镇|街角|游乐园|收藏箱|房车|牧场|虹桥|山城|幼儿园|拉面摊|工地|港口|병 속|복셀|미니어처|모형|마을|모퉁이|놀이공원|수집함|캠핑카|목장|홍교|산성|유치원|포장마차|공사현장|항구)/.test(txt),
     },
     {
       id: 'mech',
-      label: '机械与载具',
-      match: (txt) => /(拆解|blender|洗烘|波音|空气开关|拖拉机|霸王龙|蜘蛛|星舰|agras|直升机|四驱|键盘|邮船|roadster|夕空飞行|飞行阶段|航空)/.test(txt) && !/祈年殿/.test(txt),
+      label: '기계와 탈것',
+      match: (txt) => /(拆解|blender|洗烘|波音|空气开关|拖拉机|霸王龙|蜘蛛|星舰|agras|直升机|四驱|键盘|邮船|roadster|夕空飞行|飞行阶段|분해|세탁건조기|보잉|차단기|트랙터|티라노|거미|스타십|드론|헬리콥터|사륜|키보드|우편선|항공|노을 하늘 비행)/.test(txt) && !/祈年殿/.test(txt),
     },
     {
       id: 'interactive',
-      label: '孪生与互动',
-      match: (txt) => /(数字孪生|能源|仓储|消防|机房|发电|交通|锦鲤|浅海|魔方|钢琴|水景|互动|大屏|仿真|webgl 2|css 3d|小游戏)/.test(txt),
+      label: '디지털 트윈과 인터랙션',
+      match: (txt) => /(数字孪生|能源|仓储|消防|机房|发电|交通|锦鲤|浅海|魔方|钢琴|水景|互动|大屏|仿真|webgl 2|css 3d|디지털 트윈|에너지|창고|소방|전산실|발전|교통|비단잉어|얕은 바다|큐브|피아노|수경|인터랙티브|대형 화면|시뮬레이션|미니 게임)/.test(txt),
     },
   ];
 
@@ -73,7 +73,7 @@
     return { card, num, searchBlob, matchedCats };
   });
 
-  if (heroTotalEl) heroTotalEl.textContent = `${totalCount} 个可交互项目`;
+  if (heroTotalEl) heroTotalEl.textContent = `인터랙티브 프로젝트 ${totalCount}개`;
 
   // Build smart category pills with live counts
   const catButtons = [];
@@ -122,8 +122,8 @@
 
     if (countEl) {
       countEl.textContent = visibleCount === totalCount
-        ? `共 ${totalCount} 个项目`
-        : `显示 ${visibleCount} / ${totalCount} 个项目`;
+        ? `프로젝트 ${totalCount}개`
+        : `${visibleCount} / ${totalCount}개 표시 중`;
     }
     if (clearBtn) clearBtn.hidden = query.length === 0;
     if (searchKbd) searchKbd.hidden = query.length > 0;

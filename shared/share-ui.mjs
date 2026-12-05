@@ -82,7 +82,7 @@ export function connectShareUI({window, document, host, shadow, capture, makeBlo
     const active = () => !closed && sequence === id && !signal.aborted;
     const metadata = {url:window.location.href, title:document.title};
     setBusy(true);
-    announce(mode === 'tab' ? '请在权限窗口选择当前标签页…' : '正在生成截图与二维码…');
+    announce(mode === 'tab' ? '권한 창에서 현재 탭을 선택하세요…' : '스크린샷과 QR 코드를 만드는 중…');
     if (mode === 'tab') {
       host.setAttribute('data-sharing-capture', '');
     }
@@ -111,27 +111,27 @@ export function connectShareUI({window, document, host, shadow, capture, makeBlo
         if (!active()) return;
         restoreVisibility();
         setBusy(false);
-        if (result.ok) announce('已复制分享图片，可直接粘贴');
+        if (result.ok) announce('공유 이미지를 복사했습니다. 바로 붙여넣을 수 있습니다');
         else {
           blob = imageBlob;
-          announce('图片已生成，剪贴板暂不可用');
-          showDialog('图片已生成，但浏览器未允许复制。可再次复制或保存 PNG 图片。', false);
+          announce('이미지를 만들었지만 클립보드를 쓸 수 없습니다');
+          showDialog('이미지를 만들었지만 브라우저가 복사를 허용하지 않았습니다. 다시 복사하거나 PNG로 저장하세요.', false);
         }
       } catch (error) {
         if (!active()) return;
         restoreVisibility();
         setBusy(false);
-        if (error.name === 'AbortError') {announce('已取消分享'); return;}
-        announce('未生成分享图片');
+        if (error.name === 'AbortError') {announce('공유를 취소했습니다'); return;}
+        announce('공유 이미지를 만들지 못했습니다');
         if (stage === 'compose') {
-          showDialog('截图已获取，但图片合成或二维码编码失败。页面网址可能过长，或浏览器无法生成 PNG；请关闭后重试。', false);
+          showDialog('스크린샷은 가져왔지만 이미지 합성이나 QR 코드 생성에 실패했습니다. 페이지 주소가 너무 길거나 브라우저가 PNG를 만들 수 없는 경우일 수 있으니 닫고 다시 시도하세요.', false);
           return;
         }
         const supported = Boolean(window.navigator.mediaDevices?.getDisplayMedia);
         const message = mode === 'tab'
-          ? '未完成标签页截图。请重新授权，并选择当前标签页（不要选择窗口或整个屏幕）。'
-          : '当前画面无法完整自动截图，可能包含受限的三维画布或嵌入内容。';
-        showDialog(message + (supported ? '点击下方按钮后，浏览器才会请求截图权限。' : '当前浏览器不支持标签页截图，请使用桌面版 Chrome 或 Edge。'), supported);
+          ? '탭 스크린샷을 완료하지 못했습니다. 다시 권한을 허용하고 현재 탭을 선택하세요 (창이나 전체 화면은 선택하지 마세요).'
+          : '현재 화면은 자동으로 완전하게 캡처할 수 없습니다. 제한된 3D 캔버스나 임베드 콘텐츠가 있을 수 있습니다.';
+        showDialog(message + (supported ? '아래 버튼을 누르면 브라우저가 스크린샷 권한을 요청합니다.' : '이 브라우저는 탭 스크린샷을 지원하지 않습니다. 데스크톱 Chrome 또는 Edge를 사용하세요.'), supported);
       }
     })();
   }
@@ -142,7 +142,7 @@ export function connectShareUI({window, document, host, shadow, capture, makeBlo
     controller?.abort();
     restoreVisibility();
     setBusy(false);
-    announce('已取消分享');
+    announce('공유를 취소했습니다');
     if (!closed) (dialog.open && blob ? again : share).focus();
   }
 
@@ -154,12 +154,12 @@ export function connectShareUI({window, document, host, shadow, capture, makeBlo
     if (closed || busy || !blob) return;
     const id = ++sequence;
     setBusy(true);
-    announce('正在复制分享图片…');
+    announce('공유 이미지를 복사하는 중…');
     copy(Promise.resolve(blob)).then(result => {
       if (closed || sequence !== id) return;
       setBusy(false);
-      explanation.textContent = result.ok ? '已复制分享图片，可直接粘贴。' : '仍未获得剪贴板权限，请保存 PNG 图片。';
-      announce(result.ok ? '已复制分享图片，可直接粘贴' : '请使用保存图片');
+      explanation.textContent = result.ok ? '공유 이미지를 복사했습니다. 바로 붙여넣을 수 있습니다.' : '클립보드 권한을 얻지 못했습니다. PNG 이미지를 저장하세요.';
+      announce(result.ok ? '공유 이미지를 복사했습니다. 바로 붙여넣을 수 있습니다' : '이미지를 저장해 주세요');
     });
   });
   on(dialog, 'cancel', event => {event.preventDefault(); closeDialog();});

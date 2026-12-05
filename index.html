@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Demo Collection · 提示词已开源</title>
-<meta name="description" content="AI 辅助生成的交互式 3D 前端 Demo 合集，51 个可运行项目，附可核验的生成请求与当前版本复现提示。">
+<title>AI Demo Collection · 프롬프트 공개</title>
+<meta name="description" content="AI가 만든 인터랙티브 3D 프런트엔드 데모 모음. 실행 가능한 프로젝트 51개와 검증 가능한 생성 요청, 현재 버전 재현 프롬프트를 담았습니다. (한국어판)">
 <style>
 :root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#e8e6e1;background:#101519}
 *{box-sizing:border-box}
@@ -131,559 +131,559 @@ h1{font-size:26px;letter-spacing:3px}
 <body>
 <header class="hero">
 <h1>AI Demo Collection</h1>
-<p class="sub">AI 辅助生成的交互式前端 Demo 合集</p>
-<p class="stats"><i id="hero-project-count">49 个可交互项目</i><i>Three.js / Blender / React</i><a href="./stats/" id="site-visit-link" aria-label="项目统计：正在读取全站合计访问量"><span class="live-dot" aria-hidden="true"></span><span>项目合计</span><strong class="site-visit-total" id="site-visit-total" data-state="loading">—</strong><span>次</span></a></p>
+<p class="sub">AI가 만든 인터랙티브 프런트엔드 데모 모음</p>
+<p class="stats"><i id="hero-project-count">인터랙티브 프로젝트 49개</i><i>Three.js / Blender / React</i><a href="./stats/" id="site-visit-link" aria-label="프로젝트 통계: 전체 방문 수를 불러오는 중"><span class="live-dot" aria-hidden="true"></span><span>프로젝트 합계</span><strong class="site-visit-total" id="site-visit-total" data-state="loading">—</strong><span>회</span></a></p>
 <div class="cta-bar">
 <a class="github-cta" href="https://github.com/fanhuayishiy/ai-demo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.01-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.39 1.1.11 1.92.02 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>STAR ON GITHUB</span></a>
-<a class="prompt-cta" href="https://github.com/fanhuayishiy/ai-demo/blob/main/README.md" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0l1.6 4.9L14.5 6l-4 3.2 1.3 5L8 11.6 4.2 14.2l1.3-5-4-3.2 4.9-1.1z"/></svg><span>提示词已开源</span></a>
+<a class="prompt-cta" href="https://github.com/fanhuayishiy/ai-demo/blob/main/README.md" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0l1.6 4.9L14.5 6l-4 3.2 1.3 5L8 11.6 4.2 14.2l1.3-5-4-3.2 4.9-1.1z"/></svg><span>프롬프트 공개</span></a>
 <a class="open-source-badge" href="https://github.com/fanhuayishiy/ai-demo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span class="dot"></span>OPEN SOURCE · MIT</a>
 </div>
-<p class="hint">每个项目都附有<b>生成请求或完整复现提示</b>：点卡片右下角即可阅读各项目完整说明与提示词；悬停或点击截图右上角可放大预览。</p>
+<p class="hint">모든 프로젝트에는<b>생성 요청 또는 전체 재현 프롬프트</b>가 있습니다. 카드 오른쪽 아래를 누르면 프로젝트별 전체 설명과 프롬프트를 볼 수 있고, 스크린샷 오른쪽 위에 마우스를 올리거나 누르면 크게 볼 수 있습니다.</p>
 </header>
-<section class="gallery-controls" aria-label="项目检索与筛选">
+<section class="gallery-controls" aria-label="프로젝트 검색과 필터">
 <div class="controls-top">
 <div class="search-wrap">
 <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-<input id="gallery-search" type="search" autocomplete="off" placeholder="搜索项目名、技术标签或 AI 模型…" aria-label="搜索项目">
+<input id="gallery-search" type="search" autocomplete="off" placeholder="프로젝트 이름, 기술 태그, AI 모델 검색…" aria-label="프로젝트 검색">
 <kbd class="search-kbd" id="gallery-search-kbd" aria-hidden="true">/</kbd>
-<button type="button" id="gallery-clear" class="search-clear" aria-label="清空搜索" hidden>×</button>
+<button type="button" id="gallery-clear" class="search-clear" aria-label="검색 지우기" hidden>×</button>
 </div>
 <div class="controls-meta">
-<span class="visible-count" id="gallery-visible-count">共 49 个项目</span>
-<div class="seg-group" role="group" aria-label="排序方式">
-<button type="button" class="seg-btn active" data-sort="newest" aria-pressed="true">最新优先</button>
-<button type="button" class="seg-btn" data-sort="oldest" aria-pressed="false">收录正序</button>
+<span class="visible-count" id="gallery-visible-count">프로젝트 49개</span>
+<div class="seg-group" role="group" aria-label="정렬 방식">
+<button type="button" class="seg-btn active" data-sort="newest" aria-pressed="true">최신순</button>
+<button type="button" class="seg-btn" data-sort="oldest" aria-pressed="false">등록순</button>
 </div>
-<div class="seg-group" role="group" aria-label="视图密度">
-<button type="button" class="seg-btn active" data-view="grid" aria-pressed="true">标准网格</button>
-<button type="button" class="seg-btn" data-view="compact" aria-pressed="false">紧凑浏览</button>
+<div class="seg-group" role="group" aria-label="보기 밀도">
+<button type="button" class="seg-btn active" data-view="grid" aria-pressed="true">기본 격자</button>
+<button type="button" class="seg-btn" data-view="compact" aria-pressed="false">촘촘하게 보기</button>
 </div>
-<button type="button" id="gallery-random" class="action-btn" title="随机定位一个精选项目">🎲 随机探索</button>
+<button type="button" id="gallery-random" class="action-btn" title="추천 프로젝트 무작위로 찾기">🎲 무작위 탐색</button>
 </div>
 </div>
-<nav class="controls-filters" id="gallery-filters" aria-label="分类筛选"></nav>
+<nav class="controls-filters" id="gallery-filters" aria-label="분류 필터"></nav>
 </section>
 <div class="grid">
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/habitat-interactive-home.webp" width="640" height="360" loading="lazy" decoding="async" alt="栖居 HABITAT · 家庭 3D 空间 实际项目截图">
+<img class="project-shot" src="./assets/project-thumbnails/habitat-interactive-home.webp" width="640" height="360" loading="lazy" decoding="async" alt="HABITAT · 가정집 3D 공간 실제 프로젝트 스크린샷">
 <div class="tag">REACT / THREE.JS / 3D HOME</div>
-<h2>栖居 HABITAT · 家庭 3D 空间</h2>
-<p>可环绕探索的 108㎡ 家庭模型，支持自动隐墙、多灯独立控制、家电菜单、日夜光影与生活场景联动。</p>
+<h2>HABITAT · 가정집 3D 공간</h2>
+<p>108㎡ 집 모델을 빙 둘러보며 탐험합니다. 자동 벽 숨김, 조명별 개별 제어, 가전 메뉴, 낮밤 조명, 생활 장면 연동을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./habitat-interactive-home/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/habitat-interactive-home/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./habitat-interactive-home/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/habitat-interactive-home/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/orbit-heatpump-washer-dryer.webp" width="640" height="360" loading="lazy" decoding="async" alt="ORBIT · 热泵洗烘结构实验室 实际项目截图">
-<div class="tag">THREE.JS / 热泵结构 / 爆炸拆解</div>
-<h2>ORBIT · 热泵洗烘结构实验室</h2>
-<p>19 个装配组的精密洗烘概念模型：连续爆炸、同轴直驱电机、热泵双回路与背面进排水接口，支持部件聚焦、3K 图像及动画 GLB 导出。</p>
+<img class="project-shot" src="./assets/project-thumbnails/orbit-heatpump-washer-dryer.webp" width="640" height="360" loading="lazy" decoding="async" alt="ORBIT · 히트펌프 세탁건조기 구조 실험실 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS / 히트펌프 구조 / 분해도</div>
+<h2>ORBIT · 히트펌프 세탁건조기 구조 실험실</h2>
+<p>19개 조립 그룹으로 이루어진 정밀 세탁건조기 콘셉트 모델. 연속 분해, 동축 직결 모터, 히트펌프 이중 회로, 후면 급배수 포트를 보여 주며 부품 포커스, 3K 이미지, 애니메이션 GLB 내보내기를 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./orbit-heatpump-washer-dryer/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/orbit-heatpump-washer-dryer/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./orbit-heatpump-washer-dryer/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/orbit-heatpump-washer-dryer/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/boeing-787-digital-twin.webp" width="640" height="360" loading="lazy" decoding="async" alt="AEROSTRUCT · 波音 787-9 实际项目截图">
-<div class="tag">REACT / THREE.JS / 航空结构大屏</div>
-<h2>AEROSTRUCT · 波音 787-9</h2>
-<p>九大飞机总成的连续爆炸拆解与客舱剖视，搭配结构健康度、机翼应变、材料与动力监测图表，支持镜头切换、部件点选和视图导出。</p>
+<img class="project-shot" src="./assets/project-thumbnails/boeing-787-digital-twin.webp" width="640" height="360" loading="lazy" decoding="async" alt="AEROSTRUCT · 보잉 787-9 실제 프로젝트 스크린샷">
+<div class="tag">REACT / THREE.JS / 항공 구조 대형 화면</div>
+<h2>AEROSTRUCT · 보잉 787-9</h2>
+<p>항공기 9대 주요 구성품의 연속 분해와 객실 단면을 보여 주고, 구조 건전성, 날개 변형률, 소재와 동력 모니터링 차트를 곁들였습니다. 카메라 전환, 부품 선택, 화면 내보내기를 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./boeing-787-digital-twin/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/boeing-787-digital-twin/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./boeing-787-digital-twin/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/boeing-787-digital-twin/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/sunny-side-kindergarten.webp" width="640" height="360" loading="lazy" decoding="async" alt="小小晴天 · 童趣幼儿园 实际项目截图">
-<div class="tag">THREE.JS / WEBGL / 微缩幼儿园</div>
-<h2>小小晴天 · 童趣幼儿园</h2>
-<p>阳光下的实时微缩园区，22 名儿童与 3 名老师持续开展课堂和户外游戏；支持六区聚焦、人物跟随、自动漫游与手机适配。</p>
+<img class="project-shot" src="./assets/project-thumbnails/sunny-side-kindergarten.webp" width="640" height="360" loading="lazy" decoding="async" alt="작은 맑은 날 · 동심 유치원 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS / WEBGL / 미니어처 유치원</div>
+<h2>작은 맑은 날 · 동심 유치원</h2>
+<p>햇살 아래 실시간 미니어처 원내. 어린이 22명과 교사 3명이 수업과 야외 놀이를 이어 갑니다. 6개 구역 포커스, 인물 따라가기, 자동 둘러보기, 모바일 대응을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./sunny-side-kindergarten/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sunny-side-kindergarten/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./sunny-side-kindergarten/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sunny-side-kindergarten/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/hydrogen-energy-system.webp" width="640" height="360" loading="lazy" decoding="async" alt="H₂ NEXUS · 综合能源数字孪生 实际项目截图">
-<div class="tag">THREE.JS / 多能流守恒仿真</div>
-<h2>H₂ NEXUS · 综合能源数字孪生</h2>
-<p>电、热、冷、氢与天然气协同的 3D 工业园区，支持设备参数查看、能流粒子、气象与负荷实时调节。</p>
+<img class="project-shot" src="./assets/project-thumbnails/hydrogen-energy-system.webp" width="640" height="360" loading="lazy" decoding="async" alt="H₂ NEXUS · 종합 에너지 디지털 트윈 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS / 다중 에너지 흐름 보존 시뮬레이션</div>
+<h2>H₂ NEXUS · 종합 에너지 디지털 트윈</h2>
+<p>전기, 열, 냉기, 수소, 천연가스가 함께 움직이는 3D 산업단지. 설비 파라미터 보기, 에너지 흐름 입자, 기상과 부하 실시간 조절을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./hydrogen-energy-system/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/hydrogen-energy-system/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./hydrogen-energy-system/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/hydrogen-energy-system/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/campus-3d-dashboard.webp" width="640" height="360" loading="lazy" decoding="async" alt="智慧校园 3D 数据大屏 实际项目截图">
+<img class="project-shot" src="./assets/project-thumbnails/campus-3d-dashboard.webp" width="640" height="360" loading="lazy" decoding="async" alt="스마트 캠퍼스 3D 데이터 대시보드 실제 프로젝트 스크린샷">
 <div class="tag">THREE.JS / CHART.JS</div>
-<h2>智慧校园 3D 数据大屏</h2>
-<p>等距视角校园场景 + 数据看板，支持昼夜切换、双相机、悬停提示与循环车流。</p>
+<h2>스마트 캠퍼스 3D 데이터 대시보드</h2>
+<p>등각 시점 캠퍼스 장면과 데이터 대시보드. 낮밤 전환, 듀얼 카메라, 호버 안내, 순환 차량 흐름을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./campus-3d-dashboard/index.html">可运行</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/campus-3d-dashboard/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./campus-3d-dashboard/index.html">실행 가능</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/campus-3d-dashboard/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/mcb-2p-c16-blender-animation.webp" width="640" height="360" loading="lazy" decoding="async" alt="双极空气开关精细建模 实际项目截图">
-<div class="tag">BLENDER / 工程动画</div>
-<h2>双极空气开关精细建模</h2>
-<p>MCB 断路器程序化建模与 22 秒 8 章节工程动画，Three.js 直接加载 .glb 交互查看。</p>
+<img class="project-shot" src="./assets/project-thumbnails/mcb-2p-c16-blender-animation.webp" width="640" height="360" loading="lazy" decoding="async" alt="2극 공기차단기 정밀 모델링 실제 프로젝트 스크린샷">
+<div class="tag">BLENDER / 엔지니어링 애니메이션</div>
+<h2>2극 공기차단기 정밀 모델링</h2>
+<p>MCB 차단기를 절차적으로 모델링하고 22초, 8장면 엔지니어링 애니메이션으로 만들었습니다. Three.js가 .glb를 바로 불러와 상호작용으로 볼 수 있습니다.</p>
 <div class="row">
-<a class="badge cover" href="./mcb-2p-c16-blender-animation/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/mcb-2p-c16-blender-animation/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./mcb-2p-c16-blender-animation/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/mcb-2p-c16-blender-animation/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/voxel-construction-site.webp" width="640" height="360" loading="lazy" decoding="async" alt="方寸之间 · 体素工地沙盘 实际项目截图">
-<div class="tag">THREE.JS R160 / 完全离线</div>
-<h2>方寸之间 · 体素工地沙盘</h2>
-<p>桌面上的微缩建筑工地：挖掘机、渣土车、塔吊昼夜运转，支持暴雨天气与实体旋钮交互。</p>
+<img class="project-shot" src="./assets/project-thumbnails/voxel-construction-site.webp" width="640" height="360" loading="lazy" decoding="async" alt="방촌지간 · 복셀 공사현장 모형 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS R160 / 완전 오프라인</div>
+<h2>방촌지간 · 복셀 공사현장 모형</h2>
+<p>책상 위의 미니어처 건설 현장. 굴착기, 덤프트럭, 타워크레인이 밤낮으로 움직이며 폭우 날씨와 실물 노브 조작을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./voxel-construction-site/preview.html">可运行</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/voxel-construction-site/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./voxel-construction-site/preview.html">실행 가능</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/voxel-construction-site/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/voxel-ramen-stall.webp" width="640" height="360" loading="lazy" decoding="async" alt="深夜拉面摊 · 体素沙盘 实际项目截图">
-<div class="tag">THREE.JS R160 / 完全离线</div>
-<h2>深夜拉面摊 · 体素沙盘</h2>
-<p>巷口的深夜拉面摊：摩托穿巷送外卖、师傅抻面下锅、竹竿吊运灯笼，雨夜里水洼映着灯火。</p>
+<img class="project-shot" src="./assets/project-thumbnails/voxel-ramen-stall.webp" width="640" height="360" loading="lazy" decoding="async" alt="심야 라멘 포장마차 · 복셀 모형 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS R160 / 완전 오프라인</div>
+<h2>심야 라멘 포장마차 · 복셀 모형</h2>
+<p>골목 어귀의 심야 라멘 포장마차. 오토바이가 골목을 누비며 배달하고, 주방장이 면을 뽑아 끓이고, 대나무 장대로 등롱을 매달며, 비 오는 밤 물웅덩이에 불빛이 비칩니다.</p>
 <div class="row">
-<a class="badge cover" href="./voxel-ramen-stall/preview.html">可运行</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/voxel-ramen-stall/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./voxel-ramen-stall/preview.html">실행 가능</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/voxel-ramen-stall/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/sakura-station-corner.webp" width="640" height="360" loading="lazy" decoding="async" alt="樱花街角 · 电车与便利店 实际项目截图">
-<div class="tag">THREE.JS R186 / 模块化微缩沙盘</div>
-<h2>樱花街角 · 电车与便利店</h2>
-<p>晴暖春日的日式乡村车站街角：单线电车与站台、落地玻璃里逐件可见的便利店、带玻璃门的贩卖机，三株樱花与持续落樱。拖拽环视、无极缩放，画面零 UI。</p>
+<img class="project-shot" src="./assets/project-thumbnails/sakura-station-corner.webp" width="640" height="360" loading="lazy" decoding="async" alt="벚꽃 거리 모퉁이 · 전차와 편의점 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS R186 / 모듈형 미니어처 모형</div>
+<h2>벚꽃 거리 모퉁이 · 전차와 편의점</h2>
+<p>따뜻하게 맑은 봄날 일본 시골 역 앞 모퉁이. 단선 전차와 승강장, 통유리 안에 물건이 하나하나 보이는 편의점, 유리문 자판기, 벚나무 세 그루와 끝없이 떨어지는 꽃잎. 드래그로 둘러보고 무단계로 확대/축소하며 화면에 UI가 없습니다.</p>
 <div class="row">
-<a class="badge cover" href="./sakura-station-corner/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sakura-station-corner/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./sakura-station-corner/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sakura-station-corner/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/sanfang-qixiang-atlas.webp" width="640" height="360" loading="lazy" decoding="async" alt="三坊七巷 · 坊巷漫游 实际项目截图">
+<img class="project-shot" src="./assets/project-thumbnails/sanfang-qixiang-atlas.webp" width="640" height="360" loading="lazy" decoding="async" alt="싼팡치샹 · 골목 산책 실제 프로젝트 스크린샷">
 <div class="tag">THREE.JS / OPENSTREETMAP / 3D ATLAS</div>
-<h2>三坊七巷 · 坊巷漫游</h2>
-<p>基于真实地图的白墙黛瓦古城沙盘：拖拽旋转、滚轮缩放、点击景点飞行，支持搜索、俯瞰、夜景与精选空中漫游。</p>
+<h2>싼팡치샹 · 골목 산책</h2>
+<p>실제 지도를 바탕으로 흰 벽과 검은 기와의 고성을 만든 모형. 드래그 회전, 휠 확대/축소, 명소 클릭 비행을 지원하며 검색, 조감, 야경, 엄선된 공중 투어도 있습니다.</p>
 <div class="row">
-<a class="badge cover" href="./sanfang-qixiang-atlas/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sanfang-qixiang-atlas/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./sanfang-qixiang-atlas/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sanfang-qixiang-atlas/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/terra-728-tractor-blender-animation.webp" width="640" height="360" loading="lazy" decoding="async" alt="TERRA 728 · 现代四驱拖拉机 实际项目截图">
-<div class="tag">BLENDER / THREE.JS / 机械动画</div>
-<h2>TERRA 728 · 现代四驱拖拉机</h2>
-<p>1482 个对象的程序化精细建模：差速滚动与 Ackermann 转向、可开机罩与发动机舱、驾驶室门与内饰、后三点悬挂、雨刷与操作台，15 秒六章节机械演示。</p>
+<img class="project-shot" src="./assets/project-thumbnails/terra-728-tractor-blender-animation.webp" width="640" height="360" loading="lazy" decoding="async" alt="TERRA 728 · 현대식 사륜 트랙터 실제 프로젝트 스크린샷">
+<div class="tag">BLENDER / THREE.JS / 기계 애니메이션</div>
+<h2>TERRA 728 · 현대식 사륜 트랙터</h2>
+<p>객체 1,482개를 절차적으로 정밀 모델링했습니다. 차동 회전과 애커먼 조향, 열리는 보닛과 엔진룸, 운전실 문과 내장, 후방 3점 링크, 와이퍼와 조작대까지 담은 15초 6장면 기계 시연입니다.</p>
 <div class="row">
-<a class="badge cover" href="./terra-728-tractor-blender-animation/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/terra-728-tractor-blender-animation/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./terra-728-tractor-blender-animation/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/terra-728-tractor-blender-animation/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/sunset-flight-study.webp" width="640" height="360" loading="lazy" decoding="async" alt="夕空飞行 · Just breathe 实际项目截图">
-<div class="tag">THREE.JS / 动画风飞行 / 键盘驾驶</div>
-<h2>夕空飞行 · Just breathe</h2>
-<p>奶油白单翼机穿越紫金云海：24 秒电影运镜、近距离 WASD 驾驶、翼尖气流与官方原曲配乐，并保留日间双机空战。</p>
+<img class="project-shot" src="./assets/project-thumbnails/sunset-flight-study.webp" width="640" height="360" loading="lazy" decoding="async" alt="노을 하늘 비행 · Just breathe 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS / 애니메이션풍 비행 / 키보드 조종</div>
+<h2>노을 하늘 비행 · Just breathe</h2>
+<p>크림색 단엽기가 보랏빛 금빛 구름바다를 가로지릅니다. 24초 영화적 카메라 워크, 근접 WASD 조종, 날개 끝 기류, 공식 원곡 배경음악이 있고 낮 시간 2기 공중전도 남겨 두었습니다.</p>
 <div class="row">
-<a class="badge cover" href="./sunset-flight-study/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sunset-flight-study/docs/RECREATE_PROMPT.zh-CN.md" target="_blank" rel="noopener noreferrer">当前复现提示 ↗</a>
+<a class="badge cover" href="./sunset-flight-study/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sunset-flight-study/docs/RECREATE_PROMPT.zh-CN.md" target="_blank" rel="noopener noreferrer">현재 재현 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/warehouse-demo.webp" width="640" height="360" loading="lazy" decoding="async" alt="WareTrack · 仓储运营中心 实际项目截图">
-<div class="tag">REACT / THREE.JS / 仓储运营</div>
-<h2>WareTrack · 仓储运营中心</h2>
-<p>蓝白单仓三维园区：叉车完成取货、运输与卸货闭环，库存、任务和月台同步；支持搜索选择、镜头聚焦与主动巡游。</p>
+<img class="project-shot" src="./assets/project-thumbnails/warehouse-demo.webp" width="640" height="360" loading="lazy" decoding="async" alt="WareTrack · 물류 창고 운영 센터 실제 프로젝트 스크린샷">
+<div class="tag">REACT / THREE.JS / 창고 운영</div>
+<h2>WareTrack · 물류 창고 운영 센터</h2>
+<p>파랑과 흰색의 단일 창고 3D 단지. 지게차가 픽업, 운송, 하역을 한 바퀴 마치고 재고, 작업, 도크가 동기화됩니다. 검색 선택, 카메라 포커스, 자동 순회를 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./warehouse-demo/dist/client/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/warehouse-demo/docs/RECREATE_PROMPT.zh-CN.md" target="_blank" rel="noopener noreferrer">当前复现提示 ↗</a>
+<a class="badge cover" href="./warehouse-demo/dist/client/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/warehouse-demo/docs/RECREATE_PROMPT.zh-CN.md" target="_blank" rel="noopener noreferrer">현재 재현 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/modular-fire-response.webp" width="640" height="360" loading="lazy" decoding="async" alt="FIRELINK · 分布式智能消防 实际项目截图">
-<div class="tag">REACT / THREE.JS / 消防概念演示</div>
-<h2>FIRELINK · 分布式智能消防</h2>
-<p>模块化消防概念沙盘：分布式调度下，两架承托无人机与一架末端喷射机共用一根水带，配合移动增压、循环补水与重载无人机物资投送。</p>
+<img class="project-shot" src="./assets/project-thumbnails/modular-fire-response.webp" width="640" height="360" loading="lazy" decoding="async" alt="FIRELINK · 분산형 스마트 소방 실제 프로젝트 스크린샷">
+<div class="tag">REACT / THREE.JS / 소방 콘셉트 시연</div>
+<h2>FIRELINK · 분산형 스마트 소방</h2>
+<p>모듈형 소방 콘셉트 모형. 분산 배차 아래 지지 드론 2대와 말단 분사 드론 1대가 호스 하나를 함께 쓰고, 이동식 가압, 순환 급수, 중량 드론 물자 투하가 이어집니다.</p>
 <div class="row">
-<a class="badge cover" href="./modular-fire-response/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/modular-fire-response/docs/RECREATE_PROMPT.zh-CN.md" target="_blank" rel="noopener noreferrer">当前复现提示 ↗</a>
+<a class="badge cover" href="./modular-fire-response/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/modular-fire-response/docs/RECREATE_PROMPT.zh-CN.md" target="_blank" rel="noopener noreferrer">현재 재현 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/roadster-escape-toll.webp" width="640" height="360" loading="lazy" decoding="async" alt="Roadster 逃离收费站 实际项目截图">
-<div class="tag">THREE.JS R149 / 冷气推进器小游戏</div>
-<h2>Roadster 逃离收费站</h2>
-<p>冷气推进器小游戏：三车道换道、空中翻滚、完整飞越车辆补气，速度缓慢提升。保留原有玩家车模和本地排行榜，支持离线运行与手机操作。</p>
+<img class="project-shot" src="./assets/project-thumbnails/roadster-escape-toll.webp" width="640" height="360" loading="lazy" decoding="async" alt="Roadster 요금소 탈출 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS R149 / 냉가스 추진기 미니 게임</div>
+<h2>Roadster 요금소 탈출</h2>
+<p>냉가스 추진기 미니 게임. 3차선 차선 변경, 공중 회전, 차량을 완전히 뛰어넘어 가스 보충, 속도는 천천히 올라갑니다. 기존 플레이어 차량 모델과 로컬 랭킹을 유지하고 오프라인 실행과 모바일 조작을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./roadster-escape-toll/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/roadster-escape-toll/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
-<a class="prompt-link" href="https://r.fhysy.com/" target="_blank" rel="noopener noreferrer">短地址 r.fhysy.com ↗</a>
+<a class="badge cover" href="./roadster-escape-toll/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/roadster-escape-toll/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
+<a class="prompt-link" href="https://r.fhysy.com/" target="_blank" rel="noopener noreferrer">짧은 주소 r.fhysy.com ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/ocean-shallows.webp" width="640" height="360" loading="lazy" decoding="async" alt="浅海 · Ocean Shallows 实际项目截图">
-<div class="tag">THREE.JS / WEBGL / 潮间带</div>
-<h2>浅海 · Ocean Shallows</h2>
-<p>俯视视角的热带浅海：白沙沙滩、随风摇曳的棕榈树、由浅绿松石渐变到深蓝的海水，水下焦散光网与七种热带鱼，点击水面投下涟漪</p>
+<img class="project-shot" src="./assets/project-thumbnails/ocean-shallows.webp" width="640" height="360" loading="lazy" decoding="async" alt="얕은 바다 · Ocean Shallows 실제 프로젝트 스크린샷">
+<div class="tag">THREE.JS / WEBGL / 조간대</div>
+<h2>얕은 바다 · Ocean Shallows</h2>
+<p>위에서 내려다본 열대 얕은 바다. 흰 모래 해변, 바람에 흔들리는 야자수, 옅은 청록에서 짙은 파랑으로 번지는 바닷물, 물속 빛 그물(코스틱)과 열대어 7종이 있으며 수면을 누르면 물결이 퍼집니다.</p>
 <div class="row">
-<a class="badge cover" href="./ocean-shallows/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/ocean-shallows/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./ocean-shallows/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/ocean-shallows/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/ship-in-a-bottle.webp" width="640" height="360" loading="lazy" decoding="async" alt="瓶中沧海 · 前进·梅利号">
-<div class="tag">THREE.JS R160 / 体素微缩 / 天气系统</div>
-<h2>瓶中沧海 · 前进·梅利号</h2>
-<p>玻璃瓶里的体素海洋，前进·梅利号四点浪高采样浮沉绕岛，四档天气、时刻滑杆与 Space 风暴，全部封闭在瓶内（Three.js r160 单 HTML）</p>
+<img class="project-shot" src="./assets/project-thumbnails/ship-in-a-bottle.webp" width="640" height="360" loading="lazy" decoding="async" alt="병 속의 바다 · 전진 메리호">
+<div class="tag">THREE.JS R160 / 복셀 미니어처 / 날씨 시스템</div>
+<h2>병 속의 바다 · 전진 메리호</h2>
+<p>유리병 속 복셀 바다. 전진 메리호가 파고 4점 샘플링으로 오르내리며 섬을 돌고, 날씨 4단계, 시각 슬라이더, 스페이스 폭풍까지 모두 병 안에 들어 있습니다 (Three.js r160 단일 HTML).</p>
 <div class="row">
-<a class="badge cover" href="./ship-in-a-bottle/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/ship-in-a-bottle/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./ship-in-a-bottle/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/ship-in-a-bottle/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/rubiks-cube-lab.webp" width="640" height="360" loading="lazy" decoding="async" alt="三阶魔方实验室 · CUBE / LAB">
-<div class="tag">PURE CSS 3D / 魔方 / 矩阵动画</div>
-<h2>三阶魔方实验室 · CUBE / LAB</h2>
-<p>纯 CSS 3D Transform 的可交互三阶魔方实验室：27 块独立块体沿同心圆弧转层、明暗随朝向动态变化、拖拽视角、20 步打乱与一键复原，单文件零外部资源</p>
+<img class="project-shot" src="./assets/project-thumbnails/rubiks-cube-lab.webp" width="640" height="360" loading="lazy" decoding="async" alt="3x3 큐브 실험실 · CUBE / LAB">
+<div class="tag">PURE CSS 3D / 큐브 / 행렬 애니메이션</div>
+<h2>3x3 큐브 실험실 · CUBE / LAB</h2>
+<p>순수 CSS 3D Transform으로 만든 인터랙티브 3x3 큐브 실험실. 27개 개별 조각이 동심원 호를 따라 층을 돌리고, 방향에 따라 명암이 바뀌며, 드래그 시점, 20수 섞기와 한 번에 맞추기를 지원합니다. 단일 파일, 외부 리소스 없음.</p>
 <div class="row">
-<a class="badge cover" href="./rubiks-cube-lab/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/rubiks-cube-lab/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./rubiks-cube-lab/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/rubiks-cube-lab/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/miniature-port.webp" width="640" height="360" loading="lazy" decoding="async" alt="微缩港口 · Golden Hour Miniature Port">
-<div class="tag">THREE.JS / WEBGL / 微缩沙盘</div>
-<h2>微缩港口 · Golden Hour Miniature Port</h2>
-<p>可自由旋转的 1:87 微缩港口沙盘：石膏托盘、芥末黄岸桥与程序化海水，日暮与夜航双模式，六视角与三档画质</p>
+<img class="project-shot" src="./assets/project-thumbnails/miniature-port.webp" width="640" height="360" loading="lazy" decoding="async" alt="미니어처 항구 · Golden Hour Miniature Port">
+<div class="tag">THREE.JS / WEBGL / 미니어처 모형</div>
+<h2>미니어처 항구 · Golden Hour Miniature Port</h2>
+<p>자유롭게 돌려 볼 수 있는 1:87 미니어처 항구 모형. 석고 받침, 머스터드 옐로 안벽 크레인, 절차적 바닷물, 해질녘과 야간 항해 두 모드, 시점 6개와 화질 3단계를 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./miniature-port/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/miniature-port/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./miniature-port/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/miniature-port/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/atelier-104.webp" width="640" height="360" loading="lazy" decoding="async" alt="ATELIER 104 · 机械键盘工作台">
-<div class="tag">THREE.JS / 机械键盘</div>
-<h2>ATELIER 104 · 机械键盘工作台</h2>
-<p>原创 104 键机械键盘，主题定制、五层拆解与 3D 实键自动检测</p>
+<img class="project-shot" src="./assets/project-thumbnails/atelier-104.webp" width="640" height="360" loading="lazy" decoding="async" alt="ATELIER 104 · 기계식 키보드 작업대">
+<div class="tag">THREE.JS / 기계식 키보드</div>
+<h2>ATELIER 104 · 기계식 키보드 작업대</h2>
+<p>오리지널 104키 기계식 키보드. 테마 커스터마이즈, 5단 분해, 3D 실제 키 자동 감지를 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./atelier-104/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/atelier-104/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./atelier-104/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/atelier-104/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/cyber-rain-district.webp" width="640" height="360" loading="lazy" decoding="async" alt="雨港 · 霓虹夜">
-<div class="tag">WEBGL 2 / 赛博雨夜</div>
-<h2>雨港 · 霓虹夜</h2>
-<p>单文件三维雨夜街区，霓虹在湿地与玻璃中映光，斜雨和薄雾构成夜间氛围。</p>
+<img class="project-shot" src="./assets/project-thumbnails/cyber-rain-district.webp" width="640" height="360" loading="lazy" decoding="async" alt="비 내리는 항구 · 네온의 밤">
+<div class="tag">WEBGL 2 / 사이버 빗속의 밤</div>
+<h2>비 내리는 항구 · 네온의 밤</h2>
+<p>단일 파일 3D 빗속 밤거리. 네온이 젖은 바닥과 유리에 비치고 비스듬한 빗줄기와 옅은 안개가 밤 분위기를 만듭니다.</p>
 <div class="row">
-<a class="badge cover" href="./cyber-rain-district/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/cyber-rain-district/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./cyber-rain-district/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/cyber-rain-district/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/sagrada-familia.webp" width="640" height="360" loading="lazy" decoding="async" alt="Sagrada Família · 圣家堂建造时间线">
-<div class="tag">THREE.JS / 建筑年表</div>
-<h2>Sagrada Família · 圣家堂建造时间线</h2>
-<p>默认蓝调夜景的圣家堂三维展示，支持 1882—2026 年建造时间线、18 塔规划全貌与环绕探索。</p>
+<img class="project-shot" src="./assets/project-thumbnails/sagrada-familia.webp" width="640" height="360" loading="lazy" decoding="async" alt="Sagrada Família · 성가족 성당 건축 연표">
+<div class="tag">THREE.JS / 건축 연표</div>
+<h2>Sagrada Família · 성가족 성당 건축 연표</h2>
+<p>기본값이 블루 아워 야경인 성가족 성당 3D 전시. 1882~2026년 건축 연표, 18개 탑 계획 전체 모습, 둘러보기 탐험을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./sagrada-familia/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sagrada-familia/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./sagrada-familia/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sagrada-familia/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/songfeng-town.webp" width="640" height="360" loading="lazy" decoding="async" alt="松风镇 · 体素乡村漫步">
-<div class="tag">THREE.JS / 体素探索</div>
-<h2>松风镇 · 体素乡村漫步</h2>
-<p>暖色体素小镇，沿路探索小屋、菜园与树林，和村民聊天、采摘胡萝卜并穿过木桥</p>
+<img class="project-shot" src="./assets/project-thumbnails/songfeng-town.webp" width="640" height="360" loading="lazy" decoding="async" alt="송풍 마을 · 복셀 시골 산책">
+<div class="tag">THREE.JS / 복셀 탐험</div>
+<h2>송풍 마을 · 복셀 시골 산책</h2>
+<p>따뜻한 색감의 복셀 마을. 길을 따라 오두막, 채소밭, 숲을 둘러보고 마을 사람과 대화하고 당근을 수확하며 나무다리를 건넙니다.</p>
 <div class="row">
-<a class="badge cover" href="./songfeng-town/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/songfeng-town/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./songfeng-town/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/songfeng-town/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/steel-tide-shipyard.webp" width="640" height="360" loading="lazy" decoding="async" alt="钢潮入海 · 航母建造体素船厂">
-<div class="tag">THREE.JS / 体素船厂</div>
-<h2>钢潮入海 · 航母建造体素船厂</h2>
-<p>同一艘航母从钢板到海试交付，八阶段建造、分段转运吊装、独立昼夜作息与近景游览。</p>
+<img class="project-shot" src="./assets/project-thumbnails/steel-tide-shipyard.webp" width="640" height="360" loading="lazy" decoding="async" alt="강조입해 · 항공모함 건조 복셀 조선소">
+<div class="tag">THREE.JS / 복셀 조선소</div>
+<h2>강조입해 · 항공모함 건조 복셀 조선소</h2>
+<p>같은 항공모함이 강판에서 시운전 인도까지 가는 8단계 건조 과정, 블록 이송과 탑재, 독립된 밤낮 작업 주기, 근접 관람을 담았습니다.</p>
 <div class="row">
-<a class="badge cover" href="./steel-tide-shipyard/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/steel-tide-shipyard/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./steel-tide-shipyard/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/steel-tide-shipyard/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/largo-piano.webp" width="640" height="360" loading="lazy" decoding="async" alt="LARGO · 看键跟弹">
-<div class="tag">THREE.JS / 音乐互动</div>
-<h2>LARGO · 看键跟弹</h2>
-<p>单文件三角钢琴教学演示，88 键跟弹、提前看谱与实时进度。</p>
+<img class="project-shot" src="./assets/project-thumbnails/largo-piano.webp" width="640" height="360" loading="lazy" decoding="async" alt="LARGO · 건반 보고 따라 치기">
+<div class="tag">THREE.JS / 음악 인터랙션</div>
+<h2>LARGO · 건반 보고 따라 치기</h2>
+<p>단일 파일 그랜드피아노 교습 데모. 88건반 따라 치기, 미리 악보 보기, 실시간 진행 표시를 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./largo-piano/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/largo-piano/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./largo-piano/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/largo-piano/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/smart-traffic-intersection.webp" width="640" height="360" loading="lazy" decoding="async" alt="路序 · 智能交通路口">
+<img class="project-shot" src="./assets/project-thumbnails/smart-traffic-intersection.webp" width="640" height="360" loading="lazy" decoding="async" alt="로서 · 스마트 교통 교차로">
 <div class="tag">THREE.JS / SMART TRAFFIC</div>
-<h2>路序 · 智能交通路口</h2>
-<p>可交互的交通数字孪生：自适应配时、行人优先与无冲突车流并行通行。</p>
+<h2>로서 · 스마트 교통 교차로</h2>
+<p>인터랙티브 교통 디지털 트윈. 적응형 신호 배분, 보행자 우선, 충돌 없는 차량 흐름 동시 통행을 보여 줍니다.</p>
 <div class="row">
-<a class="badge cover" href="./smart-traffic-intersection/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/smart-traffic-intersection/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./smart-traffic-intersection/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/smart-traffic-intersection/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/spider-teardown.webp" width="640" height="360" loading="lazy" decoding="async" alt="机器人蜘蛛 · 八足拆解实验室">
-<div class="tag">THREE.JS / 八足机器人拆解</div>
-<h2>机器人蜘蛛 · 八足拆解实验室</h2>
-<p>精细八足机器人拆解模型：尖足行走、内部结构展示与单腿检修。</p>
+<img class="project-shot" src="./assets/project-thumbnails/spider-teardown.webp" width="640" height="360" loading="lazy" decoding="async" alt="로봇 거미 · 팔족 분해 실험실">
+<div class="tag">THREE.JS / 팔족 로봇 분해</div>
+<h2>로봇 거미 · 팔족 분해 실험실</h2>
+<p>정밀한 팔족 로봇 분해 모델. 뾰족한 발로 걷기, 내부 구조 보기, 다리 하나 정비를 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./spider-teardown/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/spider-teardown/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./spider-teardown/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/spider-teardown/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/tyrant-rex.webp" width="640" height="360" loading="lazy" decoding="async" alt="TYRANT RX-01 · 机械霸王龙拆解档案">
-<div class="tag">THREE.JS / 机械拆解</div>
-<h2>TYRANT RX-01 · 机械霸王龙拆解档案</h2>
-<p>会行走、眨眼并转头怒吼的机械霸王龙，支持三维爆炸拆解和动力核心检视。</p>
+<img class="project-shot" src="./assets/project-thumbnails/tyrant-rex.webp" width="640" height="360" loading="lazy" decoding="async" alt="TYRANT RX-01 · 기계 티라노사우루스 분해 기록">
+<div class="tag">THREE.JS / 기계 분해</div>
+<h2>TYRANT RX-01 · 기계 티라노사우루스 분해 기록</h2>
+<p>걷고, 눈을 깜빡이고, 고개를 돌려 포효하는 기계 티라노사우루스. 3D 분해도와 동력 코어 점검을 지원합니다.</p>
 <div class="row">
-<a class="badge cover" href="./tyrant-rex/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/tyrant-rex/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./tyrant-rex/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/tyrant-rex/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/starship-atlas.webp" width="640" height="360" loading="lazy" decoding="async" alt="星舰档案 · 第十五次飞行">
-<div class="tag">THREE.JS / 航天科普</div>
-<h2>星舰档案 · 第十五次飞行</h2>
-<p>跟随星舰从发射飞到塔架捕获，定格飞行姿势，放大拆解飞船、助推器和回收塔。</p>
+<img class="project-shot" src="./assets/project-thumbnails/starship-atlas.webp" width="640" height="360" loading="lazy" decoding="async" alt="스타십 기록 · 15번째 비행">
+<div class="tag">THREE.JS / 우주 과학 상식</div>
+<h2>스타십 기록 · 15번째 비행</h2>
+<p>스타십을 따라 발사부터 타워 포획까지 날아가고, 비행 자세를 고정하고, 우주선, 부스터, 회수 타워를 확대해 분해해 봅니다.</p>
 <div class="row">
-<a class="badge cover" href="./starship-atlas/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/starship-atlas/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./starship-atlas/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/starship-atlas/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/data-center-dashboard.webp" width="640" height="360" loading="lazy" decoding="async" alt="DC-01 · 机房运行态势">
-<div class="tag">CSS 3D / 运维大屏</div>
-<h2>DC-01 · 机房运行态势</h2>
-<p>24 台机柜的五层联动巡检，从机房总览、冷通道和单柜深入到设备面板及机箱内部。</p>
+<img class="project-shot" src="./assets/project-thumbnails/data-center-dashboard.webp" width="640" height="360" loading="lazy" decoding="async" alt="DC-01 · 전산실 운영 현황">
+<div class="tag">CSS 3D / 운영 대형 화면</div>
+<h2>DC-01 · 전산실 운영 현황</h2>
+<p>랙 24대를 5단계로 연동 점검합니다. 전산실 전체에서 콜드 아일, 개별 랙, 장비 패널, 섀시 내부까지 들어갑니다.</p>
 <div class="row">
-<a class="badge cover" href="./data-center-dashboard/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/data-center-dashboard/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./data-center-dashboard/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/data-center-dashboard/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/molten-salt-tower.webp" width="640" height="360" loading="lazy" decoding="async" alt="熔盐塔式发电站可视化">
-<div class="tag">CSS 3D / 光热发电</div>
-<h2>熔盐塔式发电站可视化</h2>
-<p>124 面定日镜实时追踪模拟太阳，沿三维光路把光反射至塔顶吸热器。</p>
+<img class="project-shot" src="./assets/project-thumbnails/molten-salt-tower.webp" width="640" height="360" loading="lazy" decoding="async" alt="용융염 타워형 발전소 시각화">
+<div class="tag">CSS 3D / 태양열 발전</div>
+<h2>용융염 타워형 발전소 시각화</h2>
+<p>헬리오스탯 124장이 가상의 태양을 실시간으로 추적하며 3D 광로를 따라 빛을 탑 꼭대기 흡열기로 반사합니다.</p>
 <div class="row">
-<a class="badge cover" href="./molten-salt-tower/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/molten-salt-tower/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./molten-salt-tower/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/molten-salt-tower/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/offroad-expedition-4x4.webp" width="640" height="360" loading="lazy" decoding="async" alt="荒野行者 · 复古四驱探险车">
+<img class="project-shot" src="./assets/project-thumbnails/offroad-expedition-4x4.webp" width="640" height="360" loading="lazy" decoding="async" alt="와일드 워커 · 레트로 사륜 탐험차">
 <div class="tag">THREE.JS / OFF-ROAD</div>
-<h2>荒野行者 · 复古四驱探险车</h2>
-<p>复古越野 4×4 三维探险车，含可开合车门、风化车漆、车顶装备与可查看的底盘。</p>
+<h2>와일드 워커 · 레트로 사륜 탐험차</h2>
+<p>레트로 오프로드 4x4 3D 탐험차. 열리고 닫히는 문, 바랜 도장, 루프 장비, 살펴볼 수 있는 하부 프레임이 있습니다.</p>
 <div class="row">
-<a class="badge cover" href="./offroad-expedition-4x4/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/offroad-expedition-4x4/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./offroad-expedition-4x4/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/offroad-expedition-4x4/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/agras-t50-teardown.webp" width="640" height="360" loading="lazy" decoding="async" alt="DJI AGRAS T50 · 农业无人机 3D 拆解与飞行">
-<div class="tag">THREE.JS / 拆解与飞行</div>
-<h2>DJI AGRAS T50 · 农业无人机 3D 拆解与飞行</h2>
-<p>交互拆解大疆 T50 的八组部件，观看从起飞、前进、双喷头撒药到降落的一程飞行。</p>
+<img class="project-shot" src="./assets/project-thumbnails/agras-t50-teardown.webp" width="640" height="360" loading="lazy" decoding="async" alt="DJI AGRAS T50 · 농업 드론 3D 분해와 비행">
+<div class="tag">THREE.JS / 분해와 비행</div>
+<h2>DJI AGRAS T50 · 농업 드론 3D 분해와 비행</h2>
+<p>DJI T50의 부품 8그룹을 직접 분해해 보고, 이륙, 전진, 이중 노즐 살포, 착륙까지 한 번의 비행을 지켜봅니다.</p>
 <div class="row">
-<a class="badge cover" href="./agras-t50-teardown/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/agras-t50-teardown/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./agras-t50-teardown/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/agras-t50-teardown/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/chongqing-8d-rain-box.webp" width="640" height="360" loading="lazy" decoding="async" alt="重庆 8D 山城雨夜微缩沙盘 · CHONGQING 8D RAIN BOX">
-<div class="tag">THREE.JS / 8D 山城沙盘 / GEMINI 4 NEON</div>
-<h2>重庆 8D 山城雨夜微缩沙盘 · CHONGQING 8D RAIN BOX</h2>
-<p>1:150 重庆 8D 三层立体剖面微缩沙盘：李子坝单轨穿楼、长江索道、巴渝吊脚楼老街与地下防空洞火锅（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/chongqing-8d-rain-box.webp" width="640" height="360" loading="lazy" decoding="async" alt="충칭 8D 산성 빗속의 밤 미니어처 · CHONGQING 8D RAIN BOX">
+<div class="tag">THREE.JS / 8D 산성 모형 / GEMINI 4 NEON</div>
+<h2>충칭 8D 산성 빗속의 밤 미니어처 · CHONGQING 8D RAIN BOX</h2>
+<p>1:150 충칭 8D 3층 입체 단면 미니어처. 리쯔바 모노레일의 건물 관통, 창장 케이블카, 바위 지방 조각루 옛 거리와 지하 방공호 훠궈를 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./chongqing-8d-rain-box/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/chongqing-8d-rain-box/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./chongqing-8d-rain-box/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/chongqing-8d-rain-box/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/temple-of-heaven-qiniandian.webp" width="640" height="360" loading="lazy" decoding="async" alt="北京天坛 · 祈年殿">
-<div class="tag">THREE.JS / 古建筑程序化复原 / GEMINI 4 NEON</div>
-<h2>北京天坛 · 祈年殿</h2>
-<p>纯代码程序化复原三层蓝琉璃瓦曲面攒尖顶、二十八柱、斗拱彩绘与三层汉白玉台基，支持错峰爆炸拆解与重组（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/temple-of-heaven-qiniandian.webp" width="640" height="360" loading="lazy" decoding="async" alt="베이징 천단 · 기년전">
+<div class="tag">THREE.JS / 고건축 절차적 복원 / GEMINI 4 NEON</div>
+<h2>베이징 천단 · 기년전</h2>
+<p>코드만으로 3층 청유리 기와 곡면 뾰족 지붕, 기둥 28개, 공포와 채색, 3층 백옥 기단을 절차적으로 복원했습니다. 단계별 분해와 재조립을 지원합니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./temple-of-heaven-qiniandian/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/temple-of-heaven-qiniandian/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./temple-of-heaven-qiniandian/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/temple-of-heaven-qiniandian/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/horizon-05-helicopter.webp" width="640" height="360" loading="lazy" decoding="async" alt="地平线 05 · 现代双发直升机">
-<div class="tag">THREE.JS / 航空器物研究 / GEMINI 4 NEON</div>
-<h2>地平线 05 · 现代双发直升机</h2>
-<p>单文件离线 Three.js 程序化现代轻型双发直升机摄影棚展示，含五叶旋翼联动、真实贯通涵道尾桨、三种涂装与平稳悬停（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/horizon-05-helicopter.webp" width="640" height="360" loading="lazy" decoding="async" alt="호라이즌 05 · 현대식 쌍발 헬리콥터">
+<div class="tag">THREE.JS / 항공기 연구 / GEMINI 4 NEON</div>
+<h2>호라이즌 05 · 현대식 쌍발 헬리콥터</h2>
+<p>단일 파일 오프라인 Three.js로 절차적으로 만든 현대식 경량 쌍발 헬리콥터 스튜디오 전시. 5엽 로터 연동, 실제로 관통되는 덕트형 테일 로터, 도장 3종, 안정적인 호버링을 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./horizon-05-helicopter/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/horizon-05-helicopter/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./horizon-05-helicopter/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/horizon-05-helicopter/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/interactive-koi-pond.webp" width="640" height="360" loading="lazy" decoding="async" alt="互动 3D 锦鲤池">
-<div class="tag">THREE.JS / 互动水景 / GEMINI 4 NEON</div>
-<h2>互动 3D 锦鲤池</h2>
-<p>俯视视角清澈青绿水景，实时波动折射与池底动态焦散，支持点击或拖拽投放红白/昭和/黄金/白金 3D 锦鲤、降雨、可移动漩涡与 Web Audio 合成水声（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/interactive-koi-pond.webp" width="640" height="360" loading="lazy" decoding="async" alt="인터랙티브 3D 비단잉어 연못">
+<div class="tag">THREE.JS / 인터랙티브 수경 / GEMINI 4 NEON</div>
+<h2>인터랙티브 3D 비단잉어 연못</h2>
+<p>위에서 내려다본 맑은 청록빛 수경. 실시간 물결 굴절과 바닥의 동적 코스틱이 있고, 클릭이나 드래그로 홍백/쇼와/황금/백금 3D 비단잉어를 풀고, 비를 내리고, 움직이는 소용돌이와 Web Audio 합성 물소리를 즐길 수 있습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./interactive-koi-pond/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/interactive-koi-pond/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./interactive-koi-pond/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/interactive-koi-pond/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/wonderlight-voxel-park.webp" width="640" height="360" loading="lazy" decoding="async" alt="奇光乐园 · 浮空岛像素风游乐园">
-<div class="tag">THREE.JS / 像素体素游乐园 / GEMINI 4 NEON</div>
-<h2>奇光乐园 · 浮空岛像素风游乐园</h2>
-<p>单文件离线 Three.js 浮空岛体素游乐园，含五座重力与联动动态游乐设施、昼夜黄昏灯光、烟花音效与高精度像素渲染（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/wonderlight-voxel-park.webp" width="640" height="360" loading="lazy" decoding="async" alt="기광 낙원 · 떠 있는 섬 픽셀풍 놀이공원">
+<div class="tag">THREE.JS / 픽셀 복셀 놀이공원 / GEMINI 4 NEON</div>
+<h2>기광 낙원 · 떠 있는 섬 픽셀풍 놀이공원</h2>
+<p>단일 파일 오프라인 Three.js 떠 있는 섬 복셀 놀이공원. 중력과 연동 놀이기구 5종, 낮밤과 황혼 조명, 불꽃놀이 효과음, 고정밀 픽셀 렌더링을 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./wonderlight-voxel-park/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/wonderlight-voxel-park/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./wonderlight-voxel-park/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/wonderlight-voxel-park/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/style-collector-suitcase.webp" width="640" height="360" loading="lazy" decoding="async" alt="画风收藏箱 · 四画风微缩旅行箱">
-<div class="tag">THREE.JS / 3D 艺术收藏品 / GEMINI 4 NEON</div>
-<h2>画风收藏箱 · 四画风微缩旅行箱</h2>
-<p>复古焦糖皮与旧黄铜旅行箱收纳四个不同造物规则的 3D 微缩世界（黏土面馆、立体纸雕站台、体素观星屋顶、黑白漫画侦探书桌），支持箱盖铰链开合、箱侧旋钮分档切换与四画风隐藏小猫（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/style-collector-suitcase.webp" width="640" height="360" loading="lazy" decoding="async" alt="화풍 수집함 · 네 가지 화풍 미니어처 여행 가방">
+<div class="tag">THREE.JS / 3D 아트 컬렉션 / GEMINI 4 NEON</div>
+<h2>화풍 수집함 · 네 가지 화풍 미니어처 여행 가방</h2>
+<p>레트로 캐러멜 가죽과 낡은 황동 여행 가방에 서로 다른 제작 규칙의 3D 미니어처 세계 네 개(점토 국숫집, 입체 종이 조각 승강장, 복셀 별 관측 옥상, 흑백 만화 탐정 책상)를 담았습니다. 뚜껑 경첩 여닫기, 옆면 노브 단계 전환, 화풍마다 숨은 고양이를 지원합니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./style-collector-suitcase/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/style-collector-suitcase/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./style-collector-suitcase/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/style-collector-suitcase/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/sunset-cliff-rv-diorama.webp" width="640" height="360" loading="lazy" decoding="async" alt="黄昏海崖房车营地 · 三渲二微缩景观">
-<div class="tag">THREE.JS / 三渲二微缩景观 / GEMINI 4 NEON</div>
-<h2>黄昏海崖房车营地 · 三渲二微缩景观</h2>
-<p>纯无 UI 三渲二日式二次元黄昏海崖房车营地微缩模型，完整正方形底座与全透明开窗 C 型房车（展开升顶、侧拓展舱与暖光全套内饰）、临崖营地、通湾石阶、旋转灯塔与粼粼暮海（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/sunset-cliff-rv-diorama.webp" width="640" height="360" loading="lazy" decoding="async" alt="황혼 해안 절벽 캠핑카 야영지 · 셀 셰이딩 미니어처">
+<div class="tag">THREE.JS / 셀 셰이딩 미니어처 / GEMINI 4 NEON</div>
+<h2>황혼 해안 절벽 캠핑카 야영지 · 셀 셰이딩 미니어처</h2>
+<p>UI 없는 셀 셰이딩 일본 애니풍 황혼 해안 절벽 캠핑카 야영지 미니어처. 정사각형 받침과 완전 투명 창의 C형 캠핑카(펼쳐 올라가는 지붕, 측면 확장 공간, 따뜻한 조명의 전체 내장), 절벽 위 야영지, 만으로 이어지는 돌계단, 회전 등대, 반짝이는 저녁 바다를 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./sunset-cliff-rv-diorama/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sunset-cliff-rv-diorama/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./sunset-cliff-rv-diorama/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/sunset-cliff-rv-diorama/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/offshore-marine-ranch.webp" width="640" height="360" loading="lazy" decoding="async" alt="风渔共生 · 海上牧场立体沙盘">
-<div class="tag">THREE.JS / 海洋沙盘 / GEMINI 4 NEON</div>
-<h2>风渔共生 · 海上牧场立体沙盘</h2>
-<p>单文件离线 Three.js 正方形海洋立体剖面沙盘，含平行四边形海上风机阵列、并排环形养殖场与穹顶监测平台、悬吊网箱系泊、真实透空 C 形沉箱鱼礁、人工藻场贝类、作业船浮标与分层水体地层剖面（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/offshore-marine-ranch.webp" width="640" height="360" loading="lazy" decoding="async" alt="풍어 공생 · 해상 목장 입체 모형">
+<div class="tag">THREE.JS / 해양 모형 / GEMINI 4 NEON</div>
+<h2>풍어 공생 · 해상 목장 입체 모형</h2>
+<p>단일 파일 오프라인 Three.js 정사각형 해양 입체 단면 모형. 평행사변형 해상 풍력 터빈 배열, 나란한 원형 양식장과 돔형 감시 플랫폼, 매달린 그물 케이지 계류, 실제로 뚫린 C형 케이슨 어초, 인공 해조장과 패류, 작업선과 부표, 층별 수층 단면을 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./offshore-marine-ranch/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/offshore-marine-ranch/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./offshore-marine-ranch/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/offshore-marine-ranch/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/genshin-celestia.webp" width="640" height="360" loading="lazy" decoding="async" alt="原神 · 天空岛 Celestia">
-<div class="tag">THREE.JS / 电影级天空神域 / GEMINI 4 NEON</div>
-<h2>原神 · 天空岛 Celestia</h2>
-<p>单文件离线 Three.js + TypeScript 还原《原神》天空岛，含巨型倒悬主岛、八座环形浮岛拱桥柱廊、多层白石尖塔、交错金色天体仪、悬空瀑布与高空云海提瓦特远景（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/genshin-celestia.webp" width="640" height="360" loading="lazy" decoding="async" alt="원신 · 천공의 섬 Celestia">
+<div class="tag">THREE.JS / 영화급 천공 신역 / GEMINI 4 NEON</div>
+<h2>원신 · 천공의 섬 Celestia</h2>
+<p>단일 파일 오프라인 Three.js + TypeScript로 〈원신〉의 천공의 섬을 재현했습니다. 거꾸로 매달린 거대한 본섬, 고리 모양으로 늘어선 부유섬 8개와 아치교 열주, 여러 층의 흰 돌 첨탑, 교차하는 금빛 천체의, 공중 폭포, 높은 구름바다 너머 테이바트 원경을 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./genshin-celestia/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/genshin-celestia/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./genshin-celestia/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/genshin-celestia/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/hongqiao-chunshi.webp" width="640" height="360" loading="lazy" decoding="async" alt="虹桥春市 · 汴河三维体素长卷">
-<div class="tag">THREE.JS / 体素微缩 / GEMINI 4 NEON</div>
-<h2>虹桥春市 · 汴河三维体素长卷</h2>
-<p>以《清明上河图》虹桥与汴河市井为原型的三维体素微缩世界，含双套贯木编拱虹桥、桥上六摊、两岸十三座宋式商铺酒楼茶肆、四艘宋船倒桅穿桥与 54 名动态人物，另附离线单文件版（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/hongqiao-chunshi.webp" width="640" height="360" loading="lazy" decoding="async" alt="홍교 봄 장터 · 변하 3D 복셀 두루마리">
+<div class="tag">THREE.JS / 복셀 미니어처 / GEMINI 4 NEON</div>
+<h2>홍교 봄 장터 · 변하 3D 복셀 두루마리</h2>
+<p>〈청명상하도〉의 홍교와 변하 시장 풍경을 바탕으로 한 3D 복셀 미니어처 세계. 목재를 엮어 만든 이중 아치 홍교, 다리 위 노점 6곳, 양쪽 기슭의 송나라식 상점·주루·찻집 13채, 돛대를 눕히고 다리를 지나는 송나라 배 4척, 움직이는 인물 54명이 있으며 오프라인 단일 파일 버전도 함께 있습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./hongqiao-chunshi/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/hongqiao-chunshi/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./hongqiao-chunshi/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/hongqiao-chunshi/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/air-mail-skyship.webp" width="640" height="360" loading="lazy" decoding="async" alt="Air Mail · 浮空邮船">
-<div class="tag">WEBGL / 蒸汽朋克 / GEMINI 4 NEON</div>
-<h2>Air Mail · 浮空邮船</h2>
-<p>纯原生 HTML+CSS+JS+WebGL 低多边形蒸汽朋克浮空邮船，暖橙与雾紫高空云海，含 9 段木肋船体、船尾观景回廊、压力表飞轮锅炉、绳梯与多肋翼帆，支持 360° 旋转缩放、点击烟囱喷白蒸汽与点击船帆收放（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/air-mail-skyship.webp" width="640" height="360" loading="lazy" decoding="async" alt="Air Mail · 떠 있는 우편선">
+<div class="tag">WEBGL / 스팀펑크 / GEMINI 4 NEON</div>
+<h2>Air Mail · 떠 있는 우편선</h2>
+<p>순수 HTML+CSS+JS+WebGL로 만든 로우폴리 스팀펑크 떠 있는 우편선. 따뜻한 주황과 안개 보라색 고공 구름바다, 목재 늑골 선체 9마디, 선미 전망 회랑, 압력계와 플라이휠 보일러, 줄사다리, 여러 늑골의 날개 돛을 담았습니다. 360° 회전과 확대/축소, 굴뚝 클릭 시 흰 증기 분출, 돛 클릭 시 펼침/접힘을 지원합니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./air-mail-skyship/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/air-mail-skyship/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./air-mail-skyship/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/air-mail-skyship/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/cologne-cathedral.webp" width="640" height="360" loading="lazy" decoding="async" alt="科隆大教堂 · Kölner Dom">
-<div class="tag">THREE.JS / 哥特式建筑 / 昼夜光影 / GEMINI 4 NEON</div>
-<h2>科隆大教堂 · Kölner Dom</h2>
-<p>单文件 Three.js 高精度复刻科隆大教堂，含 157.3m 穿孔镂空双塔、双层飞扶壁森林、南耳堂里希特彩绘花窗、东端七座放射状礼拜堂、莱茵河霍亨索伦桥与蓝调时刻建筑夜景（Gemini 4 Neon 生成）</p>
+<img class="project-shot" src="./assets/project-thumbnails/cologne-cathedral.webp" width="640" height="360" loading="lazy" decoding="async" alt="쾰른 대성당 · Kölner Dom">
+<div class="tag">THREE.JS / 고딕 건축 / 낮밤 조명 / GEMINI 4 NEON</div>
+<h2>쾰른 대성당 · Kölner Dom</h2>
+<p>단일 파일 Three.js로 쾰른 대성당을 고정밀 재현했습니다. 높이 157.3m의 투각 쌍탑, 이중 플라잉 버트레스 숲, 남쪽 트랜셉트의 리히터 스테인드글라스, 동쪽 끝의 방사형 예배당 7개, 라인강 호엔촐레른 다리, 블루 아워 야경을 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./cologne-cathedral/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/cologne-cathedral/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./cologne-cathedral/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/cologne-cathedral/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/iphone-duo.webp" width="640" height="360" loading="lazy" decoding="async" alt="DUO · 折叠之境 — iPhone Duo 3D 交互展示">
-<div class="tag">THREE.JS / 3D 产品建模与拆解 / GEMINI 4 NEON</div>
-<h2>DUO · 折叠之境 — iPhone Duo 3D 交互展示</h2>
-<p>依据 Apple 官方 CAD 尺寸图与 127676 内部图构建的 iPhone Duo 3D 展示与配置页，支持 0°–180° 柔性折叠、16 组部件分层拆解、内外双屏网页模拟与壁纸同步，并附纯离线单文件（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/iphone-duo.webp" width="640" height="360" loading="lazy" decoding="async" alt="DUO · 접힘의 세계 — iPhone Duo 3D 인터랙티브 전시">
+<div class="tag">THREE.JS / 3D 제품 모델링과 분해 / GEMINI 4 NEON</div>
+<h2>DUO · 접힘의 세계 — iPhone Duo 3D 인터랙티브 전시</h2>
+<p>Apple 공식 CAD 치수도와 127676 내부도를 바탕으로 만든 iPhone Duo 3D 전시 및 구성 페이지. 0°~180° 플렉시블 접힘, 16개 부품 그룹의 층별 분해, 안팎 듀얼 화면 웹 시뮬레이션과 배경화면 동기화를 지원하며 순수 오프라인 단일 파일도 있습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./iphone-duo/dist/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/iphone-duo/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./iphone-duo/dist/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/iphone-duo/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/theropod-skeleton-hall.webp" width="640" height="360" loading="lazy" decoding="async" alt="自然历史博物馆 · 兽脚类骨架展厅">
-<div class="tag">WEBGL / 恐龙骨架展厅 / GEMINI 4 NEON</div>
-<h2>自然历史博物馆 · 兽脚类骨架展厅</h2>
-<p>纯原生 WebGL 单文件离线三维展厅，中央钢丝悬吊高精度脆弱异特龙骨架（含镂空眶前孔头骨、含气侧凹脊椎、四段交错腹肋与三指弯爪），配抛光镜面反射地面、体积射灯、四座可读中文展牌化石展台、点击骨骼高亮打标及自动讲解巡览（Gemini 4 Neon 生成）</p>
+<img class="project-shot" src="./assets/project-thumbnails/theropod-skeleton-hall.webp" width="640" height="360" loading="lazy" decoding="async" alt="자연사 박물관 · 수각류 골격 전시장">
+<div class="tag">WEBGL / 공룡 골격 전시장 / GEMINI 4 NEON</div>
+<h2>자연사 박물관 · 수각류 골격 전시장</h2>
+<p>순수 WebGL 단일 파일 오프라인 3D 전시장. 중앙에 강선으로 매단 고정밀 알로사우루스 골격(뚫린 안와 앞 구멍 두개골, 공기 주머니 측면 오목 척추, 네 마디로 엇갈린 복늑골, 세 갈래 굽은 발톱), 광택 거울 반사 바닥, 볼류메트릭 스포트라이트, 설명 패널이 있는 화석 전시대 4개, 뼈를 클릭하면 강조·표시, 자동 해설 투어를 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./theropod-skeleton-hall/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/theropod-skeleton-hall/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./theropod-skeleton-hall/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/theropod-skeleton-hall/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/cassette-walkman.webp" width="640" height="360" loading="lazy" decoding="async" alt="FIELD TP-01 · 3D 便携磁带随身听">
-<div class="tag">WEBGL2 / GLSL / 工业设计 / GEMINI 4 HYDROGEN</div>
-<h2>FIELD TP-01 · 3D 便携磁带随身听</h2>
-<p>纯原生 WebGL2 与手写 GLSL ES 3.00 渲染的 Dieter Rams 风格便携磁带随身听，含程序化柔光箱 PBR 材质、SDF 点阵屏、阻尼弹仓、物理卷轴变速与 Web Audio 磁带音效（Gemini 4 Hydrogen 生成）</p>
+<img class="project-shot" src="./assets/project-thumbnails/cassette-walkman.webp" width="640" height="360" loading="lazy" decoding="async" alt="FIELD TP-01 · 3D 휴대용 카세트 워크맨">
+<div class="tag">WEBGL2 / GLSL / 산업 디자인 / GEMINI 4 HYDROGEN</div>
+<h2>FIELD TP-01 · 3D 휴대용 카세트 워크맨</h2>
+<p>순수 WebGL2와 직접 작성한 GLSL ES 3.00으로 렌더링한 디터 람스 스타일 휴대용 카세트 워크맨. 절차적 소프트박스 PBR 재질, SDF 점 매트릭스 화면, 댐퍼 카세트 칸, 물리 릴 변속, Web Audio 테이프 효과음을 담았습니다 (Gemini 4 Hydrogen 생성).</p>
 <div class="row">
-<a class="badge cover" href="./cassette-walkman/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/cassette-walkman/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./cassette-walkman/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/cassette-walkman/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/mochi-foundry.webp" width="640" height="360" loading="lazy" decoding="async" alt="MOCHI FOUNDRY 星光工坊 · 匠人版">
-<div class="tag">HTML5 CANVAS / 互动节奏烘焙小游戏 / GEMINI 4 HYDROGEN</div>
-<h2>MOCHI FOUNDRY 星光工坊 · 匠人版</h2>
-<p>单文件 1.43 MB 原创明治京都和果子节拍烘焙动作游戏，内嵌手绘水彩 WebP 图集与 31 段 44.1 kHz 声学乐器/拟音/中文语音，含 120 BPM 采样锁定、双杉木臼弹弓库边、15 章节与 5 场公会大师首领战（Gemini 4 Hydrogen 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/mochi-foundry.webp" width="640" height="360" loading="lazy" decoding="async" alt="MOCHI FOUNDRY 별빛 공방 · 장인판">
+<div class="tag">HTML5 CANVAS / 인터랙티브 리듬 베이킹 미니 게임 / GEMINI 4 HYDROGEN</div>
+<h2>MOCHI FOUNDRY 별빛 공방 · 장인판</h2>
+<p>단일 파일 1.43MB의 오리지널 메이지 교토 화과자 비트 베이킹 액션 게임. 손그림 수채 WebP 아틀라스와 44.1kHz 어쿠스틱 악기/폴리/중국어 음성 31개가 내장돼 있고, 120 BPM 샘플 고정, 삼나무 절구 두 개 새총 쿠션, 15개 챕터, 길드 마스터 보스전 5회를 담았습니다 (Gemini 4 Hydrogen 생성).</p>
 <div class="row">
-<a class="badge cover" href="./mochi-foundry/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/mochi-foundry/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./mochi-foundry/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/mochi-foundry/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 <div class="card">
-<img class="project-shot" src="./assets/project-thumbnails/apollo-lunar-rover.webp" width="640" height="360" loading="lazy" decoding="async" alt="阿波罗月球车 · NASA LRV">
-<div class="tag">THREE.JS / 航天载具 / 物理悬挂 / GEMINI 4 NEON</div>
-<h2>阿波罗月球车 · NASA LRV</h2>
-<p>参照 NASA LS006-002-2H 与阿波罗登月实拍打造的单文件交互式月球车，含 3D 编织金属丝网车轮、双横臂扭力杆悬挂与双桥阿克曼转向、LM Quad-1 三段折叠收拢状态、编织尼龙座椅及实时贴地月面驾驶（Gemini 4 Neon 生成）。</p>
+<img class="project-shot" src="./assets/project-thumbnails/apollo-lunar-rover.webp" width="640" height="360" loading="lazy" decoding="async" alt="아폴로 월면차 · NASA LRV">
+<div class="tag">THREE.JS / 우주 탐사 차량 / 물리 서스펜션 / GEMINI 4 NEON</div>
+<h2>아폴로 월면차 · NASA LRV</h2>
+<p>NASA LS006-002-2H와 아폴로 달 착륙 실제 촬영 자료를 참고해 만든 단일 파일 인터랙티브 월면차. 3D 직조 금속 와이어 메시 바퀴, 더블 위시본 토션바 서스펜션과 2축 애커먼 조향, LM Quad-1 3단 접이식 수납 상태, 직조 나일론 시트, 실시간 월면 주행을 담았습니다 (Gemini 4 Neon 생성).</p>
 <div class="row">
-<a class="badge cover" href="./apollo-lunar-rover/index.html">可交互</a>
-<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/apollo-lunar-rover/README.md" target="_blank" rel="noopener noreferrer">主生成提示 ↗</a>
+<a class="badge cover" href="./apollo-lunar-rover/index.html">인터랙티브</a>
+<a class="prompt-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/apollo-lunar-rover/README.md" target="_blank" rel="noopener noreferrer">주요 생성 프롬프트 ↗</a>
 </div>
 </div>
 </div>
 <div id="gallery-empty" class="empty-state" hidden>
-<p>没有找到符合当前搜索或分类条件的作品</p>
-<button type="button" id="gallery-empty-reset" class="action-btn">重置全部筛选</button>
+<p>현재 검색이나 분류 조건에 맞는 작품을 찾지 못했어요</p>
+<button type="button" id="gallery-empty-reset" class="action-btn">필터 모두 초기화</button>
 </div>
-<button type="button" id="back-to-top" class="back-to-top" aria-label="返回顶部" hidden>↑ 返回顶部</button>
+<button type="button" id="back-to-top" class="back-to-top" aria-label="맨 위로" hidden>↑ 맨 위로</button>
 <footer>
-<a class="foot-cta" href="https://github.com/fanhuayishiy/ai-demo" target="_blank" rel="noopener noreferrer"><span class="star">★</span><span>觉得有用？去 GitHub 给个项目 Star，提示词与源码都在那里</span></a>
-<div><a class="license-link" href="https://github.com/fanhuayishiy/ai-demo" target="_blank" rel="noopener noreferrer">fanhuayishiy / ai-demo</a> · <a class="license-link" href="./stats/">项目统计</a> · <a class="license-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · 友链：<a class="license-link" href="https://linux.do/" target="_blank" rel="noopener noreferrer">LINUX DO 社区</a></div>
+<a class="foot-cta" href="https://github.com/fanhuayishiy/ai-demo" target="_blank" rel="noopener noreferrer"><span class="star">★</span><span>도움이 됐나요? GitHub에서 프로젝트에 Star를 눌러 주세요. 프롬프트와 소스 코드가 모두 거기 있어요.</span></a>
+<div><a class="license-link" href="https://github.com/fanhuayishiy/ai-demo" target="_blank" rel="noopener noreferrer">fanhuayishiy / ai-demo</a> · <a class="license-link" href="./stats/">프로젝트 통계</a> · <a class="license-link" href="https://github.com/fanhuayishiy/ai-demo/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> · 친구 링크:<a class="license-link" href="https://linux.do/" target="_blank" rel="noopener noreferrer">LINUX DO 커뮤니티</a></div>
 </footer>
 </body>
 </html>

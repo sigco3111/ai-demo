@@ -12,9 +12,9 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'shot-dialog';
   dialog.setAttribute('aria-labelledby', 'shot-dialog-title');
-  dialog.innerHTML = '<button class="shot-close" type="button" aria-label="关闭图片预览">×</button>' +
+  dialog.innerHTML = '<button class="shot-close" type="button" aria-label="이미지 미리보기 닫기">×</button>' +
     '<img class="shot-dialog-image" alt=""><div class="shot-dialog-footer">' +
-    '<h2 id="shot-dialog-title"></h2><a class="shot-project-link">进入项目 →</a></div>';
+    '<h2 id="shot-dialog-title"></h2><a class="shot-project-link">프로젝트 열기 →</a></div>';
   document.body.append(dialog);
   let timer, pendingImage, activeImage, opener;
   const hideHover = () => {
@@ -56,8 +56,8 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'shot-zoom';
-    button.textContent = '放大 ⤢';
-    button.setAttribute('aria-label', `放大预览：${titleOf(image)}`);
+    button.textContent = '확대 ⤢';
+    button.setAttribute('aria-label', `확대 미리보기: ${titleOf(image)}`);
     button.setAttribute('aria-haspopup', 'dialog');
     button.addEventListener('click', () => openImage(image, button));
     image.after(button);
