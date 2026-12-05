@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-studio-theme="soft-studio">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DUO · 折叠之境 — iPhone Duo 3D 交互展示与配置</title>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <main id="duo-stage" class="viewport-stage" aria-label="iPhone Duo 3D 交互展示区"></main>
+      <div id="duo-webgl-fallback" class="webgl-fallback" hidden role="alert">
+        <div class="fallback-card">
+          <span class="brand-code">DUO//CORE</span>
+          <h2>无法启动 3D WebGL 视图</h2>
+          <p id="duo-webgl-error-msg">当前浏览器不支持或禁用了 WebGL。</p>
+          <p class="fallback-hint">请尝试开启浏览器硬件加速，或在最新版本的 Chrome / Edge / Safari / Firefox 中重新打开。</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

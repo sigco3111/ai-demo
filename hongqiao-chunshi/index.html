@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>虹桥春市 · 汴河三维体素长卷</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- 左上角极简印章式标题 -->
+    <header class="title-badge" aria-label="作品标题">
+      <span class="seal">汴</span>
+      <div class="title-text">
+        <h1>虹桥春市</h1>
+        <p>宋韵木拱 · 汴河市井体素微缩</p>
+      </div>
+    </header>
+
+    <!-- 底部紧凑控制条 -->
+    <nav class="control-dock" aria-label="场景控制">
+      <div class="control-group">
+        <button id="btn-play" class="ctrl-btn primary" title="播放 / 暂停 (空格)" aria-label="播放或暂停">
+          <svg id="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <rect x="6" y="4" width="4.5" height="16" rx="1"/>
+            <rect x="13.5" y="4" width="4.5" height="16" rx="1"/>
+          </svg>
+          <svg id="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="display:none">
+            <polygon points="6,4 20,12 6,20"/>
+          </svg>
+          <span id="lbl-play">暂停</span>
+        </button>
+
+        <button id="btn-speed" class="ctrl-btn" title="快进倍速切换 (F)" aria-label="快进倍速">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+            <polygon points="3,5 12,12 3,19"/>
+            <polygon points="12,5 21,12 12,19"/>
+          </svg>
+          <span id="lbl-speed">1×</span>
+        </button>
+
+        <button id="btn-reset" class="ctrl-btn" title="恢复初始视角 (R)" aria-label="恢复初始视角">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <polyline points="3 3 3 8 8 8"/>
+          </svg>
+          <span>重置视角</span>
+        </button>
+      </div>
+
+      <span class="dock-divider" aria-hidden="true"></span>
+
+      <div class="control-group view-presets">
+        <button class="preset-btn active" data-view="hero" title="全景总览 (1)">全景</button>
+        <button class="preset-btn" data-view="arch" title="斜侧观木拱与船过桥洞 (2)">桥侧拱架</button>
+        <button class="preset-btn" data-view="market" title="近赏桥上市集与摊贩 (3)">桥上市集</button>
+        <button class="preset-btn" data-view="wharf" title="码头舟运与临水茶肆 (4)">水岸码头</button>
+        <button class="preset-btn" data-view="alley" title="两岸街巷与市井酒楼 (5)">街市酒楼</button>
+      </div>
+    </nav>
+
+    <!-- 右下角简短操作提示 -->
+    <aside class="hint-pill" id="hint-pill">
+      <span class="hint-text">左键旋转 · 右键/Shift拖拽平移 · 滚轮缩放 · WASD漫游 · 空格暂停</span>
+      <button id="btn-hint-toggle" class="hint-close" title="收起或展开提示" aria-label="收起提示">?</button>
+    </aside>
+
+    <!-- 加载提示（极快构建完成后自动淡出） -->
+    <div id="loading-veil" class="loading-veil">
+      <div class="loading-card">
+        <div class="loading-seal">虹桥</div>
+        <p>正在构筑汴河体素长卷…</p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

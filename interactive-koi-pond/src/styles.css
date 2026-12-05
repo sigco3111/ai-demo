@@ -1,0 +1,582 @@
+:root {
+  --water-deep: #145a63;
+  --glass-bg: rgba(7, 32, 38, 0.52);
+  --glass-bg-hover: rgba(14, 52, 60, 0.68);
+  --glass-active: rgba(34, 118, 116, 0.56);
+  --glass-border: rgba(212, 245, 240, 0.2);
+  --glass-border-strong: rgba(132, 236, 218, 0.55);
+  --ink-primary: #f2faf8;
+  --ink-muted: rgba(215, 240, 236, 0.72);
+  --accent-jade: #6ee2ce;
+
+  --font-display: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-ui: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--water-deep);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#pond-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+#ui-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* =========================================================================
+   HUD LAYER & HIDE-UI SCREEN RECORDING TRANSITION
+   ========================================================================= */
+.hud-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hud-layer.is-hidden {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none !important;
+}
+
+.hud-layer.is-hidden * {
+  pointer-events: none !important;
+}
+
+/* =========================================================================
+   TOP BAR: BRAND BADGE & POND CONTROLS
+   ========================================================================= */
+.top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.pond-brand {
+  pointer-events: auto;
+  padding: 9px 15px 10px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 10px 30px rgba(3, 18, 22, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+.brand-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-jade);
+  align-self: center;
+  opacity: 0.8;
+}
+
+.fish-count {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.brand-hint {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  max-height: 24px;
+  overflow: hidden;
+  transition: opacity 0.45s ease, max-height 0.45s ease, margin-top 0.45s ease;
+}
+
+.brand-hint.is-dismissed {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+}
+
+.control-bar {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: 0 10px 32px rgba(3, 18, 22, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ctrl-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(212, 245, 240, 0.18);
+  margin: 0 2px;
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(212, 245, 240, 0.22);
+}
+
+.ctrl-btn:active {
+  transform: scale(0.96);
+}
+
+.ctrl-btn:focus-visible,
+.koi-card:focus-visible,
+.restore-ui-btn:focus-visible {
+  outline: 2px solid var(--accent-jade);
+  outline-offset: 2px;
+}
+
+.ctrl-btn.is-active {
+  background: var(--glass-active);
+  border-color: var(--glass-border-strong);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(102, 226, 206, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ctrl-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.ctrl-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ctrl-btn.is-active .icon-spin-able svg {
+  animation: gentleSpin 5s linear infinite;
+}
+
+@keyframes gentleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================================
+   BOTTOM SEMI-TRANSPARENT KOI SELECTION DOCK
+   ========================================================================= */
+.koi-dock-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.koi-dock {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(112px, 138px));
+  gap: 8px;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  box-shadow: 0 16px 42px rgba(2, 16, 21, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.koi-card {
+  appearance: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 9px;
+  border-radius: 15px;
+  border: 1px solid rgba(220, 245, 242, 0.12);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  cursor: grab;
+  touch-action: none;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease,
+    box-shadow 0.22s ease, opacity 0.2s ease;
+}
+
+.koi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--card-accent) 22%, transparent), transparent 68%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.koi-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.095);
+  border-color: rgba(225, 248, 244, 0.32);
+  box-shadow: 0 10px 24px rgba(3, 18, 22, 0.26);
+}
+
+.koi-card:hover::before {
+  opacity: 1;
+}
+
+.koi-card:active {
+  cursor: grabbing;
+  transform: translateY(-1px) scale(0.97);
+}
+
+.koi-card.is-dragging-source {
+  opacity: 0.48;
+  transform: scale(0.95);
+}
+
+.koi-card.is-spawned {
+  animation: cardPulse 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--card-accent) 60%, transparent);
+  }
+  45% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 8px transparent;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.koi-card-art {
+  width: 44px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.koi-card:hover .koi-card-art {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.koi-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.koi-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  pointer-events: none;
+}
+
+.koi-card-name {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.koi-card-sub {
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+/* =========================================================================
+   DRAG-TO-PLACE FLOATING KOI PREVIEW
+   ========================================================================= */
+.drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 98px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 40;
+  filter: drop-shadow(0 12px 18px rgba(3, 20, 24, 0.48));
+  transition: opacity 0.14s ease;
+  will-change: transform;
+}
+
+.drag-ghost.is-active {
+  opacity: 0.94;
+}
+
+.drag-ghost.is-over-dock {
+  opacity: 0.4;
+}
+
+/* =========================================================================
+   UNOBTRUSIVE RESTORE UI BUTTON (FOR CLEAN SCREEN RECORDING)
+   ========================================================================= */
+.restore-ui-btn {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 30;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(8, 28, 34, 0.42);
+  border: 1px solid rgba(212, 245, 240, 0.18);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.32s ease, transform 0.32s ease, background 0.2s ease;
+}
+
+.restore-ui-btn.is-visible {
+  pointer-events: auto;
+  opacity: 0.22;
+  transform: translateY(0);
+}
+
+.restore-ui-btn.is-visible:hover,
+.restore-ui-btn.is-visible:focus-visible {
+  opacity: 0.96;
+  background: rgba(11, 38, 46, 0.72);
+}
+
+.restore-ui-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================================================
+   SUBTLE FLOATING TOAST
+   ========================================================================= */
+.pond-toast {
+  position: fixed;
+  top: max(70px, calc(env(safe-area-inset-top) + 56px));
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(7, 25, 31, 0.66);
+  border: 1px solid rgba(212, 245, 240, 0.2);
+  color: var(--ink-primary);
+  font-size: 0.76rem;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.26s ease;
+  white-space: nowrap;
+  z-index: 35;
+}
+
+.pond-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================================================
+   MOBILE & TABLET RESPONSIVE ADAPTATION
+   ========================================================================= */
+@media (max-width: 900px) {
+  .brand-hint {
+    display: none;
+  }
+
+  .pond-brand {
+    padding: 8px 13px;
+  }
+}
+
+@media (max-width: 720px) {
+  .hud-layer {
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pond-brand {
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .brand-title {
+    font-size: 1.12rem;
+  }
+
+  .control-bar {
+    width: 100%;
+    max-width: 440px;
+    justify-content: center;
+    border-radius: 16px;
+    padding: 4px;
+    gap: 3px;
+  }
+
+  .ctrl-divider {
+    display: none;
+  }
+
+  .ctrl-btn {
+    font-size: 0.7rem;
+    padding: 7px 8px;
+    gap: 4px;
+    min-height: 34px;
+  }
+
+  .ctrl-icon,
+  .ctrl-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .koi-dock {
+    width: 100%;
+    max-width: 440px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    padding: 6px;
+    border-radius: 18px;
+  }
+
+  .koi-card {
+    padding: 6px 4px 7px;
+    border-radius: 12px;
+    gap: 2px;
+  }
+
+  .koi-card-art {
+    width: 34px;
+    height: 44px;
+  }
+
+  .koi-card-name {
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .koi-card-sub {
+    display: none;
+  }
+
+  .pond-toast {
+    top: auto;
+    bottom: max(104px, calc(env(safe-area-inset-bottom) + 96px));
+    font-size: 0.72rem;
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctrl-btn.is-active .icon-spin-able svg {
+    animation: none;
+  }
+}

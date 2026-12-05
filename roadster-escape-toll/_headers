@@ -1,0 +1,21 @@
+# Cloudflare Pages 缓存策略
+# 规则按顺序匹配，后匹配的覆盖先匹配的
+
+/*.js
+  Cache-Control: public, max-age=600, must-revalidate
+
+/*.css
+  Cache-Control: public, max-age=600, must-revalidate
+
+# 第三方库：文件名带版本号（three-r149.min.js），改版本就换文件名
+# 不要加 immutable —— URL 不含内容哈希，加了会让新版本永远命中旧缓存
+/libs/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# 分享卡片图：一天
+/*.jpg
+  Cache-Control: public, max-age=86400
+
+# 入口 HTML 每次校验，保证发版立即生效
+/
+  Cache-Control: public, max-age=0, must-revalidate

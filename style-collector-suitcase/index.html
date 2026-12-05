@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>画风收藏箱 — Style Collector's Suitcase</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <div id="canvas-stage" class="canvas-stage" aria-label="画风收藏箱交互式3D作品"></div>
+
+      <!-- Top-left minimalist museum plaque -->
+      <header class="plaque" aria-live="polite">
+        <div class="plaque-title-row">
+          <h1 class="work-title">画风收藏箱</h1>
+          <span class="brass-rule" aria-hidden="true"></span>
+          <span id="world-style-tag" class="style-tag">手工黏土</span>
+        </div>
+        <div class="world-caption-row">
+          <span id="world-numeral" class="world-numeral">I</span>
+          <span id="world-name" class="world-name">雨夜一碗面</span>
+        </div>
+      </header>
+
+      <!-- Top-right subtle instrument controls -->
+      <div class="controls-bar" role="toolbar" aria-label="作品控制">
+        <button id="btn-toggle-case" class="ctrl-btn" type="button" title="打开或合上旅行箱">
+          <svg class="ctrl-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="2.2" y="5.2" width="13.6" height="9.6" rx="1.6" stroke="currentColor" stroke-width="1.35" />
+            <path d="M6.4 5.2V3.8C6.4 3.1 6.9 2.6 7.6 2.6H10.4C11.1 2.6 11.6 3.1 11.6 3.8V5.2" stroke="currentColor" stroke-width="1.35" />
+            <path d="M2.2 9.4H15.8" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          <span id="label-toggle-case" class="ctrl-label">合上箱子</span>
+        </button>
+
+        <button id="btn-toggle-motion" class="ctrl-btn" type="button" title="暂停或继续环境微动画" aria-pressed="false">
+          <svg id="icon-motion-pause" class="ctrl-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="4.8" y="3.8" width="2.6" height="10.4" rx="0.8" fill="currentColor" />
+            <rect x="10.6" y="3.8" width="2.6" height="10.4" rx="0.8" fill="currentColor" />
+          </svg>
+          <svg id="icon-motion-play" class="ctrl-icon hidden" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M5.4 3.9L14.2 9L5.4 14.1V3.9Z" fill="currentColor" />
+          </svg>
+          <span id="label-toggle-motion" class="ctrl-label">暂停微动</span>
+        </button>
+
+        <button id="btn-reset-view" class="ctrl-btn" type="button" title="重置默认三分之四视角">
+          <svg class="ctrl-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M14.2 9A5.2 5.2 0 1 1 12.6 5.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M12.9 2.7V5.6H10" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="ctrl-label">重置视角</span>
+        </button>
+      </div>
+
+      <!-- Bottom-center horological detent scale for the four worlds -->
+      <nav class="dial-dock" aria-label="切换微缩世界">
+        <div class="dial-scale" role="tablist" aria-label="四个世界">
+          <button class="scale-item is-active" type="button" role="tab" aria-selected="true" data-world="0">
+            <span class="scale-tick" aria-hidden="true"></span>
+            <span class="scale-num">I</span>
+            <span class="scale-label">雨夜一碗面</span>
+          </button>
+          <button class="scale-item" type="button" role="tab" aria-selected="false" data-world="1">
+            <span class="scale-tick" aria-hidden="true"></span>
+            <span class="scale-num">II</span>
+            <span class="scale-label">森林末班车</span>
+          </button>
+          <button class="scale-item" type="button" role="tab" aria-selected="false" data-world="2">
+            <span class="scale-tick" aria-hidden="true"></span>
+            <span class="scale-num">III</span>
+            <span class="scale-label">屋顶观星人</span>
+          </button>
+          <button class="scale-item" type="button" role="tab" aria-selected="false" data-world="3">
+            <span class="scale-tick" aria-hidden="true"></span>
+            <span class="scale-num">IV</span>
+            <span class="scale-label">午夜未结案</span>
+          </button>
+        </div>
+        <p id="interaction-hint" class="interaction-hint">
+          拖拽旋转 · 滚轮缩放 · 转动箱侧旋钮或下方刻度切换世界
+        </p>
+      </nav>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

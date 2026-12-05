@@ -1,0 +1,281 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e6dcc8;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Serif SC", system-ui, sans-serif;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#scene-canvas:active {
+  cursor: grabbing;
+}
+
+/* 左上角宋式印章标题卡（极简、不遮挡主体） */
+.title-badge {
+  position: fixed;
+  top: 16px;
+  left: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 10px;
+  background: rgba(31, 26, 21, 0.68);
+  border: 1px solid rgba(235, 220, 192, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f4ead6;
+  box-shadow: 0 8px 24px rgba(24, 18, 12, 0.18);
+  pointer-events: none;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: #a83c2c;
+  border: 1px solid rgba(255, 224, 200, 0.35);
+  color: #fdf3e3;
+  font-family: "KaiTi", "STKaiti", "FangSong", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px rgba(90, 20, 12, 0.35);
+}
+
+.title-text h1 {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  color: #f8efe0;
+}
+
+.title-text p {
+  font-size: 11px;
+  color: rgba(240, 227, 202, 0.74);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+/* 底部紧凑控制条 */
+.control-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(30, 25, 20, 0.74);
+  border: 1px solid rgba(235, 220, 192, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px rgba(20, 15, 10, 0.26);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(235, 220, 192, 0.22);
+  flex-shrink: 0;
+}
+
+.ctrl-btn,
+.preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #efe4ce;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.ctrl-btn:hover,
+.preset-btn:hover {
+  background: rgba(240, 224, 194, 0.14);
+}
+
+.ctrl-btn.primary {
+  background: rgba(176, 70, 50, 0.85);
+  border-color: rgba(255, 212, 186, 0.25);
+  color: #fff6ea;
+}
+
+.ctrl-btn.primary:hover {
+  background: rgba(196, 82, 58, 0.94);
+}
+
+.ctrl-btn.fast-active {
+  background: rgba(201, 147, 68, 0.34);
+  border-color: rgba(234, 188, 108, 0.55);
+  color: #ffe8b8;
+}
+
+.preset-btn {
+  padding: 0 10px;
+  color: rgba(239, 228, 206, 0.8);
+}
+
+.preset-btn.active {
+  background: rgba(235, 220, 192, 0.2);
+  border-color: rgba(235, 220, 192, 0.35);
+  color: #fff7e8;
+}
+
+/* 右上角简短操作提示（与左上标题对称，彻底不与底部控制栏重叠） */
+.hint-pill {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+  border-radius: 999px;
+  background: rgba(30, 25, 20, 0.64);
+  border: 1px solid rgba(235, 220, 192, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(242, 232, 212, 0.88);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.hint-pill.collapsed {
+  padding: 5px;
+}
+
+.hint-pill.collapsed .hint-text {
+  display: none;
+}
+
+.hint-close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(235, 220, 192, 0.26);
+  background: rgba(235, 220, 192, 0.1);
+  color: #f4ead6;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hint-close:hover {
+  background: rgba(235, 220, 192, 0.24);
+}
+
+/* 加载过渡幕布 */
+.loading-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9dfd0;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.loading-veil.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #4b3a2b;
+}
+
+.loading-seal {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: #a83c2c;
+  color: #fdf3e3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "KaiTi", "STKaiti", serif;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  box-shadow: 0 8px 24px rgba(100, 34, 24, 0.25);
+}
+
+.loading-card p {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  opacity: 0.82;
+}
+
+@media (max-width: 960px) {
+  .hint-pill {
+    top: 16px;
+    bottom: auto;
+    right: 16px;
+  }
+  .hint-text {
+    display: none;
+  }
+  .hint-pill {
+    padding: 5px;
+  }
+  .hint-pill.expanded .hint-text {
+    display: inline;
+  }
+  .hint-pill.expanded {
+    padding: 6px 8px 6px 12px;
+  }
+}

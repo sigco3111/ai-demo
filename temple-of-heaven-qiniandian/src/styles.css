@@ -1,0 +1,408 @@
+:root {
+  --surface-panel: rgba(15, 23, 38, 0.64);
+  --surface-panel-hover: rgba(24, 37, 60, 0.8);
+  --surface-border: rgba(230, 195, 114, 0.28);
+  --surface-border-strong: rgba(230, 195, 114, 0.55);
+  --text-primary: #f7f4ec;
+  --text-muted: #c8d2e0;
+  --accent-gold: #e3b857;
+  --accent-cinnabar: #b93429;
+  --accent-cinnabar-hover: #ce3f33;
+  --accent-glaze: #235aa6;
+  --font-display: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-ui: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #2c67b2;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+#canvas-host {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#canvas-host:active {
+  cursor: grabbing;
+}
+
+#canvas-host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Monument Architectural Plaque (Top-Left) */
+.monument-header {
+  position: fixed;
+  top: 22px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 10px;
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(8, 15, 28, 0.25);
+  pointer-events: none;
+  user-select: none;
+}
+
+.monument-seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 44px;
+  border-radius: 4px;
+  background: linear-gradient(160deg, #c1372b, #8f2119);
+  border: 1px solid rgba(230, 195, 114, 0.65);
+  color: #f9ecd2;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.14em;
+  box-shadow: inset 0 0 0 1px rgba(255, 224, 150, 0.18);
+}
+
+.monument-titles h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.monument-titles .subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Exploded Layer Legend (Top-Right, gently visible during explode) */
+.layer-legend {
+  position: fixed;
+  top: 22px;
+  right: 24px;
+  z-index: 10;
+  width: 286px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(8, 15, 28, 0.25);
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.layer-legend.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.legend-heading {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--accent-gold);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(230, 195, 114, 0.22);
+}
+
+.layer-legend ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.layer-legend li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.swatch {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.swatch-gold {
+  background: #e5bc53;
+}
+.swatch-blue {
+  background: #1b4f9b;
+}
+.swatch-green {
+  background: #1f7d64;
+}
+.swatch-red {
+  background: #b62f25;
+}
+.swatch-pillar {
+  background: #92221a;
+}
+.swatch-marble {
+  background: #ebe7de;
+}
+
+/* Bottom Floating Control Dock */
+.control-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 10px;
+  border-radius: 14px;
+  background: var(--surface-panel);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(8, 15, 28, 0.32);
+  max-width: calc(100vw - 24px);
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(230, 195, 114, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.ctrl-btn:hover {
+  background: var(--surface-panel-hover);
+  border-color: var(--surface-border-strong);
+}
+
+.ctrl-btn:active {
+  transform: translateY(1px);
+}
+
+.ctrl-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.ctrl-btn.is-active {
+  background: rgba(35, 90, 166, 0.52);
+  border-color: rgba(155, 197, 255, 0.55);
+  color: #ffffff;
+}
+
+.ctrl-btn-primary {
+  background: linear-gradient(135deg, var(--accent-cinnabar), #98251c);
+  border-color: rgba(235, 198, 118, 0.62);
+  color: #fff9ee;
+  padding: 0 18px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(152, 37, 28, 0.35);
+}
+
+.ctrl-btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-cinnabar-hover), #ad2c22);
+  border-color: rgba(245, 214, 140, 0.88);
+}
+
+.ctrl-btn-primary.is-exploded {
+  background: linear-gradient(135deg, #1f559e, #163d73);
+  border-color: rgba(235, 198, 118, 0.72);
+  box-shadow: 0 4px 14px rgba(22, 61, 115, 0.4);
+}
+
+.btn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(227, 184, 87, 0.8);
+}
+
+.btn-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.scrub-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.scrub-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.scrub-slider {
+  flex: 1;
+  min-width: 140px;
+  height: 4px;
+  appearance: none;
+  background: rgba(247, 244, 236, 0.22);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.scrub-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  border: 2px solid #162238;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.scrub-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.scrub-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  border: 2px solid #162238;
+  cursor: pointer;
+}
+
+.scrub-value {
+  min-width: 36px;
+  text-align: right;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-gold);
+}
+
+.interaction-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(200, 210, 224, 0.78);
+  letter-spacing: 0.03em;
+  user-select: none;
+}
+
+@media (max-width: 720px) {
+  .monument-header {
+    top: 12px;
+    left: 12px;
+    padding: 9px 13px 9px 10px;
+    gap: 10px;
+  }
+
+  .monument-seal {
+    width: 28px;
+    height: 36px;
+    font-size: 11px;
+  }
+
+  .monument-titles h1 {
+    font-size: 18px;
+  }
+
+  .monument-titles .subtitle {
+    font-size: 10.5px;
+  }
+
+  .layer-legend {
+    display: none;
+  }
+
+  .control-dock {
+    bottom: 12px;
+    padding: 10px 12px 8px;
+    width: calc(100vw - 20px);
+  }
+
+  .ctrl-btn {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .interaction-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-legend,
+  .ctrl-btn {
+    transition: none;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "file_url": "file:///f:/ai-project/002-iPhone%20Duo%20%E5%BB%BA%E6%A8%A1/iPhone-Duo.html",
+  "html_bytes": 668520,
+  "console_errors": [],
+  "page_errors": [],
+  "blocked_network_requests": [],
+  "checks": {
+    "webgl_initialized": true,
+    "no_overflow_1440": true,
+    "screen_click_unlocked_to_home": true,
+    "explode_banner_visible": true,
+    "inspector_visible_on_select": true,
+    "stress_22_cycles_violations": [],
+    "assembly_drift_after_22_cycles": 0,
+    "final_sync_ok": true,
+    "drag_does_not_select_part": true,
+    "reload_restored_prefs": true,
+    "reset_preserves_other_keys": true,
+    "no_overflow_1366": true,
+    "no_overflow_mobile_390": true
+  }
+}

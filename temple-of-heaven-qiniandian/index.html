@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>北京天坛 · 祈年殿 — WebGL 程序化三维建筑</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-host" aria-label="北京天坛祈年殿三维交互画布"></div>
+
+      <header class="monument-header">
+        <div class="monument-seal" aria-hidden="true">天坛</div>
+        <div class="monument-titles">
+          <h1>祈年殿</h1>
+          <p class="subtitle">北京天坛 · 祈谷坛 · 程序化 WebGL 建筑复原</p>
+        </div>
+      </header>
+
+      <aside id="layer-legend" class="layer-legend" aria-hidden="true">
+        <div class="legend-heading">建筑分层结构</div>
+        <ul>
+          <li><span class="swatch swatch-gold"></span>鎏金宝顶 · 莲花宝座</li>
+          <li><span class="swatch swatch-blue"></span>三层蓝琉璃瓦攒尖顶</li>
+          <li><span class="swatch swatch-green"></span>三层斗拱 · 蓝绿金和玺彩画</li>
+          <li><span class="swatch swatch-red"></span>圆形殿身 · 隔扇门与槛窗</li>
+          <li><span class="swatch swatch-pillar"></span>二十八柱（四龙井 · 十二金 · 十二檐）</li>
+          <li><span class="swatch swatch-marble"></span>三层汉白玉台基 · 栏杆望柱与丹陛石阶</li>
+        </ul>
+      </aside>
+
+      <nav class="control-dock" aria-label="视图与结构控制">
+        <div class="control-row">
+          <button id="btn-explode" class="ctrl-btn ctrl-btn-primary" type="button" aria-pressed="false">
+            <span class="btn-dot" aria-hidden="true"></span>
+            <span id="btn-explode-label">爆炸拆解</span>
+          </button>
+
+          <button id="btn-orbit" class="ctrl-btn is-active" type="button" aria-pressed="true">
+            <span class="btn-icon" aria-hidden="true">↻</span>
+            <span id="btn-orbit-label">自动环绕</span>
+          </button>
+
+          <button id="btn-reset" class="ctrl-btn" type="button">
+            <span class="btn-icon" aria-hidden="true">⌖</span>
+            <span>重置视角</span>
+          </button>
+
+          <button id="btn-ao" class="ctrl-btn is-active" type="button" aria-pressed="true" title="开关屏幕空间环境遮蔽（GTAO）">
+            <span>环境遮蔽</span>
+          </button>
+        </div>
+
+        <div class="scrub-row">
+          <label for="explode-slider" class="scrub-label">拆解进度</label>
+          <input
+            id="explode-slider"
+            class="scrub-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="0.5"
+            value="0"
+            aria-label="手动调节建筑爆炸拆解进度"
+          />
+          <span id="explode-percent" class="scrub-value">0%</span>
+        </div>
+
+        <p class="interaction-hint">左键拖拽旋转 · 滚轮缩放 · 右键平移 · 空格键切换爆炸/重组</p>
+      </nav>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

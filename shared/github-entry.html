@@ -1,0 +1,226 @@
+<script>
+(() => {
+  /* AI_DEMO_SHARED_RUNTIME */
+  const mount = () => {
+    if (document.querySelector('ai-demo-github')) return;
+    const host = document.createElement('ai-demo-github');
+    const shadow = host.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `
+      <style>
+        :host {
+          all: initial !important;
+          position: fixed !important;
+          left: max(var(--entry-x, 14px), env(safe-area-inset-left)) !important;
+          top: var(--entry-y, auto) !important;
+          bottom: var(--entry-bottom, max(14px, env(safe-area-inset-bottom))) !important;
+          z-index: 2147483000 !important;
+          display: block !important;
+          color-scheme: dark;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+        }
+        :host([data-sharing-capture]) { visibility: hidden !important; }
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        .safe-area { position: fixed; visibility: hidden; pointer-events: none;
+          padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+        .entry { display: flex; align-items: center; background: #172126; color: #f7fafb;
+          border: 1px solid #ffffff40; border-radius: 12px; box-shadow: 0 3px 14px #0003; }
+        .entry a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+          padding: 0 12px; color: inherit; text-decoration: none; font-size: 12px;
+          font-weight: 600; white-space: nowrap; border-radius: 11px 0 0 11px; }
+        .entry a:hover { background: #2d3a40; }
+        svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+        .copy { color: #bdcbd0; font-weight: 400; }
+        .entry button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+          border: 0; border-left: 1px solid #ffffff26; border-radius: 0;
+          background: transparent; color: #bdcbd0; cursor: pointer; font: 20px/1 sans-serif; }
+        .entry button:last-child { border-radius: 0 11px 11px 0; }
+        .entry button:hover { background: #2d3a40; color: #fff; }
+        button:disabled { opacity: .6; cursor: progress; }
+        a:focus-visible, button:focus-visible { outline: 3px solid #f1b85c; outline-offset: 3px; }
+        .pageviews { display: flex; align-items: center; gap: 4px; padding: 0 9px 0 2px;
+          color: #bdcbd0; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .pageviews svg { width: 14px; height: 14px; }
+        .status { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+          display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 28px); width: max-content;
+          background: #172126; color: #f7fafb; border: 1px solid #ffffff40; border-radius: 10px; padding: 10px 14px;
+          box-shadow: 0 3px 14px #0003; font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+        .status button { min-height: 32px; padding: 4px 10px; color: inherit; background: #2d3a40;
+          border: 1px solid #ffffff40; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+        dialog { position: fixed; inset: 0; width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+          margin: auto; overflow: auto; padding: 22px; background: #172126; color: #f7fafb;
+          border: 1px solid #ffffff40; border-radius: 16px; box-shadow: 0 18px 70px #0008;
+          font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+        dialog::backdrop { background: #071016b3; }
+        dialog h2 { margin: 0 44px 12px 0; font-size: 20px; }
+        dialog p { margin: 10px 0; }
+        dialog .close-dialog { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px;
+          border: 0; border-radius: 8px; color: #bdcbd0; background: transparent; cursor: pointer; font-size: 24px; }
+        .share-preview { width: 100%; max-height: 48vh; object-fit: contain; background: #0c151a; border-radius: 6px; }
+        .share-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .share-actions button, .share-actions a { display: inline-flex; align-items: center; justify-content: center;
+          min-height: 44px; padding: 8px 14px; border: 1px solid #65757c; border-radius: 8px;
+          background: #2d3a40; color: #f7fafb; text-decoration: none; cursor: pointer; font: inherit; }
+        .share-actions button:hover, .share-actions a:hover { background: #3c4b52; }
+        dialog .privacy { color: #bdcbd0; font-size: 12px; margin-top: 16px; }
+        .entry .community-trigger { display: inline-flex; gap: 6px; width: auto; padding: 0 12px;
+          color: #c8ecd9; font: 600 12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+        .community-dialog { width: min(400px, calc(100vw - 32px)); text-align: center; }
+        .community-dialog h2 { margin: 0 32px 12px; font-size: 24px; }
+        .community-eyebrow { color: #a7d8bf; font-size: 11px; letter-spacing: .12em; }
+        .community-intro, .community-hint { color: #bdcbd0; }
+        .community-qrcode { display: block; width: min(258px, 100%); height: auto; margin: 20px auto;
+          background: white; border-radius: 8px; }
+        .community-dialog .share-actions { justify-content: center; }
+        @media (max-width: 600px) {
+          .entry a { width: 44px; justify-content: center; padding: 0; }
+          .label { display: none; }
+          .entry .community-trigger { width: 44px; justify-content: center; padding: 0; }
+        }
+        @media print { :host { display: none !important; } }
+      </style>
+      <span class="safe-area" aria-hidden="true"></span>
+      <div class="entry">
+        <a href="https://github.com/fanhuayishiy/ai-demo" target="_blank" rel="noopener noreferrer"
+          aria-label="GitHub: 소스와 생성 프롬프트 보기 (새 탭)" title="GitHub · 소스 / 프롬프트">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.01-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.39 1.1.11 1.92.02 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span class="label">GitHub <span class="copy">· 소스 / 프롬프트 ↗</span></span>
+        </a>
+        <span class="pageviews" hidden title="이 페이지 방문 수는 busuanzi가 제공하며 방문자 수가 아닙니다. 서비스는 IP와 쿼리 없는 페이지 주소를 수신합니다.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+          <span class="pageview-count"></span>
+        </span>
+        <button type="button" class="community-trigger" data-action="community" aria-label="위챗 공식 계정 팔로우: 风花AI实验室" aria-haspopup="dialog" aria-controls="community-dialog" title="공식 계정 · 风花AI实验室">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3C4.6 3 1 5.9 1 9.5c0 2 1.1 3.8 2.8 5l-.7 2.6 3-1.5c.9.3 1.9.4 2.9.4h.7a6.6 6.6 0 0 1-.5-2.5C9.2 9.9 12.6 7 16.8 7h.6C16.2 4.7 12.9 3 9 3zm-3 4a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm6 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm4.8 1.5c-3.5 0-6.3 2.2-6.3 5s2.8 5 6.3 5c.8 0 1.6-.1 2.3-.4l2.4 1.3-.5-2.1c1.3-.9 2-2.3 2-3.8 0-2.8-2.8-5-6.2-5zm-2 2.5a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6zm4.2 0a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6z"/></svg>
+          <span class="label">공식 계정</span>
+        </button>
+        <button type="button" data-action="share" aria-label="현재 미리보기 공유 (스크린샷과 QR 코드)" title="공유: 스크린샷과 현재 페이지 QR 코드">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-7-4.1a3.1 3.1 0 0 0 0-2.2l7-4.1A3 3 0 1 0 15 5c0 .2 0 .4.1.6l-7 4.1a3 3 0 1 0 0 4.6l7 4.1A3 3 0 1 0 18 16z"/></svg>
+        </button>
+        <button type="button" data-action="dismiss" aria-label="GitHub 바로가기 닫기" title="이 페이지에서 잠시 숨김">×</button>
+      </div>
+      <div class="status" hidden><span class="status-message" role="status" aria-live="polite"></span><button type="button" data-action="cancel-share" hidden>취소</button></div>
+      <dialog aria-labelledby="share-heading" aria-describedby="share-explanation" aria-modal="true">
+        <h2 id="share-heading">현재 미리보기 공유</h2>
+        <button class="close-dialog" data-action="close-dialog" type="button" aria-label="공유 창 닫기">×</button>
+        <p class="share-explanation" id="share-explanation" aria-live="polite"></p>
+        <img class="share-preview" alt="현재 미리보기 스크린샷과 페이지 주소 QR 코드" hidden>
+        <div class="share-actions">
+          <button type="button" data-action="copy-again" hidden>이미지 다시 복사</button>
+          <a data-action="save" download="ai-demo-share.png" hidden>PNG 이미지 저장</a>
+          <button type="button" data-action="capture-tab" hidden>현재 탭 스크린샷 선택</button>
+        </div>
+        <p class="privacy">스크린샷과 QR 코드는 내 기기에서만 만들어지며 업로드되지 않습니다. QR 코드에는 현재 전체 주소가 들어 있으니 민감한 링크는 공유하지 마세요.<br>이 페이지 방문 수는 busuanzi가 제공하며 IP와 파라미터 없는 페이지 주소를 수신합니다. 개인정보 보호 설정을 켜거나 쿼리 파라미터가 있으면 집계하지 않습니다.</p>
+      </dialog>
+      <dialog class="community-dialog" id="community-dialog" aria-labelledby="community-heading" aria-describedby="community-intro" aria-modal="true">
+        <button class="close-dialog" data-action="close-community" type="button" aria-label="공식 계정 창 닫기">×</button>
+        <p class="community-eyebrow">FENGHUA AI LAB / WECHAT</p>
+        <h2 id="community-heading">风花AI实验室</h2>
+        <p class="community-intro" id="community-intro">위챗 공식 계정 「风花AI实验室」을 팔로우하고 AI 창작, 실용 도구, 재미있는 실험을 함께 즐겨 보세요. 프로젝트 업데이트와 제작 이야기를 받아 볼 수 있습니다.</p>
+        <img class="community-qrcode" width="258" height="258" alt="风花AI实验室 위챗 공식 계정 QR 코드">
+        <p class="community-hint">위챗으로 QR을 스캔하거나, QR을 저장한 뒤 위챗에서 인식하세요.</p>
+        <div class="share-actions"><a data-action="save-community" download="fenghua-ai-lab-wechat.jpg">공식 계정 QR 코드 저장 ↓</a></div>
+      </dialog>`;
+    const community = shadow.querySelector('.community-dialog');
+    const communityTrigger = shadow.querySelector('[data-action="community"]');
+    communityTrigger.addEventListener('click', () => {
+      shadow.querySelector('.community-qrcode').src = communityQrData;
+      shadow.querySelector('[data-action="save-community"]').href = communityQrData;
+      if (community.showModal) community.showModal();
+      else community.setAttribute('open', '');
+    });
+    const closeCommunity = () => {
+      if (community.close) community.close();
+      else community.removeAttribute('open');
+      communityTrigger.focus();
+    };
+    shadow.querySelector('[data-action="close-community"]').addEventListener('click', closeCommunity);
+    community.addEventListener('cancel', event => { event.preventDefault(); closeCommunity(); });
+    community.addEventListener('click', event => {
+      const box = community.getBoundingClientRect();
+      if (event.target === community && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) closeCommunity();
+    });
+    // Only events originating in this entry are stopped; the scene stays interactive.
+    for (const event of ['pointerdown', 'pointerup', 'click', 'dblclick', 'wheel', 'keydown', 'keyup']) {
+      host.addEventListener(event, e => e.stopPropagation());
+    }
+    document.documentElement.append(host);
+    // Choose an empty edge position without a per-project registry. Run only around
+    // initial loading and viewport changes, never in the scene's animation loop.
+    const place = () => {
+      if (!host.isConnected) return;
+      const { width, height } = host.getBoundingClientRect();
+      const w = document.documentElement.clientWidth || window.innerWidth;
+      const h = document.documentElement.clientHeight || window.innerHeight;
+      const safe = getComputedStyle(shadow.querySelector('.safe-area'));
+      const edge = side => Math.max(14, parseFloat(safe[side]) || 0);
+      const left = edge('paddingLeft'), top = edge('paddingTop');
+      const right = Math.max(left, w - width - edge('paddingRight'));
+      const bottom = Math.max(top, h - height - edge('paddingBottom'));
+      const center = Math.max(left, Math.min(right, (w - width) / 2));
+      const boxes = [...document.querySelectorAll('button,a,input,select,textarea,[role="button"],header,footer,nav,aside,section,[role="tablist"],[role="progressbar"],h1,h2,h3,p')]
+        .filter(e => {
+          const s = getComputedStyle(e);
+          return s.display !== 'none' && s.visibility !== 'hidden' && s.opacity !== '0';
+        })
+        .map(e => e.getBoundingClientRect())
+        .filter(r => r.width > 0 && r.height > 0 && r.top < h && r.bottom > 0 && r.left < w && r.right > 0 && r.width * r.height < w * h * .65);
+      const upper = Math.min(bottom, Math.max(top,70));
+      const lower = Math.max(top,bottom-70), middle = Math.max(top,Math.min(bottom,h*.4));
+      const candidates = [[left,bottom],[right,bottom],[right,top],[left,top],[center,bottom],[center,top],
+        [left,upper],[right,upper],[left,lower],[right,lower],
+        [left,middle],[right,middle],[center,upper]];
+      let best = candidates[0], score = Infinity;
+      for (const [x,y] of candidates) {
+        if (x + width > w || y + height > h) continue;
+        const overlap = boxes.reduce((sum,r) => sum + Math.max(0,Math.min(x+width+6,r.right)-Math.max(x-6,r.left)) * Math.max(0,Math.min(y+height+6,r.bottom)-Math.max(y-6,r.top)),0);
+        if (overlap < score) { best = [x,y]; score = overlap; }
+        if (score === 0) break;
+      }
+      host.style.setProperty('--entry-x', best[0] + 'px');
+      host.style.setProperty('--entry-y', best[1] + 'px');
+      host.style.setProperty('--entry-bottom', 'auto');
+    };
+    let resizeTimer;
+    const onResize = () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(place, 120); };
+    const timers = [setTimeout(place, 1200), setTimeout(place, 4500)];
+    window.addEventListener('resize', onResize);
+    window.addEventListener('load', place, { once: true });
+    const cleanupShare = ShareUI.connectShareUI({
+      window, document, host, shadow,
+      capture: (mode, signal) => mode === 'tab'
+        ? ShareCapture.captureCurrentTab({window, document, signal})
+        : ShareCapture.captureViewport({window, document, signal, html2canvas:getShareLibraries().html2canvas}),
+      makeBlob: async (image, metadata) => {
+        const canvas = ShareCard.composeShareCard({document, image, ...metadata, qrcode:getShareLibraries().qrcode});
+        try { return await ShareCard.canvasToPng(canvas); }
+        finally { canvas.width = canvas.height = 0; }
+      },
+      copy: blob => ShareClipboard.beginImageCopy({navigator:window.navigator, ClipboardItem:window.ClipboardItem}, blob),
+    });
+    const cleanupPageviews = Pageviews.startPageviews({window, document, onCount: (count, stats) => {
+      const views = shadow.querySelector('.pageviews');
+      shadow.querySelector('.pageview-count').textContent = count.toLocaleString('zh-CN');
+      views.setAttribute('aria-label', '이 페이지 방문 ' + count + '회; busuanzi가 IP와 페이지 주소를 수신합니다');
+      views.hidden = false;
+      if (stats) {
+        window.__aiDemoSiteViews = stats;
+        window.dispatchEvent(new CustomEvent('ai-demo-site-pageviews', { detail: stats }));
+      }
+      place();
+    }});
+    shadow.querySelector('[data-action="dismiss"]').addEventListener('click', () => {
+      cleanupShare();
+      cleanupPageviews();
+      timers.forEach(clearTimeout);
+      clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('load', place);
+      host.remove();
+    });
+    place();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
+  else mount();
+})();
+</script>
