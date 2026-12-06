@@ -20,38 +20,38 @@ const reducedMotion = window.matchMedia(
 
 $("#app").innerHTML = `
   <header class="header">
-    <a class="brand" href="./" aria-label="三坊七巷首页"><span class="brand-seal">坊<br>巷</span><span class="brand-name">三坊七巷<small>SANFANG QIXIANG</small></span><span class="brand-divider"></span><span class="brand-sub">坊巷漫游<span>福州 · 中国</span></span></a>
-    <nav class="main-nav" aria-label="导览导航"><button class="nav-item active" data-view="explore">${icon("compass")}全景导览</button><button class="nav-item" data-view="routes">${icon("route")}漫游路线</button><button class="nav-item" data-view="about">${icon("book")}关于坊巷</button></nav>
-    <div class="header-actions"><span class="live-dot"></span><span class="header-caption">一片坊巷，半部近代史</span><button class="icon-button help-button" data-action="help" aria-label="操作指南" title="操作指南">${icon("info")}</button></div>
+    <a class="brand" href="./" aria-label="삼방칠항 홈"><span class="brand-seal">방<br>항</span><span class="brand-name">삼방칠항<small>SANFANG QIXIANG</small></span><span class="brand-divider"></span><span class="brand-sub">방곡 로밍<span>푸저우 · 중국</span></span></a>
+    <nav class="main-nav" aria-label="안내 내비게이션"><button class="nav-item active" data-view="explore">${icon("compass")}파노라마 안내</button><button class="nav-item" data-view="routes">${icon("route")}로밍 경로</button><button class="nav-item" data-view="about">${icon("book")}방곡 소개</button></nav>
+    <div class="header-actions"><span class="live-dot"></span><span class="header-caption">방곡 하나에 근대사 절반이 담겼다</span><button class="icon-button help-button" data-action="help" aria-label="사용 안내" title="사용 안내">${icon("info")}</button></div>
   </header>
   <main class="experience">
-    <div id="map-stage" tabindex="0" role="application" aria-label="三坊七巷三维地图。拖拽旋转，滚轮缩放，方向键平移；可通过景点目录选择地点。"><div id="labels"></div></div>
-    <div class="map-heading"><span class="overline">FUZHOU HERITAGE ATLAS</span><h1>坊巷之间，自有天地。</h1><p>循着青石板路，走进千年榕城</p></div>
-    <aside class="explorer" aria-label="景点目录">
-      <div class="explorer-heading"><div><span class="overline">EXPLORE THE NEIGHBORHOOD</span><h2>探访坊巷<span class="title-dot">.</span></h2></div><span class="collection-count">三坊 · 七巷</span></div>
-      <p class="explorer-intro">看见古厝里的岁月，<br>遇见街巷间的福州。</p>
-      <label class="search">${icon("search")}<input id="search" type="search" placeholder="搜索景点、街巷…" autocomplete="off" aria-label="搜索景点、街巷"/><kbd>/</kbd></label>
-      <div class="filter-tabs" role="group" aria-label="筛选景点"><button class="filter active" data-filter="all" aria-pressed="true">全部</button><button class="filter" data-filter="residence" aria-pressed="false">名人故居</button><button class="filter" data-filter="heritage" aria-pressed="false">文化古迹</button><button class="filter" data-filter="street" aria-pressed="false">街巷</button></div>
-      <div class="list-heading"><span id="list-caption">值得一逛</span><span id="result-count">正在载入</span></div>
+    <div id="map-stage" tabindex="0" role="application" aria-label="삼방칠항 3D 지도. 드래그로 회전, 휠로 확대/축소, 방향키로 평행 이동하며 명소 목록으로 장소를 선택할 수 있습니다."><div id="labels"></div></div>
+    <div class="map-heading"><span class="overline">FUZHOU HERITAGE ATLAS</span><h1>방곡 사이에 저만의 세상이 있습니다.</h1><p>청석길을 따라 천 년 용성으로</p></div>
+    <aside class="explorer" aria-label="명소 목록">
+      <div class="explorer-heading"><div><span class="overline">EXPLORE THE NEIGHBORHOOD</span><h2>방곡 탐방<span class="title-dot">.</span></h2></div><span class="collection-count">삼방 · 칠항</span></div>
+      <p class="explorer-intro">옛 가옥의 세월을 보고,<br>골목 사이의 푸저우를 만납니다.</p>
+      <label class="search">${icon("search")}<input id="search" type="search" placeholder="명소, 골목 검색…" autocomplete="off" aria-label="명소, 골목 검색"/><kbd>/</kbd></label>
+      <div class="filter-tabs" role="group" aria-label="명소 필터"><button class="filter active" data-filter="all" aria-pressed="true">전체</button><button class="filter" data-filter="residence" aria-pressed="false">명인 옛집</button><button class="filter" data-filter="heritage" aria-pressed="false">문화 유적</button><button class="filter" data-filter="street" aria-pressed="false">골목</button></div>
+      <div class="list-heading"><span id="list-caption">둘러볼 만한 곳</span><span id="result-count">불러오는 중</span></div>
       <div id="place-list" class="place-list" aria-live="polite"></div>
-      <div class="explorer-bottom">${icon("pin")}<span>点击景点，开启一段坊巷故事</span></div>
+      <div class="explorer-bottom">${icon("pin")}<span>명소를 눌러 방곡 이야기를 시작하세요</span></div>
     </aside>
-    <section class="route-panel hidden" aria-label="漫游路线"><button class="panel-close icon-button" data-action="close-routes" aria-label="关闭路线">${icon("close")}</button><span class="overline">A WALK THROUGH TIME</span><h2>一条路，读懂福州。</h2><p>沿着南后街，在故居与庭院间漫游。</p><div class="route-meta"><span>${icon("clock")}建议 1–2 小时</span><span>${icon("route")}5 处文化地标</span></div><ol id="route-stops"></ol><button class="primary-button" data-action="start-tour">${icon("play")}开始空中漫游</button><small>镜头将依次飞往各站，可随时暂停探索</small></section>
-    <div class="map-status"><span class="status-dot"></span><span id="view-state">三维全景</span><span class="status-divider"></span><span id="scene-state">日间</span></div>
-    <div class="view-toggle" role="group" aria-label="地图视角"><button class="active" data-action="3d" aria-pressed="true">3D</button><button data-action="2d" aria-pressed="false">俯瞰</button></div>
-    <div class="map-tools" aria-label="地图工具"><button class="icon-button" data-action="zoom-in" aria-label="放大地图" title="放大">${icon("plus")}</button><button class="icon-button" data-action="zoom-out" aria-label="缩小地图" title="缩小">${icon("minus")}</button><span class="tool-separator"></span><button class="icon-button" data-action="home" aria-label="恢复全景" title="恢复全景">${icon("expand")}</button><button class="icon-button active" data-action="labels" aria-label="显示景点标签" aria-pressed="true" title="景点标签">${icon("pin")}</button><button class="icon-button" data-action="theme" aria-label="切换夜景" title="日夜切换">${icon("moon")}</button></div>
-    <button class="compass" data-action="north" aria-label="地图朝北" title="地图朝北"><span>N</span><svg id="compass-needle" viewBox="0 0 40 40"><path d="m20 3 8 27-8-5-8 5Z" fill="#466b58"/><path d="m20 3 0 22-8 5Z" fill="#b3bfb4"/></svg></button>
+    <section class="route-panel hidden" aria-label="로밍 경로"><button class="panel-close icon-button" data-action="close-routes" aria-label="경로 닫기">${icon("close")}</button><span class="overline">A WALK THROUGH TIME</span><h2>길 하나로 푸저우를 읽다.</h2><p>난허우제를 따라 옛집과 정원 사이를 거닐어 보세요.</p><div class="route-meta"><span>${icon("clock")}권장 1–2시간</span><span>${icon("route")}문화 랜드마크 5곳</span></div><ol id="route-stops"></ol><button class="primary-button" data-action="start-tour">${icon("play")}공중 로밍 시작</button><small>카메라가 각 정류장을 순서대로 방문하며, 언제든 일시 정지해 탐색할 수 있습니다</small></section>
+    <div class="map-status"><span class="status-dot"></span><span id="view-state">3D 파노라마</span><span class="status-divider"></span><span id="scene-state">낮</span></div>
+    <div class="view-toggle" role="group" aria-label="지도 시점"><button class="active" data-action="3d" aria-pressed="true">3D</button><button data-action="2d" aria-pressed="false">내려다보기</button></div>
+    <div class="map-tools" aria-label="지도 도구"><button class="icon-button" data-action="zoom-in" aria-label="지도 확대" title="확대">${icon("plus")}</button><button class="icon-button" data-action="zoom-out" aria-label="지도 축소" title="축소">${icon("minus")}</button><span class="tool-separator"></span><button class="icon-button" data-action="home" aria-label="전체 보기 복귀" title="전체 보기 복귀">${icon("expand")}</button><button class="icon-button active" data-action="labels" aria-label="명소 라벨 표시" aria-pressed="true" title="명소 라벨">${icon("pin")}</button><button class="icon-button" data-action="theme" aria-label="야경으로 전환" title="낮/밤 전환">${icon("moon")}</button></div>
+    <button class="compass" data-action="north" aria-label="지도 북쪽 맞춤" title="지도 북쪽 맞춤"><span>N</span><svg id="compass-needle" viewBox="0 0 40 40"><path d="m20 3 8 27-8-5-8 5Z" fill="#466b58"/><path d="m20 3 0 22-8 5Z" fill="#b3bfb4"/></svg></button>
     <section class="selection-card hidden" aria-live="polite"></section>
-    <div class="map-legend"><span><i class="legend-point green"></i>名人故居</span><span><i class="legend-point clay"></i>文化古迹</span><span><i class="legend-line"></i>漫游路线</span></div>
-    <div class="tour-card"><span class="tour-icon">${icon("route")}</span><div><span class="tour-eyebrow">精选漫游</span><strong id="tour-title">循迹坊巷 · 人文之旅</strong><span class="tour-description" id="tour-description">5 处地标，串起榕城的百年故事</span></div><button class="tour-start" data-action="start-tour" aria-label="开始漫游">开始漫游 ${icon("arrow")}</button><div class="tour-controls hidden"><button class="icon-button" data-action="pause-tour" aria-label="暂停漫游">${icon("pause")}</button><button class="icon-button" data-action="next-stop" aria-label="下一站">${icon("arrow")}</button><button class="icon-button" data-action="stop-tour" aria-label="结束漫游">${icon("close")}</button></div></div>
-    <div class="map-hints"><span>${icon("mouse")}滚轮缩放</span><span>${icon("move")}拖拽旋转 · 右键平移</span><span>${icon("pin")}点击飞往</span></div>
+    <div class="map-legend"><span><i class="legend-point green"></i>명인 옛집</span><span><i class="legend-point clay"></i>문화 유적</span><span><i class="legend-line"></i>로밍 경로</span></div>
+    <div class="tour-card"><span class="tour-icon">${icon("route")}</span><div><span class="tour-eyebrow">엄선 로밍</span><strong id="tour-title">방곡 따라 걷기 · 인문 여행</strong><span class="tour-description" id="tour-description">랜드마크 5곳, 용성의 백년 이야기를 잇다</span></div><button class="tour-start" data-action="start-tour" aria-label="로밍 시작">로밍 시작 ${icon("arrow")}</button><div class="tour-controls hidden"><button class="icon-button" data-action="pause-tour" aria-label="로밍 일시 정지">${icon("pause")}</button><button class="icon-button" data-action="next-stop" aria-label="다음 정류장">${icon("arrow")}</button><button class="icon-button" data-action="stop-tour" aria-label="로밍 종료">${icon("close")}</button></div></div>
+    <div class="map-hints"><span>${icon("mouse")}휠 확대/축소</span><span>${icon("move")}드래그 회전 · 오른쪽 버튼 평행 이동</span><span>${icon("pin")}탭하여 이동</span></div>
     <div class="scale"><span id="scale-label">100 m</span><i id="scale-bar"></i></div>
-    <button class="mobile-explore" data-action="toggle-explorer">${icon("search")}探索景点</button>
-    <footer class="attribution"><span>福州 · 三坊七巷</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a><a class="attribution-detail" href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">Overture · TopoExport</a><button data-action="sources">数据来源 ${icon("info")}</button></footer>
-    <div class="loading"><span class="loading-seal">坊巷</span><h2>一城坊巷，徐徐展开</h2><p id="loading-message">正在构建古城沙盘…</p><span class="loading-bar"><i></i></span></div>
+    <button class="mobile-explore" data-action="toggle-explorer">${icon("search")}명소 탐색</button>
+    <footer class="attribution"><span>푸저우 · 삼방칠항</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a><a class="attribution-detail" href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener noreferrer">Overture · TopoExport</a><button data-action="sources">데이터 출처 ${icon("info")}</button></footer>
+    <div class="loading"><span class="loading-seal">방곡</span><h2>한 도시의 방곡이 서서히 펼쳐집니다</h2><p id="loading-message">옛 도시 모형을 만드는 중…</p><span class="loading-bar"><i></i></span></div>
     <div class="toast" role="status"></div>
   </main>
-  <dialog id="info-dialog"><button class="dialog-close icon-button" data-action="close-dialog" aria-label="关闭">${icon("close")}</button><div id="dialog-content"></div></dialog>
+  <dialog id="info-dialog"><button class="dialog-close icon-button" data-action="close-dialog" aria-label="닫기">${icon("close")}</button><div id="dialog-content"></div></dialog>
 `;
 
 let scene, camera, renderer, controls, district;
@@ -89,58 +89,58 @@ function notify(message) {
 }
 
 function categoryOf(p) {
-  if (/街|巷|坊$/.test(p.name) && !/故居|书屋|纪念|戏台|小黄楼/.test(p.name))
+  if (/제|항|방$/.test(p.name) && !/옛집|서옥|기념|희대|소황루/.test(p.name))
     return "street";
-  if (/故居|林觉民|冰心|严复/.test(p.name)) return "residence";
+  if (/옛집|린쥐에민|빙신|옌푸/.test(p.name)) return "residence";
   return "heritage";
 }
 const categoryName = {
-  residence: "名人故居",
-  heritage: "文化古迹",
-  street: "历史街巷",
+  residence: "명인 옛집",
+  heritage: "문화 유적",
+  street: "역사 골목",
 };
 const stories = [
   {
-    match: /林觉民|冰心/,
-    short: "一封与妻书，一段故园情",
-    body: "这座院落连接着林觉民与冰心的故事。穿过白墙黛瓦，读一读《与妻书》，也寻一寻冰心笔下的童年。",
-    address: "杨桥西路 17 号",
+    match: /린쥐에민|빙신/,
+    short: "아내에게 보내는 편지 한 통, 고향을 그리는 마음",
+    body: "이 뜰은 린쥐에민과 빙신의 이야기를 이어 줍니다. 하얀 벽과 검은 기와 사이를 지나 『与妻书』를 읽고, 빙신이 글로 그린 어린 시절도 찾아보세요.",
+    address: "양차오서로 17번지",
   },
   {
-    match: /水榭/,
-    short: "一方水榭，百年戏韵",
-    body: "衣锦坊里的水榭戏台，以清池、木台与院落相映成趣。亭台之间，依稀能听见昔日闽剧的悠长唱腔。",
-    address: "衣锦坊 4 号",
+    match: /수사/,
+    short: "물가의 정자, 백년의 연극 운율",
+    body: "의금방의 수사희대는 맑은 연못, 나무 무대, 뜰이 어우러져 정취를 이룹니다. 정자 사이에서 옛 푸젠 가극의 긴 가락이 아련히 들리는 듯합니다.",
+    address: "의금방 4번지",
   },
   {
-    match: /严复/,
-    short: "译笔启蒙，故居寻踪",
-    body: "郎官巷里的严复故居，留存了这位启蒙思想家晚年的生活印记。在传统院落中，重温《天演论》开启的思想回响。",
-    address: "郎官巷 20 号",
+    match: /옌푸/,
+    short: "번역으로 깨우침을 전하다, 옛집을 찾아",
+    body: "낭관항의 옌푸 옛집에는 이 계몽 사상가의 만년 삶의 흔적이 남아 있습니다. 전통 뜰 안에서 『천연론』이 연 사상의 울림을 다시 만나 보세요.",
+    address: "낭관항 20번지",
   },
   {
-    match: /小黄楼/,
-    short: "深巷藏园，清风入楼",
-    body: "黄巷中的小黄楼，是福州传统宅园的代表之一。楼阁、花厅与庭院，在深巷中展开一段安静的园居时光。",
-    address: "黄巷 36 号",
+    match: /소황루/,
+    short: "깊은 골목에 숨은 정원, 맑은 바람이 누각에 든다",
+    body: "황항의 소황루는 푸젠 전통 정원 저택의 대표 가운데 하나입니다. 누각, 화팅, 정원이 깊은 골목에서 고요한 정원 생활의 시간을 펼쳐 보입니다.",
+    address: "황항 36번지",
   },
   {
-    match: /林则徐/,
-    short: "海纳百川，有容乃大",
-    body: "从祠堂、碑廊到展室，在林则徐纪念馆回望一位民族英雄的生平。这里也是理解福州近代人文历史的重要一站。",
-    address: "澳门路 16 号",
+    match: /린쩌쉬/,
+    short: "바다는 모든 강을 받아들이니, 포용이 곧 큼이다",
+    body: "사당, 비갤러리에서 전시실까지, 린쩌쉬 기념관에서 한 민족 영웅의 생애를 돌아봅니다. 푸젠 근대 인문 역사를 이해하는 중요한 한 걸음이기도 합니다.",
+    address: "오문로 16번지",
   },
   {
-    match: /二梅/,
-    short: "梅影书香，古厝雅集",
-    body: "郎官巷里的二梅书屋，是一座保存传统格局的古民居。院落的细部与展陈，让坊巷的日常生活有了可触摸的轮廓。",
-    address: "郎官巷 25 号",
+    match: /이매/,
+    short: "매화 그림자와 책 향기, 옛집의 모임",
+    body: "낭관항의 이매서옥은 전통 격식을 보존한 옛 민가입니다. 뜰의 세부와 전시가 방곡의 일상생활에 만질 수 있는 윤곽을 줍니다.",
+    address: "낭관항 25번지",
   },
   {
-    match: /南后街/,
-    short: "一条南后街，千年烟火气",
-    body: "南后街贯穿街区南北，将西侧三坊与东侧七巷串联起来。沿街慢行，寻访老字号、花灯与福州的日常烟火。",
-    address: "三坊七巷南北中轴",
+    match: /난허우제/,
+    short: "난허우제 하나에 천 년의 삶의 기운",
+    body: "난허우제는 거리를 남북으로 가로질러 서쪽의 세 방과 동쪽의 일곱 항을 잇습니다. 길을 따라 천천히 걸으며 오래된 상호, 화등, 푸저우의 일상을 찾아보세요.",
+    address: "삼방칠항 남북 중심축",
   },
 ];
 function enrich(p, index) {
@@ -149,12 +149,12 @@ function enrich(p, index) {
     ...p,
     index,
     category: categoryOf(p),
-    short: story?.short || p.tagline || "推开一扇门，遇见旧时光",
+    short: story?.short || p.tagline || "문을 열면 옛 시간을 만난다",
     description:
       p.description ||
       story?.body ||
-      `${p.name}是三坊七巷历史街区的一部分。沿着青石路，细看古厝、院落和山墙，感受福州传统街巷的生活气息。`,
-    address: p.address || story?.address || "福州 · 三坊七巷历史文化街区",
+      `${p.name}은(는) 삼방칠항 역사 거리의 일부입니다. 청석길을 따라 옛 가옥, 뜰, 담장을 자세히 보고 푸저우 전통 골목의 생활 정취를 느껴 보세요.`,
+    address: p.address || story?.address || "푸저우 · 삼방칠항 역사문화 거리",
   };
 }
 
@@ -170,20 +170,20 @@ function filteredPoints() {
 
 function renderList() {
   const visible = filteredPoints();
-  $("#result-count").textContent = `${visible.length} 处景点`;
+  $("#result-count").textContent = `${visible.length}곳 명소`;
   $("#list-caption").textContent = query
-    ? "搜索结果"
+    ? "검색 결과"
     : activeFilter === "all"
-      ? "值得一逛"
+      ? "둘러볼 만한 곳"
       : categoryName[activeFilter];
   $("#place-list").innerHTML = visible.length
     ? visible
         .map(
           (p) =>
-            `<button class="place-card ${activePoint?.id === p.id ? "selected" : ""}" data-place="${esc(p.id)}" aria-label="飞往${esc(p.name)}"><span class="place-art">${courtyardArt(p.index)}</span><span class="place-copy"><strong>${esc(p.name)}</strong><span>${esc(p.short)}</span><small><i class="tiny-dot ${p.category}"></i>${categoryName[p.category]}</small></span>${icon("chevron")}</button>`,
+            `<button class="place-card ${activePoint?.id === p.id ? "selected" : ""}" data-place="${esc(p.id)}" aria-label="${esc(p.name)}(으)로 이동"><span class="place-art">${courtyardArt(p.index)}</span><span class="place-copy"><strong>${esc(p.name)}</strong><span>${esc(p.short)}</span><small><i class="tiny-dot ${p.category}"></i>${categoryName[p.category]}</small></span>${icon("chevron")}</button>`,
         )
         .join("")
-    : `<div class="empty-state">${icon("search")}<strong>还没找到这个地方</strong><p>试试“严复”“黄巷”或“南后街”</p><button data-action="clear-search">清除筛选</button></div>`;
+    : `<div class="empty-state">${icon("search")}<strong>아직 이 장소를 찾지 못했습니다</strong><p>“옌푸”“황항” 또는 “난허우제”를 입력해 보세요</p><button data-action="clear-search">필터 지우기</button></div>`;
   const ids = new Set(visible.map((p) => p.id));
   markers.forEach((m) => {
     m.filtered = !ids.has(m.point.id);
@@ -222,10 +222,10 @@ function selectPlace(id, fromTour = false) {
     m.element.classList.toggle("selected", m.point.id === id),
   );
   $(".selection-card").innerHTML =
-    `<button class="selection-close icon-button" data-action="close-selection" aria-label="关闭景点详情">${icon("close")}</button><span class="overline">${categoryName[p.category]} <i>／</i> SANFANG QIXIANG</span><h2>${esc(p.name)}</h2>${photoMarkup(p.id)}<p>${esc(p.description)}</p><span class="place-address">${icon("pin")}${esc(p.address)}${p.coordinateAccuracy === "approximate" ? '<span class="approximate-label" title="根据公开地址定位至相应街段，非入口实测坐标">位置示意</span>' : ""}</span><div class="selection-footer"><span>${icon("eye")}正在探索此处</span><button data-action="home">返回全景 ${icon("arrow")}</button></div>`;
+    `<button class="selection-close icon-button" data-action="close-selection" aria-label="명소 상세 닫기">${icon("close")}</button><span class="overline">${categoryName[p.category]} <i>／</i> SANFANG QIXIANG</span><h2>${esc(p.name)}</h2>${photoMarkup(p.id)}<p>${esc(p.description)}</p><span class="place-address">${icon("pin")}${esc(p.address)}${p.coordinateAccuracy === "approximate" ? '<span class="approximate-label" title="공개 주소를 해당 구간에 맞춘 도식으로, 입구 실측 좌표가 아닙니다">위치 도식</span>' : ""}</span><div class="selection-footer"><span>${icon("eye")}이곳을 탐색 중</span><button data-action="home">전체 보기로 돌아가기 ${icon("arrow")}</button></div>`;
   $(".selection-card").classList.remove("hidden");
   if (window.innerWidth <= 720) $(".explorer").classList.remove("mobile-open");
-  $("#view-state").textContent = "景点近览";
+  $("#view-state").textContent = "명소 가까이 보기";
   renderList();
 }
 
@@ -257,11 +257,11 @@ function restoreOverview() {
           )
       : homePosition,
   );
-  $("#view-state").textContent = isTopDown ? "俯瞰全景" : "三维全景";
+  $("#view-state").textContent = isTopDown ? "전경 내려다보기" : "3D 파노라마";
 }
 
 function prepareTour() {
-  const stopPatterns = [/林觉民|冰心/, /严复/, /水榭/, /小黄楼/, /林则徐/];
+  const stopPatterns = [/린쥐에민|빙신/, /옌푸/, /수사/, /소황루/, /린쩌쉬/];
   tour.stops = stopPatterns
     .map((pattern) => points.find((p) => pattern.test(p.name)))
     .filter(Boolean);
@@ -304,7 +304,7 @@ function startTour() {
   $(".tour-controls").classList.remove("hidden");
   $(".route-panel").classList.add("hidden");
   $('[data-action="pause-tour"]').innerHTML = icon("pause");
-  $('[data-action="pause-tour"]').setAttribute("aria-label", "暂停漫游");
+  $('[data-action="pause-tour"]').setAttribute("aria-label", "로밍 일시 정지");
   routeLine.visible = true;
   visitStop();
 }
@@ -314,15 +314,15 @@ function visitStop() {
   $("#tour-title").textContent =
     `${String(tour.index + 1).padStart(2, "0")} / ${tour.stops.length} · ${p.name}`;
   $("#tour-description").textContent = tour.paused
-    ? "已暂停 · 自由探索这一站"
-    : "空中漫游中 · 每站停留 10 秒";
+    ? "일시 정지됨 · 이 정류장을 자유롭게 탐색하세요"
+    : "공중 로밍 중 · 정류장마다 10초 체류";
   tour.elapsed = 0;
 }
 function nextStop() {
   if (!tour.active) return;
   if (tour.index + 1 >= tour.stops.length) {
     stopTour(false);
-    notify("这段坊巷之旅已走完，继续自由探索吧");
+    notify("이 방곡 여행은 끝났습니다. 자유롭게 계속 탐색하세요");
     return;
   }
   tour.index++;
@@ -333,8 +333,8 @@ function stopTour(resetView = false) {
   tour.paused = false;
   $(".tour-start").classList.remove("hidden");
   $(".tour-controls").classList.add("hidden");
-  $("#tour-title").textContent = "循迹坊巷 · 人文之旅";
-  $("#tour-description").textContent = "5 处地标，串起榕城的百年故事";
+  $("#tour-title").textContent = "방곡 따라 걷기 · 인문 여행";
+  $("#tour-description").textContent = "랜드마크 5곳, 용성의 백년 이야기를 잇다";
   if (routeLine) routeLine.visible = false;
   if (resetView) restoreOverview();
 }
@@ -352,10 +352,10 @@ function setView(topDown) {
     : new THREE.Vector3(0.48, 0.68, 0.7).normalize().multiplyScalar(distance);
   flyTo(controls.target, controls.target.clone().add(offset));
   $("#view-state").textContent = topDown
-    ? "俯瞰全景"
+    ? "전경 내려다보기"
     : activePoint
-      ? "景点近览"
-      : "三维全景";
+      ? "명소 가까이 보기"
+      : "3D 파노라마";
 }
 function toggleTheme() {
   if (!renderer) return;
@@ -372,17 +372,17 @@ function toggleTheme() {
       obj.material.emissiveIntensity = isNight ? 1.5 : 0.1;
     }
   });
-  $("#scene-state").textContent = isNight ? "月夜" : "日间";
+  $("#scene-state").textContent = isNight ? "달밤" : "낮";
   const button = $('[data-action="theme"]');
   button.innerHTML = icon(isNight ? "sun" : "moon");
-  button.setAttribute("aria-label", isNight ? "切换日景" : "切换夜景");
+  button.setAttribute("aria-label", isNight ? "낮 장면으로 전환" : "야경으로 전환");
 }
 
 function openDialog(kind) {
   const content = {
-    help: `<span class="overline">YOUR GUIDE TO EXPLORING</span><h2>自在漫游，从这里开始</h2><div class="help-grid"><span>${icon("mouse")}<strong>滚轮缩放</strong><p>滚动鼠标滚轮，拉近细节或俯瞰全景。</p></span><span>${icon("move")}<strong>拖拽探索</strong><p>左键拖拽旋转，右键拖拽平移。触屏可单指旋转、双指缩放。</p></span><span>${icon("pin")}<strong>点击飞往</strong><p>点击地图标记或景点目录，镜头将自动飞到目的地。</p></span><span>${icon("route")}<strong>空中漫游</strong><p>沿精选地标依次游览，可随时暂停、跳转下一站或结束。</p></span></div><p class="dialog-note">键盘：方向键平移，+ / − 缩放，Home 恢复全景，/ 搜索，Esc 关闭弹窗。</p>`,
-    about: `<span class="overline">A CITY'S MEMORY, IN ITS LANES</span><h2>三坊七巷，千年福州的缩影。</h2><div class="about-art">${courtyardArt(2)}<span>白墙黛瓦<br>榕荫深巷</span></div><p>以南后街为轴，西侧是衣锦坊、文儒坊、光禄坊，东侧是杨桥巷、郎官巷、塔巷、黄巷、安民巷、宫巷、吉庇巷。坊与巷相连，古厝与庭院相望。</p><p>这里保留着福州传统里坊街区的历史肌理，也与林则徐、严复、林觉民、冰心等人的故事紧紧相连。</p><div class="about-facts"><span><strong>3</strong>座历史坊</span><span><strong>7</strong>条古街巷</span><span><strong>1</strong>条南后街</span></div><p class="dialog-note">本页面是交互式文化导览。建筑采用风格化复原，具体开放时间和游览安排请以景区现场公告为准。</p>`,
-    sources: `<span class="overline">MAP & REFERENCE</span><h2>有据可循的坊巷</h2><p>道路与原有建筑平面轮廓来自 OpenStreetMap，另补充了经 TopoExport 导出的 216 个 Overture Buildings 2026 建筑轮廓。街区历史格局参考 UNESCO 与公开文献。建筑高度、屋顶和植被为艺术化表达；近似景点坐标已在详情中标注“位置示意”。</p><ul class="source-links"><li><a href="https://www.openstreetmap.org/#map=17/26.085/119.2916" target="_blank" rel="noopener noreferrer">OpenStreetMap · 三坊七巷区域 ${icon("arrow")}</a></li><li><a href="https://whc.unesco.org/en/tentativelists/5808/" target="_blank" rel="noopener noreferrer">UNESCO · 三坊七巷历史格局 ${icon("arrow")}</a></li><li><a href="${import.meta.env.BASE_URL}sources.md" target="_blank" rel="noopener noreferrer">查看本项目的数据与建模说明 ${icon("arrow")}</a></li></ul><p class="dialog-note">地图数据 © OpenStreetMap contributors，采用 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">ODbL 许可</a>。建筑补充数据由 Overture Maps Foundation 提供，经 TopoExport 导出，遵循 ODbL。模型为风格化表达，详情照片为实景摄影；虚线表示参观顺序，不代表步行路径。</p>`,
+    help: `<span class="overline">YOUR GUIDE TO EXPLORING</span><h2>자유로운 로밍, 여기서 시작</h2><div class="help-grid"><span>${icon("mouse")}<strong>휠 확대/축소</strong><p>마우스 휠을 굴려 세부를 가까이 보거나 전경을 내려다보세요.</p></span><span>${icon("move")}<strong>드래그 탐색</strong><p>왼쪽 드래그로 회전, 오른쪽 드래그로 평행 이동. 터치 화면은 한 손가락 회전, 두 손가락 확대/축소.</p></span><span>${icon("pin")}<strong>탭하여 이동</strong><p>지도 마커나 명소 목록을 누르면 카메라가 목적지로 자동 이동합니다.</p></span><span>${icon("route")}<strong>공중 로밍</strong><p>엄선 랜드마크를 순서대로 둘러보며, 언제든 일시 정지, 다음 정류장 이동 또는 종료할 수 있습니다.</p></span></div><p class="dialog-note">키보드: 방향키 평행 이동, + / − 확대/축소, Home 전체 보기 복귀, / 검색, Esc 팝업 닫기.</p>`,
+    about: `<span class="overline">A CITY'S MEMORY, IN ITS LANES</span><h2>삼방칠항, 천 년 푸저우의 축소판.</h2><div class="about-art">${courtyardArt(2)}<span>하얀 벽과 검은 기와<br>반얀 그늘 깊은 골목</span></div><p>난허우제를 축으로 서쪽에는 의금방, 문유방, 광록방이, 동쪽에는 양차오항, 낭관항, 타항, 황항, 안민항, 궁항, 지비항이 있습니다. 방과 항이 이어지고 옛 가옥과 정원이 마주 봅니다.</p><p>이곳에는 푸저우 전통 리방 거리의 역사적 결들이 남아 있으며, 린쩌쉬, 옌푸, 린쥐에민, 빙신 등의 이야기와도 깊이 이어져 있습니다.</p><div class="about-facts"><span><strong>3</strong>개 역사 방</span><span><strong>7</strong>개 옛 골목</span><span><strong>1</strong>개 난허우제</span></div><p class="dialog-note">이 페이지는 인터랙티브 문화 안내입니다. 건물은 스타일화해 복원했으며, 구체적인 개방 시간과 관람 안내는 현장 공지를 기준으로 하세요.</p>`,
+    sources: `<span class="overline">MAP & REFERENCE</span><h2>근거 있는 방곡</h2><p>도로와 기존 건물 평면 윤곽은 OpenStreetMap에서 가져왔고, TopoExport로보낸 Overture Buildings 2026 건물 윤곽 216개를 보충했습니다. 거리의 역사적 구조는 UNESCO와 공개 문헌을 참고했습니다. 건물 높이, 지붕, 식생은 예술적 표현이며, 근사 명소 좌표는 상세 정보에 “위치 도식”으로 표시했습니다.</p><ul class="source-links"><li><a href="https://www.openstreetmap.org/#map=17/26.085/119.2916" target="_blank" rel="noopener noreferrer">OpenStreetMap · 삼방칠항 지역 ${icon("arrow")}</a></li><li><a href="https://whc.unesco.org/en/tentativelists/5808/" target="_blank" rel="noopener noreferrer">UNESCO · 삼방칠항 역사 구조 ${icon("arrow")}</a></li><li><a href="${import.meta.env.BASE_URL}sources.md" target="_blank" rel="noopener noreferrer">이 프로젝트의 데이터와 모델링 설명 보기 ${icon("arrow")}</a></li></ul><p class="dialog-note">지도 데이터 © OpenStreetMap 기여자, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">ODbL 라이선스</a>. 건물 보충 데이터는 Overture Maps Foundation이 제공하며 TopoExport로보냈고 ODbL을 따릅니다. 모델은 스타일화 표현이고 상세 사진은 실사입니다. 점선은 관람 순서를 나타낼 뿐 보행 경로가 아닙니다.</p>`,
   };
   $("#dialog-content").innerHTML = content[kind] || content.help;
   if (!$("#info-dialog").open) $("#info-dialog").showModal();
@@ -455,7 +455,7 @@ function addMarkers() {
     const element = document.createElement("button");
     element.className = `map-marker ${p.category}`;
     element.dataset.place = p.id;
-    element.setAttribute("aria-label", `地图景点：${p.name}`);
+    element.setAttribute("aria-label", `지도 명소: ${p.name}`);
     element.innerHTML = `<span class="marker-bubble">${icon(p.category === "residence" ? "home" : p.category === "street" ? "route" : "building")}<span>${esc(p.name)}</span></span><span class="marker-stem"></span><span class="marker-foot"></span>`;
     $("#labels").append(element);
     markers.push({
@@ -588,9 +588,9 @@ async function init() {
       inOverview = false;
       if (tour.active && !tour.paused) {
         tour.paused = true;
-        $("#tour-description").textContent = "已暂停 · 自由探索这一站";
+        $("#tour-description").textContent = "일시 정지됨 · 이 정류장을 자유롭게 탐색하세요";
         $('[data-action="pause-tour"]').innerHTML = icon("play");
-        $('[data-action="pause-tour"]').setAttribute("aria-label", "继续漫游");
+        $('[data-action="pause-tour"]').setAttribute("aria-label", "로밍 계속");
       }
     });
     hemi = new THREE.HemisphereLight("#f1f7f4", "#a5aea0", 1.8);
@@ -623,19 +623,19 @@ async function init() {
       scene,
       onProgress: (message) => {
         $("#loading-message").textContent =
-          typeof message === "string" ? message : "正在铺展坊巷与院落…";
+          typeof message === "string" ? message : "방곡과 뜰을 펼치는 중…";
       },
     });
     await loadPhotos();
     const preferred = [
-      /爱心树/,
-      /林觉民|冰心/,
-      /严复/,
-      /水榭/,
-      /小黄楼/,
-      /林则徐/,
-      /二梅/,
-      /南后街/,
+      /하트 트리/,
+      /린쥐에민|빙신/,
+      /옌푸/,
+      /수사/,
+      /소황루/,
+      /린쩌쉬/,
+      /이매/,
+      /난허우제/,
     ];
     points = district.points.map(enrich).sort((a, b) => {
       const ai = preferred.findIndex((re) => re.test(a.name)),
@@ -671,12 +671,12 @@ async function init() {
     renderer.domElement.addEventListener("webglcontextlost", (event) => {
       event.preventDefault();
       cancelAnimationFrame(frameId);
-      notify("图形显示已中断，请刷新页面重新加载");
+      notify("그래픽 표시가 중단되었습니다. 페이지를 새로고침해 다시 불러오세요");
     });
   } catch (error) {
     console.error(error);
     $(".loading").innerHTML =
-      `<span class="loading-seal">坊巷</span><h2>沙盘暂时没有展开</h2><p>地图数据或图形环境未能载入，请重新加载页面。</p><button class="primary-button" data-action="reload">重新加载</button><small>${esc(error.message)}</small>`;
+      `<span class="loading-seal">방곡</span><h2>모형이 아직 펼쳐지지 않았습니다</h2><p>지도 데이터나 그래픽 환경을 불러오지 못했습니다. 페이지를 새로고침하세요.</p><button class="primary-button" data-action="reload">새로고침</button><small>${esc(error.message)}</small>`;
   }
 }
 
@@ -751,10 +751,10 @@ document.addEventListener("click", (event) => {
       else selectPlace(tour.stops[tour.index].id, true);
       const b = $('[data-action="pause-tour"]');
       b.innerHTML = icon(tour.paused ? "play" : "pause");
-      b.setAttribute("aria-label", tour.paused ? "继续漫游" : "暂停漫游");
+      b.setAttribute("aria-label", tour.paused ? "로밍 계속" : "로밍 일시 정지");
       $("#tour-description").textContent = tour.paused
-        ? "已暂停 · 自由探索这一站"
-        : "空中漫游中 · 每站停留 10 秒";
+        ? "일시 정지됨 · 이 정류장을 자유롭게 탐색하세요"
+        : "공중 로밍 중 · 정류장마다 10초 체류";
     },
     "close-routes": () => {
       $(".route-panel").classList.add("hidden");

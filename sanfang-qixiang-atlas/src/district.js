@@ -291,7 +291,7 @@ function roundRect(width, depth, radius) {
 async function loadJson(url) {
   const response = await fetch(url);
   if (!response.ok)
-    throw new Error(`地图资源加载失败：${url}（${response.status}）`);
+    throw new Error(`지도 리소스를 불러오지 못했습니다: ${url}(${response.status})`);
   return response.json();
 }
 
@@ -302,9 +302,9 @@ export async function createDistrict({ scene, onProgress = () => {} }) {
     loadJson(`${import.meta.env.BASE_URL}data/places.json`),
   ]);
   if (!map.features?.length || !placesData.length)
-    throw new Error("地图数据不完整，请检查 data 目录。");
+    throw new Error("지도 데이터가 완전하지 않습니다. data 디렉터리를 확인하세요.");
   const group = new THREE.Group();
-  group.name = "三坊七巷 · 建筑示意沙盘";
+  group.name = "삼방칠항 · 건물 도식 모형";
   scene.add(group);
   const roofMap = roofTexture(),
     pavingMap = pavingTexture();
@@ -429,7 +429,7 @@ export async function createDistrict({ scene, onProgress = () => {} }) {
   if (!roads.length) {
     roads.push({
       id: "nanhou",
-      name: "南后街",
+      name: "난허우제",
       main: true,
       width: 16,
       path: [
@@ -437,7 +437,7 @@ export async function createDistrict({ scene, onProgress = () => {} }) {
         [-5, 370],
       ],
     });
-    ["衣锦坊", "文儒坊", "光禄坊"].forEach((name, i) =>
+    ["의금방", "문유방", "광록방"].forEach((name, i) =>
       roads.push({
         id: `west-${i}`,
         name,
@@ -448,7 +448,7 @@ export async function createDistrict({ scene, onProgress = () => {} }) {
         ],
       }),
     );
-    ["杨桥巷", "郎官巷", "塔巷", "黄巷", "安民巷", "宫巷", "吉庇巷"].forEach(
+    ["양차오항", "낭관항", "타항", "황항", "안민항", "궁항", "지비항"].forEach(
       (name, i) =>
         roads.push({
           id: `east-${i}`,
