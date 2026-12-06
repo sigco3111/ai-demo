@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>熔盐塔式发电站 · 124 面定日镜</title>
+<title>용융염 태양열 발전소 · 헬리오스탯 124면</title>
 <style>
 
 :root {
@@ -695,46 +695,46 @@ button:focus-visible,input:focus-visible { outline:2px solid var(--cyan); outlin
 </style>
 </head>
 <body>
-<main id="board" aria-label="熔盐塔式发电站演示监控台">
+<main id="board" aria-label="용융염 태양열 발전소 데모 모니터링 콘솔">
   <header class="header">
     <div class="identity">
       <div class="emblem" aria-hidden="true"></div>
-      <div><h1>熔盐塔式发电站</h1><p>集中式光热发电监控台 · <span id="identity-mirror-count">124</span> 面定日镜</p></div>
+      <div><h1>용융염 태양열 발전소</h1><p>집중식 태양열 발전 모니터링 콘솔 · <span id="identity-mirror-count">124</span> 면 헬리오스탯</p></div>
     </div>
-    <div class="mode-picker" role="group" aria-label="数据模式">
-      <button type="button" data-mode="temperature" aria-pressed="true">温度</button>
-      <button type="button" data-mode="load" aria-pressed="false">负载</button>
-      <button type="button" data-mode="current" aria-pressed="false">电流</button>
-      <button type="button" data-mode="flow" aria-pressed="false">数据流</button>
+    <div class="mode-picker" role="group" aria-label="데이터 모드">
+      <button type="button" data-mode="temperature" aria-pressed="true">온도</button>
+      <button type="button" data-mode="load" aria-pressed="false">부하</button>
+      <button type="button" data-mode="current" aria-pressed="false">전류</button>
+      <button type="button" data-mode="flow" aria-pressed="false">데이터 흐름</button>
     </div>
     <div class="header-meta">
-      <span class="simulation"><i class="status-dot"></i>演示运行</span>
+      <span class="simulation"><i class="status-dot"></i>데모 운전</span>
       <time class="header-clock" id="clock">00:00:00</time>
     </div>
   </header>
-  <section class="kpis" aria-label="运行指标">
-    <article class="kpi" style="--metric-color:#ffb868"><div class="kpi-label">吸热器出口温度</div><div class="kpi-value"><span id="kpi-temp"></span><small>°C</small></div><div class="kpi-note">高温阈值 565 °C</div></article>
-    <article class="kpi"><div class="kpi-label">热盐罐温度</div><div class="kpi-value"><span id="kpi-hot"></span><small>°C</small></div><div class="kpi-note">高温储盐回路</div></article>
-    <article class="kpi"><div class="kpi-label">冷盐罐温度</div><div class="kpi-value"><span id="kpi-cold"></span><small>°C</small></div><div class="kpi-note">低温回盐回路</div></article>
-    <article class="kpi"><div class="kpi-label">定日镜在线</div><div class="kpi-value"><span id="kpi-online"></span><small>面</small></div><div id="zone-count-note" class="kpi-note"></div></article>
-    <article class="kpi" style="--metric-color:#64e4f7"><div class="kpi-label">镜场总电流</div><div class="kpi-value"><span id="kpi-current"></span><small>A</small></div><div id="drive-count-note" class="kpi-note"></div></article>
-    <article class="kpi"><div class="kpi-label">镜场平均聚光负载</div><div class="kpi-value"><span id="kpi-load"></span><small>%</small></div><div class="kpi-note">按单镜额定光功率折算</div></article>
-    <article class="kpi" style="--metric-color:#4fddb6"><div class="kpi-label">镜场反射光功率</div><div class="kpi-value"><span id="kpi-optical-power"></span><small>kW</small></div><div class="kpi-note">汇入塔顶吸热器</div></article>
+  <section class="kpis" aria-label="운전 지표">
+    <article class="kpi" style="--metric-color:#ffb868"><div class="kpi-label">흡수기 출구 온도</div><div class="kpi-value"><span id="kpi-temp"></span><small>°C</small></div><div class="kpi-note">고온 임계값 565 °C</div></article>
+    <article class="kpi"><div class="kpi-label">고온염 탱크 온도</div><div class="kpi-value"><span id="kpi-hot"></span><small>°C</small></div><div class="kpi-note">고온 저장염 루프</div></article>
+    <article class="kpi"><div class="kpi-label">저온염 탱크 온도</div><div class="kpi-value"><span id="kpi-cold"></span><small>°C</small></div><div class="kpi-note">저온 회수염 루프</div></article>
+    <article class="kpi"><div class="kpi-label">헬리오스탯 온라인</div><div class="kpi-value"><span id="kpi-online"></span><small>면</small></div><div id="zone-count-note" class="kpi-note"></div></article>
+    <article class="kpi" style="--metric-color:#64e4f7"><div class="kpi-label">미러 필드 총 전류</div><div class="kpi-value"><span id="kpi-current"></span><small>A</small></div><div id="drive-count-note" class="kpi-note"></div></article>
+    <article class="kpi"><div class="kpi-label">미러 필드 평균 집광 부하</div><div class="kpi-value"><span id="kpi-load"></span><small>%</small></div><div class="kpi-note">단일 미러 정격 광파워 환산</div></article>
+    <article class="kpi" style="--metric-color:#4fddb6"><div class="kpi-label">미러 필드 반사 광파워</div><div class="kpi-value"><span id="kpi-optical-power"></span><small>kW</small></div><div class="kpi-note">탑 상단 흡수기로 집결</div></article>
   </section>
 
   <div class="main">
-    <aside class="side side-left" aria-label="镜场温度和告警">
+    <aside class="side side-left" aria-label="미러 필드 온도와 경보">
       <section class="panel">
-        <div class="panel-heading"><h2>分区温度</h2><span>均值 / °C</span></div>
+        <div class="panel-heading"><h2>구역 온도</h2><span>평균 / °C</span></div>
         <div class="zone-list" id="zone-list"></div>
       </section>
       <section class="panel">
-        <div class="panel-heading"><h2>实时告警</h2><span id="alert-count"></span></div>
+        <div class="panel-heading"><h2>실시간 경보</h2><span id="alert-count"></span></div>
         <div class="alert-list" id="alert-list"></div>
       </section>
     </aside>
 
-    <section class="stage" id="stage" tabindex="0" aria-label="发电站三维视口，可拖动改变视角" data-view="1">
+    <section class="stage" id="stage" tabindex="0" aria-label="발전소 3D 뷰포트, 드래그로 시점 변경" data-view="1">
       <div id="camera-space"><div id="world" class="initializing"></div></div>
       <canvas id="effects" aria-hidden="true"></canvas>
       <div id="callouts">
@@ -743,95 +743,95 @@ button:focus-visible,input:focus-visible { outline:2px solid var(--cyan); outlin
         <button type="button" id="mirror-label" class="scene-tag" hidden></button>
       </div>
       <div id="scene-shade"></div>
-      <div id="mirror-ruler" role="group" aria-label="镜场编号刻度尺" hidden></div>
-      <div id="mirror-tools" role="group" aria-label="定日镜设备" hidden>
-        <strong>定日镜设备</strong>
-        <button type="button" class="view-button" data-device-choice="tracker">跟踪器　↗</button>
-        <button type="button" class="view-button" data-device-choice="motor">驱动电机　↗</button>
-        <button type="button" class="view-button" data-device-choice="controller">控制箱　↗</button>
+      <div id="mirror-ruler" role="group" aria-label="미러 필드 번호 눈금자" hidden></div>
+      <div id="mirror-tools" role="group" aria-label="헬리오스탯 장비" hidden>
+        <strong>헬리오스탯 장비</strong>
+        <button type="button" class="view-button" data-device-choice="tracker">추적기　↗</button>
+        <button type="button" class="view-button" data-device-choice="motor">구동 모터　↗</button>
+        <button type="button" class="view-button" data-device-choice="controller">제어 박스　↗</button>
       </div>
-      <section id="equipment-panel" aria-label="设备检视面板" hidden></section>
+      <section id="equipment-panel" aria-label="장비 검사 패널" hidden></section>
       <div class="stage-top">
         <div class="stage-caption">
           <small id="view-code">PLANT OVERVIEW</small>
-          <h2>发电站视口<span id="view-subtitle"></span></h2>
-          <div id="optical-key" class="optical-key" aria-label="选中定日镜光路"><span style="--ray:#ffcb80">太阳入射</span><span style="--ray:#5cedfa">反射至吸热器</span></div>
+          <h2>발전소 뷰포트<span id="view-subtitle"></span></h2>
+          <div id="optical-key" class="optical-key" aria-label="선택한 헬리오스탯 광경로"><span style="--ray:#ffcb80">태양 입사</span><span style="--ray:#5cedfa">흡수기로 반사</span></div>
         </div>
         <div class="stage-nav">
-          <div class="view-rail" role="group" aria-label="五层视角">
-            <button class="view-button" type="button" data-view="1" aria-pressed="true"><kbd>1</kbd>上帝视角</button>
-            <button class="view-button" type="button" data-view="2" aria-pressed="false"><kbd>2</kbd>第一视角</button>
-            <button class="view-button" type="button" data-view="3" aria-pressed="false"><kbd>3</kbd>单镜视角</button>
-            <button class="view-button" type="button" data-view="4" aria-pressed="false"><kbd>4</kbd>单机视角</button>
-            <button class="view-button" type="button" data-view="5" aria-pressed="false"><kbd>5</kbd>机内视角</button>
+          <div class="view-rail" role="group" aria-label="5단 시점">
+            <button class="view-button" type="button" data-view="1" aria-pressed="true"><kbd>1</kbd>전체 시점</button>
+            <button class="view-button" type="button" data-view="2" aria-pressed="false"><kbd>2</kbd>1인칭 시점</button>
+            <button class="view-button" type="button" data-view="3" aria-pressed="false"><kbd>3</kbd>단일 미러 시점</button>
+            <button class="view-button" type="button" data-view="4" aria-pressed="false"><kbd>4</kbd>단독 시점</button>
+            <button class="view-button" type="button" data-view="5" aria-pressed="false"><kbd>5</kbd>내부 시점</button>
           </div>
           <div class="stage-nav-meta">
             <span id="solar-reading"></span>
-            <button class="view-button" id="camera-reset" type="button" title="恢复当前视角的默认机位（Home）">↺ 复位视角</button>
+            <button class="view-button" id="camera-reset" type="button" title="현재 시점의 기본 카메라 위치로 복귀(Home)">↺ 시점 초기화</button>
           </div>
         </div>
       </div>
       <div class="stage-bottom">
-        <div id="legend" class="legend" aria-label="数据图例"></div>
-        <div class="solar-control" role="group" aria-label="太阳角度">
-          <div class="solar-title">太阳角度<strong>东 → 西</strong></div>
-          <label>方位角 <output id="azimuth-value" for="azimuth"></output><input id="azimuth" type="range" min="60" max="300" value="162"></label>
-          <label>高度角 <output id="altitude-value" for="altitude"></output><input id="altitude" type="range" min="5" max="75" value="59"></label>
-          <button type="button" class="solar-auto" id="solar-auto" aria-pressed="false">▷ 自动轨迹</button>
+        <div id="legend" class="legend" aria-label="데이터 범례"></div>
+        <div class="solar-control" role="group" aria-label="태양 각도">
+          <div class="solar-title">태양 각도<strong>동 → 서</strong></div>
+          <label>방위각 <output id="azimuth-value" for="azimuth"></output><input id="azimuth" type="range" min="60" max="300" value="162"></label>
+          <label>고도각 <output id="altitude-value" for="altitude"></output><input id="altitude" type="range" min="5" max="75" value="59"></label>
+          <button type="button" class="solar-auto" id="solar-auto" aria-pressed="false">▷ 자동 궤적</button>
         </div>
       </div>
     </section>
 
-    <aside class="side side-right" aria-label="设备详情和供配电">
+    <aside class="side side-right" aria-label="장비 상세와 전력 공급·배전">
       <section class="panel">
-        <div class="panel-heading"><h2>选中设备</h2><span>实时跟踪</span></div>
+        <div class="panel-heading"><h2>선택한 장비</h2><span>실시간 추적</span></div>
         <div class="selection-title">
           <div><b id="selection-id"></b><p id="selection-name"></p></div>
           <div class="status-pill" id="selection-status"><i class="status-dot"></i><span id="selection-state"></span></div>
         </div>
         <dl class="detail-values">
-          <div><dt>镜面反射率</dt><dd id="detail-reflect"></dd></div>
-          <div><dt>反射光功率</dt><dd id="detail-optical-power" class="optical-value"></dd></div>
-          <div><dt title="相对镜面法线的入射角">入射角 / 聚光负载</dt><dd id="detail-optical-load"></dd></div>
-          <div><dt>跟踪精度</dt><dd id="detail-precision"></dd></div>
-          <div><dt>电机电流</dt><dd id="detail-current"></dd></div>
-          <div><dt>驱动功率</dt><dd id="detail-power"></dd></div>
-          <div><dt>镜面温度指数</dt><dd id="detail-temp"></dd></div>
-          <div><dt title="方位角 / 俯仰角">当前跟踪角</dt><dd id="detail-angles"></dd></div>
-          <div><dt>目标角偏差</dt><dd id="detail-error"></dd></div>
+          <div><dt>미러 반사율</dt><dd id="detail-reflect"></dd></div>
+          <div><dt>반사 광파워</dt><dd id="detail-optical-power" class="optical-value"></dd></div>
+          <div><dt title="미러 법선 기준 입사각">입사각 / 집광 부하</dt><dd id="detail-optical-load"></dd></div>
+          <div><dt>추적 정밀도</dt><dd id="detail-precision"></dd></div>
+          <div><dt>모터 전류</dt><dd id="detail-current"></dd></div>
+          <div><dt>구동 전력</dt><dd id="detail-power"></dd></div>
+          <div><dt>미러 온도 지수</dt><dd id="detail-temp"></dd></div>
+          <div><dt title="방위각 / 앙각">현재 추적각</dt><dd id="detail-angles"></dd></div>
+          <div><dt>목표각 편차</dt><dd id="detail-error"></dd></div>
         </dl>
-        <button class="small-action" id="detail-action" type="button">查看定日镜结构 <span>↗</span></button>
+        <button class="small-action" id="detail-action" type="button">헬리오스탯 구조 보기 <span>↗</span></button>
       </section>
       <section class="panel">
-        <div class="panel-heading"><h2>供配电</h2><span>驱动回路</span></div>
-        <div class="electrical-hub"><i class="status-dot"></i>直流母线<strong>在线</strong></div>
+        <div class="panel-heading"><h2>전력 공급·배전</h2><span>구동 회로</span></div>
+        <div class="electrical-hub"><i class="status-dot"></i>직류 모선<strong>온라인</strong></div>
         <dl class="electric-values">
-          <div><dt>母线电压</dt><dd>48.0 V</dd></div>
-          <div><dt>输出电流</dt><dd id="grid-current"></dd></div>
-          <div><dt>镜场驱动功率</dt><dd id="grid-power"></dd></div>
-          <div><dt>在线支路</dt><dd id="grid-feeds"></dd></div>
+          <div><dt>모선 전압</dt><dd>48.0 V</dd></div>
+          <div><dt>출력 전류</dt><dd id="grid-current"></dd></div>
+          <div><dt>미러 필드 구동 전력</dt><dd id="grid-power"></dd></div>
+          <div><dt>온라인 지로</dt><dd id="grid-feeds"></dd></div>
         </dl>
       </section>
     </aside>
   </div>
 
-  <section class="charts" aria-label="运行趋势图表">
+  <section class="charts" aria-label="운전 추이 차트">
     <article class="panel chart" style="--plot:#ffb868">
-      <div class="panel-heading"><h2>吸热器出口温度趋势</h2><output id="plot-temp-now"></output></div>
-      <canvas id="plot-temp" role="img" aria-label="最近 60 分钟吸热器出口温度趋势，含 565 摄氏度阈值"></canvas>
+      <div class="panel-heading"><h2>흡수기 출구 온도 추이</h2><output id="plot-temp-now"></output></div>
+      <canvas id="plot-temp" role="img" aria-label="최근 60분 흡수기 출구 온도 추이, 565°C 임계값 포함"></canvas>
     </article>
     <article class="panel chart" style="--plot:#64e4f7">
-      <div class="panel-heading"><h2>镜场总电流</h2><output id="plot-current-now"></output></div>
-      <canvas id="plot-current" role="img" aria-label="最近 60 分钟镜场总电流趋势"></canvas>
+      <div class="panel-heading"><h2>미러 필드 총 전류</h2><output id="plot-current-now"></output></div>
+      <canvas id="plot-current" role="img" aria-label="최근 60분 미러 필드 총 전류 추이"></canvas>
     </article>
     <article class="panel chart">
-      <div class="panel-heading"><h2>各镜场分区负载</h2><output>聚光负载 / %</output></div>
-      <canvas id="plot-load" role="img" aria-label="四个镜场分区聚光负载和反射光功率"></canvas>
+      <div class="panel-heading"><h2>각 미러 필드 구역 부하</h2><output>집광 부하 / %</output></div>
+      <canvas id="plot-load" role="img" aria-label="4개 미러 필드 구역의 집광 부하와 반사 광파워"></canvas>
     </article>
   </section>
   <footer class="footer">
-    <span>光热发电原理演示 · 页面数据均为模拟值</span>
-    <span>拖动旋转　·　右键或 Shift 拖动平移　·　滚轮缩放　·　<kbd>1–5</kbd> 切换视角</span>
+    <span>태양열 발전 원리 데모 · 페이지 데이터는 모두 시뮬레이션 값입니다</span>
+    <span>드래그 회전　·　우클릭 또는 Shift 드래그 이동　·　휠 확대　·　<kbd>1–5</kbd> 시점 전환</span>
   </footer>
 </main>
 <script>
@@ -1095,7 +1095,7 @@ function buildPlant(world, mirrors) {
   face(door,'plant-rollup-door',43,46,0,-23.5,.4);
   face(door,'plant-hazard',49,2.3,0,-49,1);
   face(door,'plant-lightbar',25,1.4,0,-54,1);
-  sign(door,'检修通道',27,6,0,-61,0);
+  sign(door,'점검 통로',27,6,0,-61,0);
   const bridgeY = -101;
   const bridgeZ = -857;
   const bridgeX = 1030;
@@ -1123,8 +1123,8 @@ function buildPlant(world, mirrors) {
     box(vessel,'plant-metal',15,3,11,0,-52.5,-3);
     slab(vessel,'plant-tank-head',14,14,9,-54.5,5);
     face(vessel,'plant-tower-rail',5,49,-13,-25,25.5);
-    sign(vessel, hot ? '热盐罐' : '冷盐罐',25,8,0,-31,28);
-    const label = sign(vessel, hot ? '热盐罐' : '冷盐罐',24,8,0,-51.3,13,'rotateX(90deg)');
+    sign(vessel, hot ? '고온염 탱크' : '저온염 탱크',25,8,0,-31,28);
+    const label = sign(vessel, hot ? '고온염 탱크' : '저온염 탱크',24,8,0,-51.3,13,'rotateX(90deg)');
     label.classList.add('plant-sign--roof');
   }
   tank(328,-144,false);
@@ -1136,8 +1136,8 @@ function buildPlant(world, mirrors) {
   face(yard,'plant-hazard',27,2.5,361,-43,-219.1);
   face(yard,'plant-lightbar',81,1.4,350,-55,-219.1);
   face(yard,'plant-wall-plinth',108,4,352,-5.2,-219.4);
-  sign(yard,'蒸汽发生器',54,9,350,-47,-219);
-  sign(yard,'蒸汽发生器',58,11,351,-62,-249,'rotateX(90deg)').classList.add('plant-sign--roof');
+  sign(yard,'증기 발생기',54,9,350,-47,-219);
+  sign(yard,'증기 발생기',58,11,351,-62,-249,'rotateX(90deg)').classList.add('plant-sign--roof');
   for (const x of [318,333]) {
     box(yard,'plant-metal',10,8,18,x,-64,-265,'plant-roof');
     face(yard,'plant-cabinet-vents',8,5,x,-63,-255.8);
@@ -1150,7 +1150,7 @@ function buildPlant(world, mirrors) {
     face(yard,'plant-cabinet-display',12,3,x,-20,-55.4);
     face(yard,'plant-cabinet-vents',11,6,x,-10,-55.4);
   }
-  sign(yard,'供配电',32,8,353,-29,-60,'rotateX(90deg)').classList.add('plant-sign--roof');
+  sign(yard,'전력 공급·배전',32,8,353,-29,-60,'rotateX(90deg)').classList.add('plant-sign--roof');
 
   const yardPoint = (x,y,z) => at(x+yardOffset,y,z);
   const pipeRoutes = [
@@ -1185,19 +1185,19 @@ function buildPlant(world, mirrors) {
     box(model,'plant-metal',7.5,35,7.5,0,-19.5,0);
     face(model,'plant-hazard',5,6,0,-9,3.82);
 
-    const tracker = makeDevice(model,'tracker','跟踪器',0,-36,0);
+    const tracker = makeDevice(model,'tracker','추적기',0,-36,0);
     box(tracker,'plant-device-face plant-device-tracker',21,9,12,0,0,0);
     const stalk = face(tracker,'plant-device-face plant-device-tracker',8,9,0,-3,4);
     stalk.style.transform += ' rotateZ(16deg)';
     sign(tracker,'TRK',13,4.2,0,0,6.2).classList.add('plant-device-face');
 
-    const motor = makeDevice(model,'motor','驱动电机',15,-34,4);
+    const motor = makeDevice(model,'motor','구동 모터',15,-34,4);
     box(motor,'plant-device-face plant-metal-dark',14,6,11,0,2,0);
     box(motor,'plant-device-face plant-device-motor',14,8.6,9,1,-1,2);
     face(motor,'plant-device-face plant-device-motor-head',10,10,8.05,-1,2,'rotateY(90deg)');
     sign(motor,'M',5.2,4.9,1,-1,6.6).classList.add('plant-device-face');
 
-    const controller = makeDevice(model,'controller','控制箱',-13,-19,5);
+    const controller = makeDevice(model,'controller','제어 박스',-13,-19,5);
     box(controller,'plant-device-face plant-device-controller',13.5,17,9,0,0,0);
     face(controller,'plant-device-face plant-cabinet-display',9,2.9,0,-4,4.65);
     face(controller,'plant-device-face plant-cabinet-vents',9,4.5,0,3,4.65);
@@ -1258,9 +1258,9 @@ function buildPlant(world, mirrors) {
 
 
 const equipmentDeviceNames = {
-  tracker: "跟踪器",
-  motor: "驱动电机",
-  controller: "控制箱"
+  tracker: "추적기",
+  motor: "구동 모터",
+  controller: "제어 박스"
 };
 
 function drawEquipmentDiagram(canvas, { view, device }) {
@@ -1446,18 +1446,18 @@ function drawEquipmentDiagram(canvas, { view, device }) {
     if (device === "tracker") highlight(314, 153, 115, 77);
     if (device === "controller") highlight(429, 112, 86, 122);
 
-    annotation("方位 / 俯仰电机", "驱动两条跟踪轴", [226, 155], [17, 95], device === "motor");
-    annotation("减速机构", "齿轮传动", [324, 179], [17, 170], device === "tracker");
-    annotation("机械限位开关", "独立行程检测", [391, 220], [17, 239], device === "tracker");
-    annotation("接线端子", "电源与反馈线束", [485, 124], [587, 100], device === "controller");
-    annotation("绝对值编码器", "角度闭环反馈", [415, 187], [587, 166], device === "tracker");
-    annotation("控制板", "驱动及总线接口", [490, 215], [587, 240], device === "controller");
+    annotation("방위 / 앙각 모터", "두 추적 축 구동", [226, 155], [17, 95], device === "motor");
+    annotation("감속 기구", "기어 전동", [324, 179], [17, 170], device === "tracker");
+    annotation("기계 리미트 스위치", "독립 스트로크 검출", [391, 220], [17, 239], device === "tracker");
+    annotation("배선 단자", "전원 및 피드백 하니스", [485, 124], [587, 100], device === "controller");
+    annotation("앱솔루트 인코더", "각도 폐루프 피드백", [415, 187], [587, 166], device === "tracker");
+    annotation("제어 보드", "구동 및 버스 인터페이스", [490, 215], [587, 240], device === "controller");
     coolingArrows(145, 288, 1, "#22d3ee");
     coolingArrows(554, 288, 1, "#f8a464");
     ctx.fillStyle = "#adc9d8";
     ctx.font = '11px "Microsoft YaHei UI", sans-serif';
-    ctx.fillText("进风", 118, 305);
-    ctx.fillText("出风", 585, 292);
+    ctx.fillText("흡기", 118, 305);
+    ctx.fillText("배기", 585, 292);
   } else {
     box(190, 107, 331, 139, metal(107, 139, "#354f61", "#0b1a28", "#203849"), "#668592");
     box(202, 117, 94, 116, "#142635", "#5a7788");
@@ -1489,11 +1489,11 @@ function drawEquipmentDiagram(canvas, { view, device }) {
     if (device === "tracker") highlight(306, 114, 102, 122);
     if (device === "controller") highlight(415, 114, 98, 122);
 
-    annotation("驱动电机", "48 V 直流供电", [223, 147], [17, 111], device === "motor");
-    annotation("线缆接头", "供电及反馈", [237, 253], [17, 235], device === "motor");
-    annotation("跟踪器输出轴", "两轴位置反馈", [380, 148], [587, 99], device === "tracker");
-    annotation("控制箱", "电源 / 通讯 / 故障", [478, 167], [587, 164], device === "controller");
-    annotation("检修门锁", "设备维护", [477, 198], [587, 236], device === "controller");
+    annotation("구동 모터", "48 V 직류 전원", [223, 147], [17, 111], device === "motor");
+    annotation("케이블 커넥터", "전원 및 피드백", [237, 253], [17, 235], device === "motor");
+    annotation("추적기 출력축", "두 축 위치 피드백", [380, 148], [587, 99], device === "tracker");
+    annotation("제어 박스", "전원 / 통신 / 고장", [478, 167], [587, 164], device === "controller");
+    annotation("점검 도어 잠금", "장비 유지보수", [477, 198], [587, 236], device === "controller");
   }
 
   ctx.save();
@@ -1503,7 +1503,7 @@ function drawEquipmentDiagram(canvas, { view, device }) {
   ctx.textAlign = "center";
   ctx.font = '10px "Cascadia Code", Consolas, "Microsoft YaHei UI", sans-serif';
   ctx.fillStyle = "#99b5c4";
-  ctx.fillText("定日镜双轴驱动总成", 356, 328);
+  ctx.fillText("헬리오스탯 2축 구동 어셈블리", 356, 328);
 }
 
 function renderEquipment(container, { view, mirror, device, metrics }) {
@@ -1516,52 +1516,52 @@ function renderEquipment(container, { view, mirror, device, metrics }) {
   if (container.dataset.equipmentKey !== key || !container.firstElementChild) {
     container.dataset.equipmentKey = key;
     container.innerHTML = `
-      <section class="equipment-shell" aria-label="${isInternal ? "机内视角" : "单机视角"}">
+      <section class="equipment-shell" aria-label="${isInternal ? "내부 시점" : "단독 시점"}">
         <header class="equipment-head">
           <div>
             <small class="equipment-path"></small>
-            <h2>${name}${isInternal ? " · 机内" : " · 单机"}</h2>
+            <h2>${name}${isInternal ? " · 내부" : " · 단독"}</h2>
           </div>
-          <div class="equipment-select" role="group" aria-label="选择设备">
+          <div class="equipment-select" role="group" aria-label="장비 선택">
             ${Object.entries(equipmentDeviceNames).map(([id, label]) =>
               `<button type="button" data-device-choice="${id}" aria-pressed="${id === device}">${label}</button>`
             ).join("")}
           </div>
-          <div class="equipment-nav" role="group" aria-label="设备视角切换">
-            <button type="button" data-view="3">返回单镜</button>
-            <button type="button" data-view="4" aria-pressed="${!isInternal}">设备外壳</button>
-            <button type="button" data-view="5" aria-pressed="${isInternal}">打开外壳</button>
+          <div class="equipment-nav" role="group" aria-label="장비 시점 전환">
+            <button type="button" data-view="3">단일 미러로 돌아가기</button>
+            <button type="button" data-view="4" aria-pressed="${!isInternal}">장비 외함</button>
+            <button type="button" data-view="5" aria-pressed="${isInternal}">외함 열기</button>
           </div>
         </header>
         <div class="equipment-content">
           <div class="equipment-diagram">
-            <canvas width="1440" height="668" role="img" aria-label="${isInternal ? "定日镜双轴驱动总成剖视图，包括双电机、减速机构、编码器、限位开关、接线端子和控制板" : "定日镜设备外观示意，包括驱动电机、跟踪器输出轴和控制箱"}"></canvas>
+            <canvas width="1440" height="668" role="img" aria-label="${isInternal ? "헬리오스탯 2축 구동 어셈블리 단면도, 이중 모터, 감속 기구, 인코더, 리미트 스위치, 배선 단자와 제어 보드 포함" : "헬리오스탯 장비 외관 도식, 구동 모터, 추적기 출력축과 제어 박스 포함"}"></canvas>
             <div class="equipment-caption">
-              <span>选中部件 · ${name}</span><span>${isInternal ? "端子与线束 · 气流方向" : "驱动端 · 跟踪轴 · 控制端"}</span>
+              <span>선택한 부품 · ${name}</span><span>${isInternal ? "단자와 하니스 · 기류 방향" : "구동단 · 추적축 · 제어단"}</span>
             </div>
           </div>
-          <section class="equipment-readout" aria-label="设备实时读数">
+          <section class="equipment-readout" aria-label="장비 실시간 수치">
             <div class="equipment-readout-head">
-              <h3>${isInternal ? "机内状态" : "设备参数"}</h3>
+              <h3>${isInternal ? "내부 상태" : "장비 파라미터"}</h3>
               <span class="equipment-status"></span>
             </div>
             <div class="equipment-gauges">
-              <div class="equipment-gauge"><span>电机电流</span><b data-read="current"></b><small>A</small></div>
-              <div class="equipment-gauge"><span>有功功率</span><b data-read="power"></b><small>W</small></div>
-              <div class="equipment-gauge"><span>${isInternal ? "进风温度" : "壳体温度"}</span><b data-read="temperature"></b><small>°C</small></div>
-              <div class="equipment-gauge"><span>${isInternal ? "出风温度" : "驱动负载"}</span><b data-read="secondary"></b><small>${isInternal ? "°C" : "%"}</small></div>
+              <div class="equipment-gauge"><span>모터 전류</span><b data-read="current"></b><small>A</small></div>
+              <div class="equipment-gauge"><span>유효 전력</span><b data-read="power"></b><small>W</small></div>
+              <div class="equipment-gauge"><span>${isInternal ? "흡기 온도" : "함체 온도"}</span><b data-read="temperature"></b><small>°C</small></div>
+              <div class="equipment-gauge"><span>${isInternal ? "배기 온도" : "구동 부하"}</span><b data-read="secondary"></b><small>${isInternal ? "°C" : "%"}</small></div>
             </div>
             <dl class="equipment-rows">
-              <div><dt>电机轴数 / 额定电压</dt><dd class="equipment-number">2 轴 / 48 VDC</dd></div>
-              <div><dt>编码器 · 方位 / 俯仰</dt><dd class="equipment-number" data-read="encoder"></dd></div>
-              <div><dt>目标角偏差</dt><dd class="equipment-number" data-read="deviation"></dd></div>
-              <div><dt>机械限位</dt><dd class="equipment-limit-indicators" data-read="limits"><span><i data-limit="yaw"></i>方位</span><span><i data-limit="pitch"></i>俯仰</span><span data-read="limitLabel"></span></dd></div>
-              <div><dt>状态灯</dt><dd class="equipment-leds"><span><i data-led="power"></i>电源</span><span><i data-led="comm"></i>通讯</span><span><i data-led="fault"></i>故障</span></dd></div>
+              <div><dt>모터 축 수 / 정격 전압</dt><dd class="equipment-number">2축 / 48 VDC</dd></div>
+              <div><dt>인코더 · 방위 / 앙각</dt><dd class="equipment-number" data-read="encoder"></dd></div>
+              <div><dt>목표각 편차</dt><dd class="equipment-number" data-read="deviation"></dd></div>
+              <div><dt>기계 리미트</dt><dd class="equipment-limit-indicators" data-read="limits"><span><i data-limit="yaw"></i>방위</span><span><i data-limit="pitch"></i>앙각</span><span data-read="limitLabel"></span></dd></div>
+              <div><dt>상태등</dt><dd class="equipment-leds"><span><i data-led="power"></i>전원</span><span><i data-led="comm"></i>통신</span><span><i data-led="fault"></i>고장</span></dd></div>
             </dl>
           </section>
         </div>
       </section>`;
-    container.querySelector(".equipment-path").textContent = `${mirror.id} / 定日镜双轴驱动总成`;
+    container.querySelector(".equipment-path").textContent = `${mirror.id} / 헬리오스탯 2축 구동 어셈블리`;
     drawEquipmentDiagram(container.querySelector("canvas"), { view: layer, device });
   }
 
@@ -1572,10 +1572,10 @@ function renderEquipment(container, { view, mirror, device, metrics }) {
   const pitch = Number(metrics.actualPitch);
   const yawLimit = Math.abs((yaw + 180) % 360 - 180) >= 179.7;
   const pitchLimit = Math.abs(pitch) >= 89.7;
-  const state = String(metrics.status ?? "运行中");
-  const isStopped = /离线|停机|检修|故障/i.test(state);
-  const isFault = /故障|离线/i.test(state);
-  const isWarning = yawLimit || pitchLimit || /预警|异常|高温|偏高|告警/i.test(state);
+  const state = String(metrics.status ?? "운전 중");
+  const isStopped = /离线|停机|检修|고장/i.test(state);
+  const isFault = /고장|离线/i.test(state);
+  const isWarning = yawLimit || pitchLimit || /预警|异常|고온|偏높음|告警/i.test(state);
   const intake = temperature - 9 - current * .35;
   const exhaust = temperature + 4 + current * .65;
   const pretty = (value, digits = 1) => Number.isFinite(value) ? value.toFixed(digits) : "—";
@@ -1586,7 +1586,7 @@ function renderEquipment(container, { view, mirror, device, metrics }) {
     secondary: isInternal ? pretty(exhaust) : pretty(Number(metrics.driveLoad), 0),
     encoder: `${pretty(yaw)}° / ${pretty(pitch)}°`,
     deviation: `${pretty(Number(metrics.error), 2)}°`,
-    limitLabel: (yawLimit || pitchLimit) ? "触发" : "未触发"
+    limitLabel: (yawLimit || pitchLimit) ? "트립" : "미트립"
   };
   Object.entries(readouts).forEach(([field, value]) => {
     const element = container.querySelector(`[data-read="${field}"]`);
@@ -1594,7 +1594,7 @@ function renderEquipment(container, { view, mirror, device, metrics }) {
   });
 
   const status = container.querySelector(".equipment-status");
-  const displayedStatus = (yawLimit || pitchLimit) ? "限位触发" : state;
+  const displayedStatus = (yawLimit || pitchLimit) ? "리미트 트립" : state;
   if (status.textContent !== displayedStatus) status.textContent = displayedStatus;
   status.dataset.state = isStopped ? "stopped" : isWarning ? "warning" : "running";
   container.querySelector('[data-limit="yaw"]').dataset.engaged = String(yawLimit);
@@ -1664,10 +1664,10 @@ function createPlantEffects(canvas) {
     context.textBaseline = 'middle';
     const east = project(solarTrack[0]);
     const west = project(solarTrack.at(-1));
-    if (east) context.fillText('东 60°',east.x+8,east.y);
+    if (east) context.fillText('동 60°',east.x+8,east.y);
     if (west) {
       context.textAlign = 'right';
-      context.fillText('西 300°',west.x-8,west.y);
+      context.fillText('서 300°',west.x-8,west.y);
     }
     context.restore();
   }
@@ -1686,7 +1686,7 @@ function createPlantEffects(canvas) {
     context.fillStyle = '#ffdfac';
     context.font = '11px "Microsoft YaHei", sans-serif';
     context.textBaseline = 'bottom';
-    context.fillText('太阳',x+13,y-7);
+    context.fillText('태양',x+13,y-7);
     context.restore();
   }
 
@@ -1929,7 +1929,7 @@ const drawPlantCharts = (() => {
   const font = '11px Consolas, "Microsoft YaHei", monospace';
   const axis = '#8095a8';
   const grid = 'rgba(122,161,188,.16)';
-  const timeLabels = ['−60 分', '−45', '−30', '−15', '现在'];
+  const timeLabels = ['−60분', '−45', '−30', '−15', '현재'];
   const amber = { line: '#ffb868', rgb: '255,184,104' };
   const cyan = { line: '#64e4f7', rgb: '100,228,247' };
 
@@ -1988,8 +1988,8 @@ const drawPlantCharts = (() => {
     const step = [1, 2, 2.5, 5, 10].find(candidate => candidate * magnitude >= roughStep) * magnitude;
     const min = Math.floor((rangeMin - step * 0.25) / step) * step;
     const max = Math.ceil((rangeMax + step * 0.3) / step) * step;
-    const plot = prepare(id, title + '，过去 60 分钟，最低 ' + lowest.toFixed(1) + ' ' + unit +
-      '，最高 ' + highest.toFixed(1) + ' ' + unit + '，当前 ' + values.at(-1).toFixed(1) + ' ' + unit);
+    const plot = prepare(id, title + ', 지난 60분, 최저 ' + lowest.toFixed(1) + ' ' + unit +
+      ', 최고 ' + highest.toFixed(1) + ' ' + unit + ', 현재 ' + values.at(-1).toFixed(1) + ' ' + unit);
     const { context, left, right, top, bottom } = plot;
     const height = bottom - top;
     const yForValue = value => bottom - (value - min) / (max - min) * height;
@@ -2054,10 +2054,10 @@ const drawPlantCharts = (() => {
 
   function drawLoads(zones) {
     if (!zones.length) return;
-    const zoneNames = zones.map(({ id }) => id.includes('区') ? id : id + ' 区');
+    const zoneNames = zones.map(({ id }) => id.includes('구') ? id : id + ' 구역');
     const summary = zones.map(({ load, opticalPower }, i) =>
       `${zoneNames[i]} ${load.toFixed(1)}% / ${opticalPower.toFixed(1)} kW`).join('，');
-    const plot = prepare('plot-load', '各镜场分区负载，' + summary);
+    const plot = prepare('plot-load', '각 미러 필드 구역 부하,' + summary);
     const { context, left, right, top, bottom } = plot;
     drawHorizontalScale(plot, 4, 0, 100, '%');
     const column = (right - left) / zones.length;
@@ -2091,8 +2091,8 @@ const drawPlantCharts = (() => {
   }
 
   return ({ temperature, current, zones }) => {
-    drawSeries('plot-temp', temperature, '吸热器出口温度', '°C', amber, 565);
-    drawSeries('plot-current', current, '镜场总电流', 'A', cyan);
+    drawSeries('plot-temp', temperature, '흡수기 출구 온도', '°C', amber, 565);
+    drawSeries('plot-current', current, '미러 필드 총 전류', 'A', cyan);
     drawLoads(zones);
   };
 })();
@@ -2111,10 +2111,10 @@ const fixed = (value, places = 1) => value.toFixed(places);
 const show = (id, value) => { if ($(id).textContent !== value) $(id).textContent = value; };
 const mean = (items, property) => items.reduce((sum, item) => sum + item[property], 0) / items.length;
 const zoneDefinitions = [
-  { id:"A", name:"东南区", angle:0, temperatures:[468,488,501,416,530,478], loads:[50,62,73,42,58,70] },
-  { id:"B", name:"东北区", angle:90, temperatures:[548,511,531,551,488,505], loads:[67,72,83,69,76,75] },
-  { id:"C", name:"西北区", angle:180, temperatures:[558,575,587,539,557,492], loads:[84,91,96,87,77,80] },
-  { id:"D", name:"西南区", angle:270, temperatures:[410,429,464,473,451,509], loads:[36,44,50,54,56,62] },
+  { id:"A", name:"동남 구역", angle:0, temperatures:[468,488,501,416,530,478], loads:[50,62,73,42,58,70] },
+  { id:"B", name:"동북 구역", angle:90, temperatures:[548,511,531,551,488,505], loads:[67,72,83,69,76,75] },
+  { id:"C", name:"서북 구역", angle:180, temperatures:[558,575,587,539,557,492], loads:[84,91,96,87,77,80] },
+  { id:"D", name:"서남 구역", angle:270, temperatures:[410,429,464,473,451,509], loads:[36,44,50,54,56,62] },
 ];
 const receiverPosition = {x:0,y:-264,z:0};
 const mirrorPivotY = -46;
@@ -2153,30 +2153,30 @@ const mirrorById = new Map(mirrors.map((mirror) => [mirror.id,mirror]));
 const plant = buildPlant(world, mirrors);
 const effects = createPlantEffects($("effects"));
 const views = {
-  1:["PLANT OVERVIEW","上帝视角"],
-  2:["FIELD WALKWAY","第一视角"],
-  3:["HELIOSTAT INSPECTION","单镜视角"],
-  4:["DEVICE INSPECTION","单机视角"],
-  5:["INTERNAL COMPONENTS","机内视角"],
+  1:["PLANT OVERVIEW","전체 시점"],
+  2:["FIELD WALKWAY","1인칭 시점"],
+  3:["HELIOSTAT INSPECTION","단일 미러 시점"],
+  4:["DEVICE INSPECTION","단독 시점"],
+  5:["INTERNAL COMPONENTS","내부 시점"],
 };
-const deviceNames = {tracker:"跟踪器", motor:"驱动电机", controller:"控制箱"};
+const deviceNames = {tracker:"추적기", motor:"구동 모터", controller:"제어 박스"};
 const palette = {cyan:"#22d3ee", cool:"#4fddb6", yellow:"#eed36f", orange:"#ff9e59", red:"#f4777d"};
 const scales = {
   temperature: {
-    title:"镜面温度指数 / °C", limits:[440,500,535,565], colors:[palette.cool,palette.cyan,palette.yellow,palette.orange,palette.red],
-    labels:["<440","440–<500","500–<535","535–565",">565"], names:["凉","正常","偏热","注意","高温"],
+    title:"미러 온도 지수 / °C", limits:[440,500,535,565], colors:[palette.cool,palette.cyan,palette.yellow,palette.orange,palette.red],
+    labels:["<440","440–<500","500–<535","535–565",">565"], names:["차가움","정상","다소 뜨거움","주의","고온"],
   },
   load: {
-    title:"单镜聚光负载 / %", limits:[40,60,75,90], colors:["#5a88c9","#21bed8","#58e0bd","#ecd77b","#ff9b62"],
-    labels:["<40%","40–<60%","60–<75%","75–90%",">90%"], names:["低负载","轻载","常规","高负载","峰值"],
+    title:"단일 미러 집광 부하 / %", limits:[40,60,75,90], colors:["#5a88c9","#21bed8","#58e0bd","#ecd77b","#ff9b62"],
+    labels:["<40%","40–<60%","60–<75%","75–90%",">90%"], names:["저부하","경부하","일반","고부하","피크"],
   },
   current: {
-    title:"单镜驱动电流 / A", limits:[3,4,5,6], colors:["#597bd1","#22d3ee","#5ae0c5","#e2d680","#ffad69"],
-    labels:["<3 A","3–<4 A","4–<5 A","5–6 A",">6 A"], names:["低","较低","中","较高","高"],
+    title:"단일 미러 구동 전류 / A", limits:[3,4,5,6], colors:["#597bd1","#22d3ee","#5ae0c5","#e2d680","#ffad69"],
+    labels:["<3 A","3–<4 A","4–<5 A","5–6 A",">6 A"], names:["낮음","다소 낮음","중간","다소 높음","높음"],
   },
   flow: {
-    title:"路径流向", colors:["#22d3ee","#ff9c58","#54a8f1"], labels:["镜场通道","高温熔盐","低温回盐"],
-    names:["反射 → 吸热器","吸热器 → 热盐罐","冷盐罐 → 吸热器"],
+    title:"경로 흐름", colors:["#22d3ee","#ff9c58","#54a8f1"], labels:["미러 필드 통로","고온 용융염","저온 회수염"],
+    names:["반사 → 흡수기","흡수기 → 고온염 탱크","저온염 탱크 → 흡수기"],
   },
 };
 const solar = {
@@ -2508,7 +2508,7 @@ function updateTrackers(now) {
     mirror.power = 48 * mirror.current;
     mirror.heat = mirror.baseHeat + (mirror.load / 100 - .75) * 55 + 2.5 * Math.sin(seconds*.17+mirror.offset);
     mirror.temperature = 30 + mirror.driveLoad * .25 + transmission * 3;
-    mirror.status = mirror.heat > 565 ? "温度告警" : mirror.heat >= 535 ? "温度偏高" : "运行中";
+    mirror.status = mirror.heat > 565 ? "온도 경보" : mirror.heat >= 535 ? "온도 높음" : "운전 중";
     if (mirror.cssYaw !== yaw || mirror.cssPitch !== pitch) {
       mirror.cssYaw = yaw;
       mirror.cssPitch = pitch;
@@ -2566,13 +2566,13 @@ const badges = mirrors.map(() => {
 });
 const zoneList = $("zone-list");
 show("identity-mirror-count",String(mirrors.length));
-show("zone-count-note",`${zoneDefinitions.length} 个分区 · 每区 ${zoneSize} 面`);
-show("drive-count-note",`${mirrors.length} 路驱动合计`);
+show("zone-count-note",`${zoneDefinitions.length}개 구역 · 구역당 ${zoneSize}면`);
+show("drive-count-note",`${mirrors.length}개 구동 합계`);
 zoneList.style.setProperty("--zone-size",zoneSize);
 zoneList.innerHTML = zoneDefinitions.map((zone) => `
   <div class="zone-row" id="zone-${zone.id}">
-    <div class="zone-top"><b class="zone-id">${zone.id}</b><span>${zone.name}</span><span class="zone-count">${zoneSize} 面</span><b class="zone-val"></b></div>
-    <div class="zone-optics"><span>聚光负载</span><output id="zone-${zone.id}-load"></output><output id="zone-${zone.id}-power"></output></div>
+    <div class="zone-top"><b class="zone-id">${zone.id}</b><span>${zone.name}</span><span class="zone-count">${zoneSize} 면</span><b class="zone-val"></b></div>
+    <div class="zone-optics"><span>집광 부하</span><output id="zone-${zone.id}-load"></output><output id="zone-${zone.id}-power"></output></div>
     <div class="zone-meter">${"<i></i>".repeat(zoneSize)}</div>
   </div>`).join("");
 const zoneRows = Array.from(zoneList.children, (row) => ({
@@ -2594,13 +2594,13 @@ function paintAlerts() {
     lastAlertTime = clockFormat.format(new Date());
     oldAlertSignature = signature;
   }
-  show("alert-count",`${warnings.length} 高温 · ${elevated.length} 注意`);
+  show("alert-count",`${warnings.length} 고온 · ${elevated.length} 주의`);
   const list = $("alert-list");
   const markup = entries.length ? entries.map((mirror) => `
     <div class="alert-item" style="--severity:${mirror.heat > 565 ? palette.red : palette.orange}">
-      <div><div class="alert-title">${mirror.id} ${mirror.status}</div><div class="alert-desc">镜面温度指数 ${fixed(mirror.heat)} °C</div></div>
+      <div><div class="alert-title">${mirror.id} ${mirror.status}</div><div class="alert-desc">미러 온도 지수 ${fixed(mirror.heat)} °C</div></div>
       <time>${lastAlertTime}</time>
-    </div>`).join("") : `<div class="alert-item" style="--severity:${palette.cool}"><div class="alert-title">当前无温度告警</div></div>`;
+    </div>`).join("") : `<div class="alert-item" style="--severity:${palette.cool}"><div class="alert-title">현재 온도 경보 없음</div></div>`;
   if (list.innerHTML !== markup) list.innerHTML = markup;
 }
 
@@ -2616,7 +2616,7 @@ function paintLegend() {
   oldLegendSignature = signature;
   const legend = $("legend");
   legend.dataset.count = mirrors.length;
-  legend.innerHTML = `<div class="legend-heading"><b>${scale.title}</b><span>${mirrors.length} 面定日镜</span></div>
+  legend.innerHTML = `<div class="legend-heading"><b>${scale.title}</b><span>${mirrors.length}면 헬리오스탯</span></div>
     <div class="legend-scale" style="${mode === "flow" ? "grid-auto-columns:1fr" : ""}">${scale.colors.map((color,i) =>
       `<div class="legend-item" style="--chip:${color}"><i></i><b>${scale.names[i]}${mode === "flow" ? "" : ` · ${counts[i]}`}</b><span>${scale.labels[i]}</span></div>`).join("")}
     </div>`;
@@ -2627,9 +2627,9 @@ function paintSelection() {
   const isEquipment = view > 3;
   const zoneName = zoneDefinitions[mirror.zoneIndex].name;
   show("selection-id",mirror.id);
-  show("selection-name",`${mirror.zone} 区 · ${zoneName} / ${isEquipment || state.devicePicked ? deviceNames[device] : "定日镜"}`);
+  show("selection-name",`${mirror.zone} 구역 · ${zoneName} / ${isEquipment || state.devicePicked ? deviceNames[device] : "헬리오스탯"}`);
   show("selection-state",mirror.status);
-  $("selection-status").classList.toggle("watch",mirror.status !== "运行中");
+  $("selection-status").classList.toggle("watch",mirror.status !== "운전 중");
   show("detail-reflect",`${fixed(mirror.reflectance*100)}%`);
   show("detail-optical-power",`${fixed(mirror.opticalPower,2)} kW`);
   show("detail-optical-load",`${fixed(mirror.incidenceAngle)}° / ${fixed(mirror.load)}%`);
@@ -2645,7 +2645,7 @@ function paintSelection() {
 function paintTelemetry() {
   const {zones,temperature,hot,cold,current,load,opticalPower} = totals;
   show("kpi-temp",fixed(temperature));
-  show("receiver-label",`吸热器 ${fixed(temperature)} °C`);
+  show("receiver-label",`흡수기 ${fixed(temperature)} °C`);
   show("kpi-hot",fixed(hot));
   show("kpi-cold",fixed(cold));
   show("kpi-online",`${mirrors.length} / ${mirrors.length}`);
@@ -2717,7 +2717,7 @@ function paintCallouts() {
   const m = state.mirror;
   const value = state.mode === "temperature" ? `${fixed(m.heat)} °C` :
     state.mode === "load" ? `${fixed(m.load,0)}%` :
-    state.mode === "current" ? `${fixed(m.current,2)} A` : "路径追踪";
+    state.mode === "current" ? `${fixed(m.current,2)} A` : "경로 추적";
   show("mirror-label",`${m.id} · ${value}`);
   placeTag(mirrorLabel,{x:m.x,y:state.view === 3 ? -68 : -44,z:m.z},state.view === 3 ? 73 : 20,state.view === 3 ? -16 : 15);
 }
@@ -2725,7 +2725,7 @@ function paintCallouts() {
 function setSolarLabels() {
   const az = `${Math.round(solar.azimuth)}°`;
   const alt = `${Math.round(solar.altitude)}°`;
-  show("solar-reading",`${solar.auto ? "自动轨迹" : "太阳位置"}　方位 ${az}　高度 ${alt}`);
+  show("solar-reading",`${solar.auto ? "자동 궤적" : "태양 위치"}　방위 ${az}　고도 ${alt}`);
   show("azimuth-value",az);
   show("altitude-value",alt);
   if (solar.auto) {
@@ -2746,7 +2746,7 @@ function followSun(azimuth,altitude,now,duration) {
 function toggleAuto(active) {
   solar.auto = active;
   $("solar-auto").setAttribute("aria-pressed",String(active));
-  show("solar-auto",active ? "Ⅱ 暂停轨迹" : "▷ 自动轨迹");
+  show("solar-auto",active ? "Ⅱ 궤적 일시정지" : "▷ 자동 궤적");
   if (active) {
     const now = performance.now();
     solar.phase = .93 * clamp((solar.azimuth - 60) / 240,0,1);
@@ -2765,7 +2765,7 @@ function paintRuler() {
   const ruler = $("mirror-ruler");
   if (shownRuler !== zone) {
     shownRuler = zone;
-    ruler.innerHTML = `<strong>${zone} 区镜位</strong>${mirrorsByZone.get(zone).map((m) =>
+    ruler.innerHTML = `<strong>${zone} 구역 미러 위치</strong>${mirrorsByZone.get(zone).map((m) =>
       `<button type="button" class="rail-mirror" data-mirror-choice="${m.id}">${m.id}</button>`).join("")}`;
   }
   const active = ruler.querySelector(`[data-mirror-choice="${state.mirror.id}"]`);
@@ -2816,7 +2816,7 @@ function setView(view,force = false) {
   $("mirror-tools").hidden = view !== 3;
   $("equipment-panel").hidden = view < 4;
   world.inert = view > 3;
-  const detailAction = ["","","","检视跟踪设备","打开机内剖视","返回单机视角"][view] || "查看定日镜结构";
+  const detailAction = ["","","","추적 장비 검사","내부 단면 열기","단독 시점으로 돌아가기"][view] || "헬리오스탯 구조 보기";
   $("detail-action").innerHTML = `${detailAction} <span>↗</span>`;
   if (view === 3) {
     plant.showMirrorDetails(state.mirror);

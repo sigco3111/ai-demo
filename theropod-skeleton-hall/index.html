@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>自然历史博物馆 · 兽脚类骨架展厅</title>
+<title>자연사박물관 · 수각류 골격 전시실</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -309,29 +309,29 @@
 <div id="hudTopLeft">
   <div class="museum-kicker">NATURAL HISTORY MUSEUM · HALL IV</div>
   <div class="museum-title">
-    <span>兽脚类骨架展厅</span>
+    <span>수각류 골격 전시실</span>
   </div>
-  <div class="museum-latin">Allosaurus fragilis · 晚侏罗世莫里逊组</div>
+  <div class="museum-latin">Allosaurus fragilis · 쥐라기 후기 모리슨 층</div>
   <div class="hud-metrics">
     <div class="metric-box">
-      <div class="metric-label">估算体长</div>
+      <div class="metric-label">추정 몸길이</div>
       <div class="metric-val" id="metricLen">9.20 m</div>
     </div>
     <div class="metric-box">
-      <div class="metric-label">估算臀高</div>
+      <div class="metric-label">추정 엉덩이 높이</div>
       <div class="metric-val" id="metricHip">2.45 m</div>
     </div>
     <div class="metric-box">
-      <div class="metric-label">骨架部件总数</div>
-      <div class="metric-val" id="metricCount">189 块</div>
+      <div class="metric-label">골격 부품 총수</div>
+      <div class="metric-val" id="metricCount">189 개</div>
     </div>
   </div>
   <div class="hud-selected-row">
-    <span class="lbl">当前选中</span>
-    <span class="val" id="selectedBoneText">点击骨架或展台查看说明</span>
+    <span class="lbl">현재 선택</span>
+    <span class="val" id="selectedBoneText">골격이나 전시대를 클릭해 설명 보기</span>
   </div>
   <div class="progress-wrap">
-    <span id="viewedProgressText">骨骼探索 0 / 27</span>
+    <span id="viewedProgressText">뼈 탐험 0 / 27</span>
     <div class="progress-bar"><div class="progress-fill" id="viewedProgressFill"></div></div>
   </div>
 </div>
@@ -342,54 +342,54 @@
   <div class="card-head">
     <div>
       <div class="card-badges">
-        <span class="pill" id="cardCategory">解剖结构</span>
-        <span class="pill viewed" id="cardViewedBadge">✓ 已查阅标记</span>
+        <span class="pill" id="cardCategory">해부 구조</span>
+        <span class="pill viewed" id="cardViewedBadge">✓ 확인 완료 표시</span>
       </div>
       <div class="card-title" id="cardTitle">—</div>
       <div class="card-latin" id="cardLatin">—</div>
     </div>
-    <button class="close-btn" id="cardCloseBtn" title="关闭 (Esc)">×</button>
+    <button class="close-btn" id="cardCloseBtn" title="닫기 (Esc)">×</button>
   </div>
   <div class="card-desc" id="cardDesc">—</div>
   <div class="card-meta">
-    <div class="card-meta-item"><span class="k">部件数量 / 规格</span><span class="v" id="cardMetaA">—</span></div>
-    <div class="card-meta-item"><span class="k">力学与生物功能</span><span class="v" id="cardMetaB">—</span></div>
+    <div class="card-meta-item"><span class="k">부품 수 / 규격</span><span class="v" id="cardMetaA">—</span></div>
+    <div class="card-meta-item"><span class="k">역학과 생물 기능</span><span class="v" id="cardMetaB">—</span></div>
   </div>
   <div class="card-actions">
-    <button class="btn-sm" id="cardSpeakBtn">🔊 语音讲解</button>
-    <button class="btn-sm" id="cardFocusBtn">聚焦观察</button>
-    <button class="btn-sm secondary" id="cardNextBtn">下一骨骼</button>
+    <button class="btn-sm" id="cardSpeakBtn">🔊 음성 설명</button>
+    <button class="btn-sm" id="cardFocusBtn">집중 관찰</button>
+    <button class="btn-sm secondary" id="cardNextBtn">다음 뼈</button>
   </div>
 </div>
 
 <div id="tourBanner">
   <div class="tour-step-tag">
-    <span id="tourStepTag">语音导览巡航 · 1 / 8</span>
+    <span id="tourStepTag">음성 안내 순항 · 1 / 8</span>
     <span class="voice-wave" id="tourVoiceWave" aria-hidden="true"><i></i><i></i><i></i></span>
   </div>
-  <div class="tour-caption" id="tourCaption">欢迎步入自然历史博物馆兽脚类恐龙展厅。</div>
+  <div class="tour-caption" id="tourCaption">자연사박물관 수각류 공룡 전시실에 들어서신 것을 환영합니다.</div>
 </div>
 
 <div id="bottomBar">
-  <button class="tool-btn" id="btnTour">▶ 讲解模式</button>
-  <button class="tool-btn active" id="btnVoice">🔊 语音讲解</button>
-  <button class="tool-btn" id="btnCatalog">☰ 骨骼名录</button>
-  <button class="tool-btn active" id="btnPins">✓ 已查标记</button>
-  <button class="tool-btn" id="btnAudio">♪ 展厅音效</button>
+  <button class="tool-btn" id="btnTour">▶ 설명 모드</button>
+  <button class="tool-btn active" id="btnVoice">🔊 음성 설명</button>
+  <button class="tool-btn" id="btnCatalog">☰ 뼈 목록</button>
+  <button class="tool-btn active" id="btnPins">✓ 확인 표시</button>
+  <button class="tool-btn" id="btnAudio">♪ 전시실 효과음</button>
   <div class="tool-sep"></div>
-  <button class="tool-btn" data-view="overview">大厅全景</button>
-  <button class="tool-btn" data-view="skull">头骨特写</button>
-  <button class="tool-btn" data-view="under">腹肋仰视</button>
-  <button class="tool-btn" data-view="hind">后肢足爪</button>
-  <button class="tool-btn" data-view="pedestals">展台化石</button>
+  <button class="tool-btn" data-view="overview">홀 전경</button>
+  <button class="tool-btn" data-view="skull">두개골 클로즈업</button>
+  <button class="tool-btn" data-view="under">배갈비 아래에서</button>
+  <button class="tool-btn" data-view="hind">뒷다리 발톱</button>
+  <button class="tool-btn" data-view="pedestals">전시대 화석</button>
   <div class="tool-sep"></div>
-  <span class="key-hint">WASD 行走 · 拖拽环视 · 滚轮缩放 · R/F 升降</span>
+  <span class="key-hint">WASD 걷기 · 드래그 둘러보기 · 휠 확대 · R/F 승강</span>
 </div>
 
 <div id="webglError">
   <div>
-    <h2 style="font-family:var(--font-serif);margin-bottom:10px;">WebGL 渲染环境不可用</h2>
-    <p style="color:#b6afa1;font-size:14px;">请使用支持 WebGL 的现代浏览器打开本展厅文件。</p>
+    <h2 style="font-family:var(--font-serif);margin-bottom:10px;">WebGL 렌더링 환경을 사용할 수 없습니다</h2>
+    <p style="color:#b6afa1;font-size:14px;">WebGL을 지원하는 최신 브라우저로 이 전시실 파일을 열어 주세요.</p>
   </div>
 </div>
 
@@ -1539,7 +1539,7 @@ function makePlaqueTexture(gl, cfg) {
   ctx.fillRect(48, 424, 928, 44);
   ctx.fillStyle = '#f0d394';
   ctx.font = 'bold 23px "Microsoft YaHei", "PingFang SC", sans-serif';
-  ctx.fillText(`产地 / 层位：${cfg.origin}`, 64, 454);
+  ctx.fillText(`산지 / 층준: ${cfg.origin}`, 64, 454);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#e4dcd0';
   ctx.fillText(cfg.scaleNote, 960, 454);
@@ -1604,13 +1604,13 @@ function makeWallVitrineTexture(gl, cfg) {
     ctx.beginPath(); ctx.moveTo(540, 464); ctx.lineTo(972, 464); ctx.stroke();
     ctx.fillStyle = '#92f4ca';
     ctx.font = 'bold 21px "Microsoft YaHei", sans-serif';
-    ctx.fillText('尾部配重约占全长 48%', 655, 454);
+    ctx.fillText('꼬리 무게추는 전체 길이의 약 48%', 655, 454);
   } else if (cfg.diagram === 'strata') {
     const layers = [
-      { y: 150, h: 68, col: '#5c4b39', lbl: '白垩纪早期 · 145 Ma' },
-      { y: 222, h: 82, col: '#84603e', lbl: '晚侏罗世 · 莫里逊组（异特龙层位）' },
-      { y: 308, h: 74, col: '#4a5562', lbl: '中侏罗世海相灰岩 · 菊石带' },
-      { y: 386, h: 76, col: '#343a44', lbl: '古生代页岩基底 · 三叶虫带' }
+      { y: 150, h: 68, col: '#5c4b39', lbl: '백악기 초기 · 145 Ma' },
+      { y: 222, h: 82, col: '#84603e', lbl: '쥐라기 후기 · 모리슨 층(알로사우루스 층준)' },
+      { y: 308, h: 74, col: '#4a5562', lbl: '쥐라기 중기 해성 회암 · 암모나이트대' },
+      { y: 386, h: 76, col: '#343a44', lbl: '고생대 셰일 기저 · 삼엽충대' }
     ];
     for (const l of layers) {
       ctx.fillStyle = l.col;
@@ -1624,11 +1624,11 @@ function makeWallVitrineTexture(gl, cfg) {
   } else if (cfg.diagram === 'cladogram') {
     ctx.strokeStyle = '#e5c686'; ctx.lineWidth = 4;
     const nodes = [
-      ['主龙类 Archosauria', 560, 424],
-      ['蜥臀目 Saurischia', 618, 362],
-      ['兽脚亚目 Theropoda', 676, 300],
-      ['坚尾龙类 Tetanurae', 734, 238],
-      ['异特龙超科 Allosauroidea ★', 792, 176]
+      ['조룡류 Archosauria', 560, 424],
+      ['용반목 Saurischia', 618, 362],
+      ['수각아목 Theropoda', 676, 300],
+      ['견미류 Tetanurae', 734, 238],
+      ['알로사우루스상과 Allosauroidea ★', 792, 176]
     ];
     ctx.beginPath(); ctx.moveTo(540, 454); ctx.lineTo(784, 176); ctx.stroke();
     ctx.font = 'bold 21px "Microsoft YaHei", sans-serif';
@@ -1644,9 +1644,9 @@ function makeWallVitrineTexture(gl, cfg) {
     ctx.lineTo(935, 356); ctx.lineTo(575, 354); ctx.closePath(); ctx.stroke();
     ctx.fillStyle = 'rgba(212,175,106,0.26)';
     const fens = [
-      [815, 284, 56, 32, '眶前孔'],
-      [710, 270, 30, 38, '眼眶'],
-      [626, 282, 24, 40, '下颞颥孔']
+      [815, 284, 56, 32, '눈앞구멍'],
+      [710, 270, 30, 38, '눈구멍'],
+      [626, 282, 24, 40, '아래관자구멍']
     ];
     ctx.font = 'bold 20px "Microsoft YaHei", sans-serif';
     for (const [fx, fy, rx, ry, txt] of fens) {
@@ -1655,7 +1655,7 @@ function makeWallVitrineTexture(gl, cfg) {
       ctx.fillStyle = 'rgba(212,175,106,0.26)';
     }
     ctx.fillStyle = '#e5c686'; ctx.font = '21px "Microsoft YaHei", sans-serif';
-    ctx.fillText('镂空头骨减重示意 · 眶前孔显著增大', 575, 434);
+    ctx.fillText('속빈 두개골 경량화 도식 · 눈앞구멍이 눈에 띄게 커짐', 575, 434);
   }
   ctx.restore();
 
@@ -1686,10 +1686,10 @@ function makeHeaderBannerTexture(gl) {
   ctx.fillText('MUSEUM OF NATURAL HISTORY · LATE JURASSIC GALLERY', 512, 74);
   ctx.fillStyle = '#fdf7eb';
   ctx.font = 'bold 64px "Songti SC", "Microsoft YaHei", serif';
-  ctx.fillText('自然历史博物馆 · 兽脚类骨架展厅', 512, 162);
+  ctx.fillText('자연사박물관 · 수각류 골격 전시실', 512, 162);
   ctx.fillStyle = '#b9b09f';
   ctx.font = '24px "Microsoft YaHei", sans-serif';
-  ctx.fillText('脆弱异特龙（Allosaurus fragilis）悬吊装架标本 · 距今约 1.52 亿年', 512, 214);
+  ctx.fillText('알로사우루스 프라길리스(Allosaurus fragilis) 현수 마운트 표본 · 약 1.52억 년 전', 512, 214);
   return createGLTexture(gl, c, { clamp: true });
 }
 
@@ -1697,158 +1697,158 @@ function makeHeaderBannerTexture(gl) {
 // 4. ANATOMICAL CATALOG & COMPLETE PROCEDURAL THEROPOD SKELETON BUILDER
 // ============================================================================
 const BONE_CATALOG = [
-  { id:'skull', group:'头部系统', name:'头骨（颅骨与眶前孔）', latin:'Cranium & Antorbital Fenestra', count:1, spec:'长 0.98 m · 镂空轻量化', role:'减重、视觉与撕咬',
-    desc:'大型掠食兽脚类头骨并非实心骨块，而由精密骨梁围合出巨大的眶前孔、眼眶与下颞颥孔，大幅减轻头部重量；泪骨上方具标志性眶上角嵴，上颌镶嵌 30 枚向后弯折的锯齿刃齿。',
+  { id:'skull', group:'머리 계통', name:'두개골(뇌두와 눈앞구멍)', latin:'Cranium & Antorbital Fenestra', count:1, spec:'길이 0.98 m · 속빈 경량화', role:'경량화, 시각과 물어뜯기',
+    desc:'대형 육식 수각류의 두개골은 속이 찬 뼈덩어리가 아니라 정밀한 골량이 거대한 눈앞구멍, 눈구멍, 아래관자구멍을 둘러싼 구조로 머리 무게를 크게 줄였습니다. 눈물뼈 위에는 상징적인 눈 위 뿔릉이 있고, 위턱에는 뒤로 구부러진 톱니 칼날 이빨 30개가 박혀 있습니다.',
     focusCam:[5.35, 3.35, 2.35], focusTgt:[3.68, 3.22, 0.0] },
-  { id:'mandible', group:'头部系统', name:'下颌骨（齿骨与下颌孔）', latin:'Mandibula & Mandibular Fenestra', count:1, spec:'铰接张角 > 60°', role:'高速开合与剪切猎物',
-    desc:'左右齿骨在颏部愈合，后段围绕清晰可见的下颌孔分化为上隅骨与隅骨，与颅骨方骨形成高扭矩铰链，能张开极宽口径并以劈砍式撕咬致伤大型猎物。',
+  { id:'mandible', group:'머리 계통', name:'아래턱뼈(치골과 아래턱구멍)', latin:'Mandibula & Mandibular Fenestra', count:1, spec:'경첩 개구각 > 60°', role:'고속 개폐와 먹잇감 절단',
+    desc:'좌우 치골은 턱끝에서 융합되고, 뒷부분은 뚜렷한 아래턱구멍을 중심으로 위우골과 우골로 갈라져 두개골의 방골과 고토크 경첩을 이룹니다. 아주 넓은 입각을 벌릴 수 있고 도끼질식 물어뜯기로 대형 먹잇감에 상처를 입혔습니다.',
     focusCam:[5.15, 2.75, 2.15], focusTgt:[3.65, 2.95, 0.0] },
 
-  { id:'cervical', group:'中轴脊柱', name:'颈椎（9 节，C1–C9）', latin:'Vertebrae Cervicales (C1–C9)', count:9, spec:'9 节 · 鸟类式 S 形曲度', role:'承托重颅与敏捷转向',
-    desc:'九节颈椎呈自然 S 形向上前探，椎体侧壁具有含气侧凹以减轻质量；前段强健的肌肉附着嵴使头部在捕猎瞬间既能稳定悬吊，又能迅速侧挥猛击。',
+  { id:'cervical', group:'중추 척주', name:'목뼈(9개, C1–C9)', latin:'Vertebrae Cervicales (C1–C9)', count:9, spec:'9개 · 조류식 S자 곡률', role:'무거운 머리 지탱과 민첩한 선회',
+    desc:'아홉 개의 목뼈는 자연스러운 S자로 위쪽 앞을 향하고, 척추체 옆벽에는 질량을 줄이는 공기 함입 오목이 있습니다. 앞부분의 강건한 근육 부착 능 덕분에 머리는 사냥 순간 안정적으로 매달리면서도 재빨리 옆으로 휘둘러 칠 수 있었습니다.',
     focusCam:[4.15, 3.15, 2.55], focusTgt:[2.68, 2.95, 0.0] },
-  { id:'dorsal', group:'中轴脊柱', name:'背椎（14 节，D1–D14）', latin:'Vertebrae Dorsales (D1–D14)', count:14, spec:'14 节 · 水平承重桥', role:'躯干主梁与肋骨锚点',
-    desc:'十四节背椎组成水平稳健的胸背主梁，高耸的神经棘和横突连接强劲背侧韧带并铰接双头胸肋，如同钢桁架桥梁把前后躯干重量传导至骨盆。',
+  { id:'dorsal', group:'중추 척주', name:'등뼈(14개, D1–D14)', latin:'Vertebrae Dorsales (D1–D14)', count:14, spec:'14개 · 수평 하중 다리', role:'몸통 주들보와 갈비뼈 닻',
+    desc:'열네 개의 등뼈는 수평으로 안정된 가슴·등 주들보를 이루고, 높이 솟은 신경극과 가로돌기가 강한 등쪽 인대를 연결하고 쌍두 가슴갈비를 경첩처럼 매달아, 강철 트러스 다리처럼 앞뒤 몸통 무게를 골반으로 전달합니다.',
     focusCam:[1.45, 3.25, 3.35], focusTgt:[1.10, 2.86, 0.0] },
-  { id:'sacrum', group:'中轴脊柱', name:'荐椎（5 节愈合，S1–S5）', latin:'Sacrum (S1–S5)', count:5, spec:'5 节刚性愈合', role:'双足反力核心枢纽',
-    desc:'五节荐椎与荐肋紧密愈合为一体，牢牢铆接左右肠骨内侧，是将后肢迈步支撑力均匀传递至全身脊柱的力学支点，也是中央钢丝承重吊挂的关键节点。',
+  { id:'sacrum', group:'중추 척주', name:'엉치뼈(5개 융합, S1–S5)', latin:'Sacrum (S1–S5)', count:5, spec:'5개 강성 융합', role:'두발 반력의 핵심 허브',
+    desc:'다섯 개의 엉치뼈는 엉치갈비와 단단히 융합되어 좌우 장골 안쪽에 튼튼히 리벳처럼 결합되어, 뒷다리의 디딤 지지력을 온몸 척주로 고르게 전달하는 역학적 지점이자 중앙 와이어 하중 현수의 핵심 매듭입니다.',
     focusCam:[-0.35, 3.20, 2.85], focusTgt:[-0.35, 2.85, 0.0] },
-  { id:'caudal_prox', group:'中轴脊柱', name:'近端尾椎与脉弧（Ca1–Ca12）', latin:'Vertebrae Caudales Proximales', count:12, spec:'12 节 + 12 枚人字脉弧', role:'尾股肌驱动与重心锚定',
-    desc:'粗壮的尾基椎体下方悬垂着向后斜伸的脉弧（人字骨），其间附着庞大的尾股长肌，直接牵引股骨向后强力蹬踏，是双足兽脚类奔跑冲刺的核心引擎。',
+  { id:'caudal_prox', group:'중추 척주', name:'근위 꼬리뼈와 맥궁(Ca1–Ca12)', latin:'Vertebrae Caudales Proximales', count:12, spec:'12개 + 12개 갈고리 맥궁', role:'미대퇴근 구동과 무게중심 고정',
+    desc:'굵은 꼬리 밑동 척추체 아래에는 뒤로 비스듬히 뻗은 맥궁(갈고리뼈)이 드리워져 있고, 그 사이에 거대한 미대퇴장근이 붙어 대퇴골을 뒤로 강하게 잡아당겨 차오르게 합니다. 두발 수각류의 질주 돌진의 핵심 엔진입니다.',
     focusCam:[-2.20, 2.95, 3.15], focusTgt:[-1.95, 2.76, 0.05] },
-  { id:'caudal_dist', group:'中轴脊柱', name:'中远端尾椎（Ca13–Ca32）', latin:'Vertebrae Caudales Distales', count:20, spec:'20 节渐细延伸 2.6 m', role:'平衡头部重量的配重结构',
-    desc:'平衡头部重量的配重结构：中远端尾椎渐次细长并借细长关节突彼此锁合，使近四米半长的尾巴悬空伸展如动态平衡杆，抵消躯干前倾力矩并辅助高速转弯。',
+  { id:'caudal_dist', group:'중추 척주', name:'중원위 꼬리뼈(Ca13–Ca32)', latin:'Vertebrae Caudales Distales', count:20, spec:'20개가 가늘어지며 2.6 m 연장', role:'머리 무게와 균형을 맞추는 무게추 구조',
+    desc:'머리 무게와 균형을 맞추는 무게추 구조: 중원위 꼬리뼈는 점차 가늘고 길어지며 가늘고 긴 관절돌기로 서로 맞물려, 4미터 반이 넘는 꼬리가 공중에 동적 평형대처럼 펼쳐져 몸통의 앞쏠림 토크를 상쇄하고 고속 선회를 돕습니다.',
     focusCam:[-4.85, 2.85, 3.25], focusTgt:[-4.05, 2.78, -0.15] },
 
-  { id:'ribs_l', group:'胸廓与腹肋', name:'左侧胸肋（12 根）', latin:'Costae Thoracicae (Sinistrae)', count:12, spec:'12 根双头弓形肋骨', role:'护卫心肺与呼吸扩容',
-    desc:'十二根弧形胸肋从背椎横突弯绕向下围成桶状胸腔，保护心脏与气囊式肺脏；前段肋骨尤为粗长，为强壮的肩胛带提供平滑贴合的滑移支撑面。',
+  { id:'ribs_l', group:'가슴우리와 배갈비', name:'왼쪽 가슴갈비(12개)', latin:'Costae Thoracicae (Sinistrae)', count:12, spec:'12개 쌍두 활형 늑골', role:'심폐 보호와 호흡 확장',
+    desc:'열두 개의 활 모양 가슴갈비가 등뼈 가로돌기에서 휘어 내려와 통 모양 가슴우리를 이루어 심장과 기낭식 폐를 보호합니다. 앞부분 갈비는 특히 굵고 길어 강한 어깨띠에 매끄럽게 밀착되는 미끄럼 지지면을 제공합니다.',
     focusCam:[1.35, 2.35, -2.75], focusTgt:[1.15, 2.40, -0.35] },
-  { id:'ribs_r', group:'胸廓与腹肋', name:'右侧胸肋（12 根）', latin:'Costae Thoracicae (Dextrae)', count:12, spec:'12 根对称弓形肋骨', role:'胸廓力学框架',
-    desc:'右侧胸肋与左侧镜像围合，肋骨上段略扁宽以抵抗侧向挤压，下端朝向腹中线收拢，与下方腹肋协同构筑既坚固又可呼吸扩张的胸腹腔。',
+  { id:'ribs_r', group:'가슴우리와 배갈비', name:'오른쪽 가슴갈비(12개)', latin:'Costae Thoracicae (Dextrae)', count:12, spec:'12개 대칭 활형 늑골', role:'가슴우리 역학 골조',
+    desc:'오른쪽 가슴갈비는 왼쪽과 거울상으로 둘러싸고, 갈비 윗부분은 측방 압박에 견디도록 약간 납작하고 넓으며, 아랫끝은 배 중앙선을 향해 모여들어 아래 배갈비와 함께 튼튼하면서도 호흡 확장 가능한 흉복강을 구축합니다.',
     focusCam:[1.35, 2.35, 2.75], focusTgt:[1.15, 2.40, 0.35] },
-  { id:'gastralia', group:'胸廓与腹肋', name:'腹肋（10 组 V 形真皮腹骨）', latin:'Gastralia (Abdominal Ribs)', count:20, spec:'10 排 V 字交错细骨', role:'托举内脏与辅助换气',
-    desc:'分布于腹腔底壁的十排人字形真皮骨阵列，不与脊柱相连而悬于腹壁肌肉之中；既像编织篮框般兜托沉重消化器官，也能通过开合摆动辅助类鸟气囊呼吸。',
+  { id:'gastralia', group:'가슴우리와 배갈비', name:'배갈비(10조 V자 진피 복골)', latin:'Gastralia (Abdominal Ribs)', count:20, spec:'10열 V자 교차 잔뼈', role:'내장 받침과 환기 보조',
+    desc:'복강 바닥벽에 분포하는 열 줄의 갈고리형 진피 뼈 배열은 척주에 연결되지 않고 복벽 근육 속에 매달려 있습니다. 바구니틀처럼 무거운 소화기관을 받쳐 주는 한편, 개폐 운동으로 조류형 기낭 호흡을 보조할 수 있었습니다.',
     focusCam:[1.25, 1.32, 1.95], focusTgt:[0.95, 2.02, 0.0] },
 
-  { id:'pectoral_l', group:'肩带与前肢', name:'左肩带（肩胛骨、乌喙骨与叉骨）', latin:'Cingulum Pectorale (Sinistrum)', count:3, spec:'肩胛 + 乌喙 + V形叉骨', role:'悬吊前肢与缓冲反力',
-    desc:'斜贴于胸廓前侧的狭长肩胛骨与圆盘状乌喙骨共构肩关节窝，胸前跨接 V 形叉骨（愈合锁骨，与鸟类许愿骨同源），像弹性弓梁分散双臂擒抱猎物时的冲击。',
+  { id:'pectoral_l', group:'어깨띠와 앞다리', name:'왼쪽 어깨띠(견갑골, 부리상골, 갈고리쇄골)', latin:'Cingulum Pectorale (Sinistrum)', count:3, spec:'견갑 + 부리상골 + V자 갈고리쇄골', role:'앞다리 현수와 반력 완충',
+    desc:'가슴우리 앞쪽에 비스듬히 붙은 가늘고 긴 견갑골과 원반형 부리상골이 어깨관절와를 이루고, 가슴 앞을 가로지르는 V자 갈고리쇄골(융합 쇄골, 새의 위시본과 동원)이 탄성 활들보처럼 두 팔로 먹잇감을 끌어안을 때의 충격을 분산합니다.',
     focusCam:[2.65, 2.45, -2.25], focusTgt:[2.02, 2.38, -0.34] },
-  { id:'pectoral_r', group:'肩带与前肢', name:'右肩带（肩胛骨与乌喙骨）', latin:'Cingulum Pectorale (Dextrum)', count:2, spec:'肩胛板 + 乌喙骨', role:'前肢肌肉锚定底座',
-    desc:'右侧肩带与胸壁紧密贴合，宽大的肩胛片附着三角肌与大圆肌，使肩关节朝向下方和后方，便于前肢从胸侧向前上方探出抓握。',
+  { id:'pectoral_r', group:'어깨띠와 앞다리', name:'오른쪽 어깨띠(견갑골과 부리상골)', latin:'Cingulum Pectorale (Dextrum)', count:2, spec:'견갑판 + 부리상골', role:'앞다리 근육 고정 받침',
+    desc:'오른쪽 어깨띠는 가슴벽에 밀착되고, 넓은 견갑편에 삼각근과 광배근이 붙어 어깨관절이 아래·뒤를 향하게 하여 앞다리가 가슴 옆에서 앞위로 뻗어 움켜쥐기 쉽습니다.',
     focusCam:[2.65, 2.45, 2.25], focusTgt:[2.02, 2.38, 0.34] },
-  { id:'forelimb_l', group:'肩带与前肢', name:'左前肢（肱骨与尺桡骨）', latin:'Humerus, Radius & Ulna (Sin.)', count:3, spec:'肱骨 + 并列尺骨与桡骨', role:'高扭矩近距擒抱',
-    desc:'虽不承担步行体重，但异特龙前肢绝非退化摆设：粗壮肱骨具发达三角胸肌嵴，前臂由尺骨与桡骨双骨并列组成，屈肘爆发力足以死死扣住挣扎中的猎物。',
+  { id:'forelimb_l', group:'어깨띠와 앞다리', name:'왼쪽 앞다리(상완골과 척골·요골)', latin:'Humerus, Radius & Ulna (Sin.)', count:3, spec:'상완골 + 나란한 척골과 요골', role:'고토크 근거리 포박',
+    desc:'보행 체중을 담당하지는 않지만 알로사우루스의 앞다리는 결코 퇴화된 장식이 아닙니다. 굵은 상완골에는 발달한 삼각흉근 능이 있고, 앞팔은 척골과 요골 두 뼈가 나란히 이루며, 팔꿈치 굴곡 폭발력으로 발버둥 치는 먹잇감을 단단히 붙들 수 있었습니다.',
     focusCam:[2.88, 1.95, -1.95], focusTgt:[2.12, 1.92, -0.42] },
-  { id:'forelimb_r', group:'肩带与前肢', name:'右前肢（肱骨与尺桡骨）', latin:'Humerus, Radius & Ulna (Dex.)', count:3, spec:'肱骨 + 并列尺骨与桡骨', role:'内向抱持动作限制',
-    desc:'右侧尺骨与桡骨无法像人类前臂那样大幅交叉翻转，因此兽脚类双掌天然呈“鼓掌式”相对向内，专为迎面环抱并向胸前拉拽猎物演化。',
+  { id:'forelimb_r', group:'어깨띠와 앞다리', name:'오른쪽 앞다리(상완골과 척골·요골)', latin:'Humerus, Radius & Ulna (Dex.)', count:3, spec:'상완골 + 나란한 척골과 요골', role:'안쪽 포옹 동작 제한',
+    desc:'오른쪽 척골과 요골은 인간 앞팔처럼 크게 교차 회전할 수 없어, 수각류의 두 손바닥은 타고나기를 “박수 치는” 형태로 마주 보고 안쪽을 향합니다. 정면에서 끌어안아 가슴 쪽으로 끌어당기는 데 특화되게 진화했습니다.',
     focusCam:[2.88, 1.95, 1.95], focusTgt:[2.12, 1.92, 0.42] },
-  { id:'manus_l', group:'肩带与前肢', name:'左手指骨与三指爪（3 指）', latin:'Manus & Ungues (Sin., 3 Digits)', count:12, spec:'3 枚掌指 + 巨型弯爪', role:'镰刀式勾挂与撕裂',
-    desc:'清晰保留三枚功能指：第 I 指粗短却长有最大最弯的镰刀状鹰爪，第 II 指最长，第 III 指细巧；生前爪骨外包更长更锐利的角质鞘，是极具威慑力的近战抓钩。',
+  { id:'manus_l', group:'어깨띠와 앞다리', name:'왼손 손가락뼈와 세 손가락 발톱(3지)', latin:'Manus & Ungues (Sin., 3 Digits)', count:12, spec:'3개 손바닥손가락 + 거대 굽은 발톱', role:'낫식 갈고리 걸기와 찢기',
+    desc:'세 개의 기능 손가락이 뚜렷이 남아 있습니다. 제1지는 굵고 짧지만 가장 크고 구부러진 낫 모양 매발톱을 지니고, 제2지가 가장 길며, 제3지는 가늘고 작습니다. 생전에는 발톱뼈 밖을 더 길고 날카로운 각질집이 감싸 위협적인 근접 전투 갈고리였습니다.',
     focusCam:[3.15, 1.78, -1.55], focusTgt:[2.48, 1.72, -0.36] },
-  { id:'manus_r', group:'肩带与前肢', name:'右手指骨与三指爪（3 指）', latin:'Manus & Ungues (Dex., 3 Digits)', count:12, spec:'3 枚掌指 + 巨型弯爪', role:'对称精准控猎',
-    desc:'右侧三指关节面呈滑车状，屈指时三枚弯爪向掌心聚拢锁定，防止大型植食恐龙挣脱撕咬范围。',
+  { id:'manus_r', group:'어깨띠와 앞다리', name:'오른손 손가락뼈와 세 손가락 발톱(3지)', latin:'Manus & Ungues (Dex., 3 Digits)', count:12, spec:'3개 손바닥손가락 + 거대 굽은 발톱', role:'대칭 정밀 사냥 제어',
+    desc:'오른쪽 세 손가락 관절면은 활차 모양으로, 손가락을 굽히면 세 개의 굽은 발톱이 손바닥 쪽으로 모여 잠겨 대형 초식공룡이 물어뜯기 범위에서 벗어나지 못하게 합니다.',
     focusCam:[3.15, 1.78, 1.55], focusTgt:[2.48, 1.72, 0.36] },
 
-  { id:'ilium_l', group:'腰带（骨盆）', name:'左肠骨（髂骨）', latin:'Ilium (Sinistrum)', count:1, spec:'宽幅刀片翼 + 穿孔髋臼', role:'直立步态髋关节座',
-    desc:'宽阔纵向延展的肠骨牢牢固定在荐椎两侧，外侧呈穿孔式深凹髋臼，让股骨垂直纳入躯干正下方，实现迥异于爬行动物匍匐姿态的高效直立双足行走。',
+  { id:'ilium_l', group:'허리띠(골반)', name:'왼쪽 장골(엉덩뼈)', latin:'Ilium (Sinistrum)', count:1, spec:'넓은 칼날 날개 + 천공 고관절와', role:'직립 보행 고관절 소켓',
+    desc:'세로로 넓게 뻗은 장골이 엉치뼈 양쪽에 단단히 고정되고, 바깥쪽은 천공식 깊은 고관절와로 되어 대퇴골이 몸통 바로 아래에 수직으로 들어가, 파충류의 포복 자세와는 전혀 다른 효율적인 직립 두발 보행을 실현합니다.',
     focusCam:[-0.35, 2.75, -2.55], focusTgt:[-0.35, 2.76, -0.26] },
-  { id:'ilium_r', group:'腰带（骨盆）', name:'右肠骨（髂骨）', latin:'Ilium (Dextrum)', count:1, spec:'宽幅刀片翼 + 穿孔髋臼', role:'臀肌附着与体重传导',
-    desc:'右侧肠骨外表面积巨大，附着驱动步态摆动与骨盆侧向稳定的强力臀肌群，是双足站立时单脚离地不倾倒的力学保障。',
+  { id:'ilium_r', group:'허리띠(골반)', name:'오른쪽 장골(엉덩뼈)', latin:'Ilium (Dextrum)', count:1, spec:'넓은 칼날 날개 + 천공 고관절와', role:'둔근 부착과 체중 전달',
+    desc:'오른쪽 장골 바깥 면적은 거대해 보행 흔들림을 구동하고 골반 측방 안정을 잡는 강력한 둔근군이 붙어, 두발로 설 때 한 발이 떨어져도 쓰러지지 않는 역학적 보장입니다.',
     focusCam:[-0.35, 2.75, 2.55], focusTgt:[-0.35, 2.76, 0.26] },
-  { id:'pubis_ischium', group:'腰带（骨盆）', name:'耻骨与坐骨（含耻骨靴）', latin:'Pubis (Pubic Boot) & Ischium', count:4, spec:'前伸耻骨靴 + 后伸坐骨', role:'腹底锚点与休憩支托',
-    desc:'典型的蜥臀目骨盆构型：左右耻骨向前下方延伸并在末端膨大愈合成标志性的“耻骨靴”，坐骨则向后下方斜伸，共同锚定腹壁肌肉、腹肋末端与股后肌群。',
+  { id:'pubis_ischium', group:'허리띠(골반)', name:'치골과 좌골(치골 장화 포함)', latin:'Pubis (Pubic Boot) & Ischium', count:4, spec:'앞으로 뻗은 치골 장화 + 뒤로 뻗은 좌골', role:'배 바닥 닻과 휴식 받침',
+    desc:'전형적인 용반목 골반 구형: 좌우 치골은 앞아래로 뻗어 끝이 부풀어 융합되어 상징적인 “치골 장화”를 이루고, 좌골은 뒤아래로 비스듬히 뻗어, 함께 복벽 근육, 배갈비 끝, 넙다리 뒤 근육군의 닻이 됩니다.',
     focusCam:[0.35, 2.15, 2.45], focusTgt:[-0.35, 2.26, 0.0] },
 
-  { id:'femur_l', group:'后肢系统', name:'左股骨（大腿骨）', latin:'Femur (Sinistrum)', count:1, spec:'长 1.02 m · 悬吊迈步态', role:'主承重立柱与蹬地杠杆',
-    desc:'全骨架最粗壮的承重长骨，微向前弓以抵消弯曲应力；内折的股骨头嵌入穿孔髋臼，后缘凸起的第四转子与尾股肌相连，一经收缩便爆发出强劲推进力。',
+  { id:'femur_l', group:'뒷다리 계통', name:'왼쪽 대퇴골(넙다리뼈)', latin:'Femur (Sinistrum)', count:1, spec:'길이 1.02 m · 현수 걸음 자세', role:'주 하중 기둥과 지면 차기 지레',
+    desc:'골격 전체에서 가장 굵은 하중 장골로, 휘어짐 응력을 상쇄하도록 약간 앞으로 활 모양입니다. 안쪽으로 꺾인 대퇴골두는 천공 고관절와에 끼워지고, 뒤쪽 가장자리의 불룩한 제4전자가 미대퇴근과 연결되어 수축하는 즉시 강력한 추진력을 폭발시킵니다.',
     focusCam:[0.55, 2.15, -2.55], focusTgt:[-0.08, 2.22, -0.34] },
-  { id:'femur_r', group:'后肢系统', name:'右股骨（大腿骨）', latin:'Femur (Dextrum)', count:1, spec:'长 1.02 m · 后蹬支撑态', role:'垂直承重与膝铰链',
-    desc:'右侧股骨在本装架中呈自然向后蹬伸姿态，远端一对浑圆股骨髁与胫骨平台构成高稳定度膝关节，与左腿共同呈现出栩栩如生的悬空大步前行姿态。',
+  { id:'femur_r', group:'뒷다리 계통', name:'오른쪽 대퇴골(넙다리뼈)', latin:'Femur (Dextrum)', count:1, spec:'길이 1.02 m · 뒤차기 지지 자세', role:'수직 하중과 무릎 경첩',
+    desc:'오른쪽 대퇴골은 이 마운트에서 자연스럽게 뒤로 차낸 자세이고, 원위부의 둥그런 한 쌍의 대퇴과는 경골 평평면과 고안정 무릎관절을 이루어, 왼쪽 다리와 함께 살아 있는 듯한 공중 크게 성큼성큼 전진 자세를 보여 줍니다.',
     focusCam:[-0.55, 2.10, 2.55], focusTgt:[-0.35, 2.18, 0.34] },
-  { id:'crus_l', group:'后肢系统', name:'左胫骨与腓骨（小腿双骨）', latin:'Tibia & Fibula (Sinistrae)', count:2, spec:'长 0.88 m · 粗胫配细腓', role:'加长步幅与踝部稳固',
-    desc:'粗大的胫骨承担绝大部分纵向体重，前端隆起胫骨脊以锚定强力伸膝肌；外侧伴行的纤细腓骨如同副撑杆，既减重又精准卡位踝关节运动平面。',
+  { id:'crus_l', group:'뒷다리 계통', name:'왼쪽 경골과 비골(종아리 두 뼈)', latin:'Tibia & Fibula (Sinistrae)', count:2, spec:'길이 0.88 m · 굵은 경골에 가는 비골', role:'보폭 연장과 발목 안정',
+    desc:'굵은 경골이 대부분의 세로 체중을 담당하고, 앞쪽에는 강한 무릎폄근을 고정하는 경골 능이 솟아 있습니다. 바깥을 따라가는 가느다란 비골은 보조 지지대처럼 무게를 줄이면서 발목관절 운동면을 정확히 자리 잡아 줍니다.',
     focusCam:[0.85, 1.55, -2.35], focusTgt:[0.10, 1.50, -0.35] },
-  { id:'crus_r', group:'后肢系统', name:'右胫骨与腓骨（小腿双骨）', latin:'Tibia & Fibula (Dextrae)', count:2, spec:'长 0.88 m · 粗胫配细腓', role:'高速摆动节能结构',
-    desc:'小腿相对大腿较为细长，把肌肉重心上移至臀部大腿，大幅降低下肢摆动惯量，使近两吨重的掠食者仍具备敏捷的冲刺加速能力。',
+  { id:'crus_r', group:'뒷다리 계통', name:'오른쪽 경골과 비골(종아리 두 뼈)', latin:'Tibia & Fibula (Dextrae)', count:2, spec:'길이 0.88 m · 굵은 경골에 가는 비골', role:'고속 흔들림 절약 구조',
+    desc:'종아리는 넙다리보다 가늘고 길어 근육의 무게중심을 엉덩이·넙다리로 올려 아랫다리의 흔들림 관성을 크게 낮춥니다. 덕분에 거의 2톤의 포식자도 민첩한 돌진 가속 능력을 갖췄습니다.',
     focusCam:[-0.95, 1.45, 2.35], focusTgt:[-0.58, 1.42, 0.35] },
-  { id:'metatarsus_l', group:'后肢系统', name:'左跗跖部（踝骨与跖骨）', latin:'Tarsometatarsus (Sinistrum)', count:4, spec:'3 根主承重跖骨 + 第I小跖骨', role:'趾行式弹性蓄能段',
-    desc:'兽脚类与现代鸟类一样采用“踮脚趾行”步态：三根细长主跖骨（II、III、IV）紧密并束离地悬空，等同于多出一节弹性下肢，可显著延长步幅并吸收落地冲击。',
+  { id:'metatarsus_l', group:'뒷다리 계통', name:'왼쪽 부목부(발목뼈와 중족골)', latin:'Tarsometatarsus (Sinistrum)', count:4, spec:'3개 주 하중 중족골 + 제1 작은 중족골', role:'지행식 탄성 축적 구간',
+    desc:'수각류는 현대 조류처럼 “발끝 디딤 지행” 보행을 합니다. 가늘고 긴 세 개의 주 중족골(II, III, IV)이 촘촘히 묶여 땅에서 떠 있어, 마치 탄성 아랫다리가 한 마디 더 있는 것과 같아 보폭을 눈에 띄게 늘리고 착지 충격을 흡수합니다.',
     focusCam:[0.95, 1.18, -2.05], focusTgt:[0.05, 1.04, -0.35] },
-  { id:'metatarsus_r', group:'后肢系统', name:'右跗跖部（踝骨与跖骨）', latin:'Tarsometatarsus (Dextrum)', count:4, spec:'3 根主承重跖骨 + 第I小跖骨', role:'抗扭紧束足弓结构',
-    desc:'距骨与跟骨紧密抱合胫骨远端形成单向铰链踝关节，下方并拢的跖骨如同捆扎的承重立柱，防止急转冲刺时脚踝外翻扭伤。',
+  { id:'metatarsus_r', group:'뒷다리 계통', name:'오른쪽 부목부(발목뼈와 중족골)', latin:'Tarsometatarsus (Dextrum)', count:4, spec:'3개 주 하중 중족골 + 제1 작은 중족골', role:'비틀림 저항 단단한 묶음 발아치 구조',
+    desc:'거골과 종골이 경골 원위부를 꽉 감싸 단방향 경첩 발목관절을 이루고, 아래로 모인 중족골은 묶은 하중 기둥처럼 급회전 돌진 시 발목이 바깥으로 접질리는 것을 막습니다.',
     focusCam:[-0.85, 0.92, 2.05], focusTgt:[-0.68, 0.84, 0.35] },
-  { id:'pes_l', group:'后肢系统', name:'左足趾骨与趾爪（3 主趾 + 1 悬趾）', latin:'Pes & Phalanges (Sin., 3+1 Toes)', count:14, spec:'三向前主趾 + 内侧小悬趾', role:'鸟足式抓地与按压',
-    desc:'左足悬空抬起，三枚对称前伸主趾（中趾最长）张开呈稳固三角扇面，内侧高悬一枚小型退化第 I 悬趾（距趾），末端厚实弯爪兼擅蹬地抓土与踩制猎物。',
+  { id:'pes_l', group:'뒷다리 계통', name:'왼발 발가락뼈와 발톱(주발가락 3 + 매달린 발가락 1)', latin:'Pes & Phalanges (Sin., 3+1 Toes)', count:14, spec:'앞으로 향한 주발가락 3 + 안쪽 작은 매달린 발가락', role:'새발식 지면 파지와 눌림',
+    desc:'왼발은 공중에 들려 있고, 세 개의 대칭 앞향 주발가락(가운뎃발가락이 가장 김)이 안정된 삼각 부채꼴로 벌어지며, 안쪽에는 높이 매달린 작은 퇴화 제1 매달린 발가락(거리 발가락)이 있습니다. 끝의 두꺼운 굽은 발톱은 지면 차기와 흙 파지, 먹잇감 밟아 제압에 모두 능합니다.',
     focusCam:[1.25, 1.02, -1.85], focusTgt:[0.35, 0.84, -0.35] },
-  { id:'pes_r', group:'后肢系统', name:'右足趾骨与趾爪（3 主趾 + 1 悬趾）', latin:'Pes & Phalanges (Dex., 3+1 Toes)', count:14, spec:'三向前主趾 + 内侧小悬趾', role:'全重着地支撑面',
-    desc:'右足呈承重着地姿态，与展台 4 陈列的兽脚类三趾足迹化石形态高度对应，印证了恐龙与鸟类一脉相承的三趾足部演化特征。',
+  { id:'pes_r', group:'뒷다리 계통', name:'오른발 발가락뼈와 발톱(주발가락 3 + 매달린 발가락 1)', latin:'Pes & Phalanges (Dex., 3+1 Toes)', count:14, spec:'앞으로 향한 주발가락 3 + 안쪽 작은 매달린 발가락', role:'전체중 착지 지지면',
+    desc:'오른발은 하중을 받아 착지한 자세로, 전시대 4에 진열된 수각류 세발가락 발자국 화석 형태와 고도로 대응되어 공룡과 조류가 한맥을 잇는 세발가락 발 진화 특징을 입증합니다.',
     focusCam:[-0.15, 0.85, 1.95], focusTgt:[-0.45, 0.56, 0.35] }
 ];
 
 // Standalone pedestal exhibits info (also clickable for closer reading!)
 const EXHIBIT_CATALOG = [
-  { id:'exhibit_ammonite', group:'独立展台', name:'展台 I · 菊石化石副本', latin:'Perisphinctes sp. · 晚侏罗世海相菊石',
-    count:1, spec:'直径 0.56 m · 对数螺旋壳', role:'晚侏罗世标准化石',
-    desc:'菊石是与恐龙同时代繁盛于海洋的头足类软体动物，其碳酸钙外壳按精准对数螺线盘卷并带有清晰放射状肋纹，内部由复杂缝合线隔成气室以调控浮沉，是地质年代定年的“黄金标尺”。',
+  { id:'exhibit_ammonite', group:'독립 전시대', name:'전시대 I · 암모나이트 화석 복제', latin:'Perisphinctes sp. · 쥐라기 후기 해성 암모나이트',
+    count:1, spec:'직경 0.56 m · 대수 나선 껍데기', role:'쥐라기 후기 표준화석',
+    desc:'암모나이트는 공룡과 같은 시대 바다에서 번성한 두족류 연체동물로, 탄산칼슘 껍데기가 정밀한 대수 나선으로 말리고 뚜렷한 방사상 늑문이 있으며, 내부는 복잡한 봉합선으로 나뉜 기실로 부침을 조절합니다. 지질연대 연대측정의 “황금 자”입니다.',
     pos:[-6.15, 0, 5.05], faceYaw: Math.PI * 0.80,
     plaque: {
-      tag:'展台 01 · 海洋头足类副本', era:'晚侏罗世 · 约 1.55 亿年前',
-      title:'菊石化石（旋菊石属）', latin:'Perisphinctes sp. · Ammonite Replica',
+      tag:'전시대 01 · 해양 두족류 복제', era:'쥐라기 후기 · 약 1.55억 년 전',
+      title:'암모나이트 화석(페리스핑크테스속)', latin:'Perisphinctes sp. · Ammonite Replica',
       lines:[
-        '外壳沿精准对数螺线紧密盘卷，表面发育规则放射状肋纹。',
-        '壳内具多室气腔与复杂菊石式缝合线，可调节海水浮力游弋。',
-        '演化迅速且分布广泛，是划分中生代海相地层的标准化石。',
-        '与恐龙同于 6600 万年前白垩纪末大灭绝事件中退出历史舞台。'
+        '껍데기가 정밀한 대수 나선을 따라 촘촘히 말리고, 표면에 규칙적인 방사상 늑문이 발달했습니다.',
+        '껍데기 안에 다실 기강과 복잡한 암모나이트식 봉합선이 있어 바닷물 부력을 조절해 헤엄쳤습니다.',
+        '진화가 빠르고 분포가 넓어 중생대 해성 지층을 나누는 표준화석입니다.',
+        '공룡과 마찬가지로 6600만 년 전 백악기 말 대멸종 사건에서 역사의 무대를 내려왔습니다.'
       ],
-      origin:'德国索伦霍芬 / 侏罗纪浅海灰岩', scaleNote:'复制比例 1:1'
+      origin:'독일 졸른호펜 / 쥐라기 얕은 바다 회암', scaleNote:'복제 비율 1:1'
     }
   },
-  { id:'exhibit_trilobite', group:'独立展台', name:'展台 II · 三叶虫化石副本', latin:'Paradoxides davidis · 寒武纪大型三叶虫',
-    count:1, spec:'体长 0.48 m · 三叶分节背甲', role:'古生代海洋节肢霸主',
-    desc:'早在恐龙出现两亿多年前，三叶虫已称霸古生代海洋。其矿化背甲纵向清楚分为中轴叶与左右肋叶三部分，横向由半圆形头甲（带颊刺与复眼）、多节活动胸甲及尾甲组成。',
+  { id:'exhibit_trilobite', group:'독립 전시대', name:'전시대 II · 삼엽충 화석 복제', latin:'Paradoxides davidis · 캄브리아기 대형 삼엽충',
+    count:1, spec:'몸길이 0.48 m · 세 잎 분절 등딱지', role:'고생대 바다 절지동물 패자',
+    desc:'공룡이 나타나기 2억 년도 훨씬 전, 삼엽충은 이미 고생대 바다를 제패했습니다. 광물화된 등딱지는 세로로 중앙축 잎과 좌우 늑잎 세 부분으로 뚜렷이 나뉘고, 가로로는 반원형 머리딱지(볼 가시와 겹눈 포함), 여러 마디의 가동 가슴딱지, 꼬리딱지로 이루어집니다.',
     pos:[6.15, 0, 5.05], faceYaw: -Math.PI * 0.80,
     plaque: {
-      tag:'展台 02 · 古生代节肢动物副本', era:'中寒武世 · 约 5.05 亿年前',
-      title:'奇异虫化石（三叶虫纲）', latin:'Paradoxides davidis · Trilobite Replica',
+      tag:'전시대 02 · 고생대 절지동물 복제', era:'캄브리아기 중기 · 약 5.05억 년 전',
+      title:'파라독시데스 화석(삼엽충강)', latin:'Paradoxides davidis · Trilobite Replica',
       lines:[
-        '矿化背甲纵向清晰分为中轴叶与两侧肋叶，“三叶虫”由此得名。',
-        '头甲宽阔具弧形方解石复眼与长颊刺，胸部分节可卷曲自卫。',
-        '纵横古生代海洋近 2.7 亿年，见证了生命寒武纪大爆发的起点。',
-        '与厅内中生代兽脚类对照，直观呈现跨度三亿五千万年的演化。'
+        '광물화된 등딱지가 세로로 중앙축 잎과 양쪽 늑잎으로 뚜렷이 갈라져 “삼엽충”이라는 이름이 붙었습니다.',
+        '머리딱지는 넓고 활형 방해석 겹눈과 긴 볼 가시를 갖췄고, 가슴은 분절되어 말아 몸을 지킬 수 있습니다.',
+        '고생대 바다를 약 2.7억 년 가로세로로 누비며 생명 캄브리아기 대폭발의 출발을 지켜봤습니다.',
+        '전시실의 중생대 수각류와 대비되어 3억 5천만 년에 걸친 진화를 직관적으로 보여 줍니다.'
       ],
-      origin:'摩洛哥 / 威尔士中寒武统黑色页岩', scaleNote:'复制比例 1:1'
+      origin:'모로코 / 웨일스 중캄브리아기 검은 셰일', scaleNote:'복제 비율 1:1'
     }
   },
-  { id:'exhibit_flora', group:'独立展台', name:'展台 III · 银杏与苏铁植物化石副本', latin:'Ginkgoites & Zamites · 侏罗纪陆生植物群',
-    count:1, spec:'岩板 0.68 m × 0.52 m', role:'恐龙时代食物网基石',
-    desc:'晚侏罗世尚无现代草原与开花阔叶林，异特龙栖息的洪积平原广布裸子植物与蕨类：呈二裂扇形的银杏叶片带有清晰二叉分枝叶脉，一旁的苏铁羽叶则是巨型蜥脚类恐龙的主食来源。',
+  { id:'exhibit_flora', group:'독립 전시대', name:'전시대 III · 은행나무와 소철 식물 화석 복제', latin:'Ginkgoites & Zamites · 쥐라기 육생 식물군',
+    count:1, spec:'암판 0.68 m × 0.52 m', role:'공룡 시대 먹이그물 초석',
+    desc:'쥐라기 후기에는 아직 현대 초원과 꽃 피는 활엽수림이 없었고, 알로사우루스가 서식한 범람 평원에는 겉씨식물과 고사리가 널리 퍼져 있었습니다. 두 갈래 부채꼴의 은행 잎은 뚜렷한 이갈래 분기 잎맥을 지니고, 옆의 소철 깃잎은 거대 용각류 공룡의 주식이었습니다.',
     pos:[-6.15, 0, -5.05], faceYaw: Math.PI * 0.20,
     plaque: {
-      tag:'展台 03 · 侏罗纪古植物副本', era:'晚侏罗世 · 约 1.50 亿年前',
-      title:'拟银杏与苏铁叶化石', latin:'Ginkgoites & Zamites · Mesozoic Flora',
+      tag:'전시대 03 · 쥐라기 고식물 복제', era:'쥐라기 후기 · 약 1.50억 년 전',
+      title:'유사은행과 소철 잎 화석', latin:'Ginkgoites & Zamites · Mesozoic Flora',
       lines:[
-        '岩板左侧保存经典扇形银杏叶片，叶面二叉分枝脉纹清晰可辨。',
-        '右侧为苏铁类羽状复叶印痕，坚韧革质叶片适应温暖季风气候。',
-        '当时尚无禾本草原，高大针叶林、苏铁与蕨类供养庞大植食龙。',
-        '银杏一脉历经亿年气候剧变延续至今，被誉为植物界“活化石”。'
+        '암판 왼쪽에는 고전적인 부채꼴 은행 잎이 보존되어 잎면의 이갈래 분기 맥문이 선명합니다.',
+        '오른쪽은 소철류 깃털 모양 잎 흔적으로, 질긴 가죽질 잎이 따뜻한 계절풍 기후에 적응했습니다.',
+        '당시에는 벼과 초원이 없어 높은 침엽수림, 소철과 고사리가 거대 초식 공룡을 부양했습니다.',
+        '은행나무 계보는 억 년의 기후 격변을 겪고도 오늘까지 이어져 식물계 “살아있는 화석”으로 불립니다.'
       ],
-      origin:'北美莫里逊组 / 辽西中生代粉砂岩', scaleNote:'复制比例 1:1'
+      origin:'북미 모리슨 층 / 랴오시 중생대 분사암', scaleNote:'복제 비율 1:1'
     }
   },
-  { id:'exhibit_tracks', group:'独立展台', name:'展台 IV · 兽脚类三趾足迹与齿冠化石副本', latin:'Eubrontes & Allosaurus Tooth · 遗迹与齿冠',
-    count:1, spec:'足迹长 0.42 m · 锯齿牙长 0.11 m', role:'双足步态与捕食证据',
-    desc:'泥沙表面压印出的三趾爪痕足迹清晰对应着中央骨架的三枚承重主趾，借步距可反算兽脚类奔跑速度；一旁陈列的弯刀状锯齿齿冠则印证了其如牛排刀般高效切割猎物肌肉的进食方式。',
+  { id:'exhibit_tracks', group:'독립 전시대', name:'전시대 IV · 수각류 세발가락 발자국과 치관 화석 복제', latin:'Eubrontes & Allosaurus Tooth · 흔적과 치관',
+    count:1, spec:'발자국 길이 0.42 m · 톱니 이빨 길이 0.11 m', role:'두발 보행과 포식의 증거',
+    desc:'진흙 모래 표면에 새겨진 세발가락 발톱 자국 발자국은 중앙 골격의 세 개 하중 주발가락과 뚜렷이 대응되고, 보폭으로 수각류의 질주 속도를 역산할 수 있습니다. 옆에 진열된 굽은 칼 모양 톱니 치관은 스테이크 나이프처럼 먹잇감 근육을 효율적으로 절단한 식사 방식을 입증합니다.',
     pos:[6.15, 0, -5.05], faceYaw: -Math.PI * 0.20,
     plaque: {
-      tag:'展台 04 · 兽脚类足迹与齿冠副本', era:'晚侏罗世 · 约 1.52 亿年前',
-      title:'兽脚类三趾足迹与锯齿牙', latin:'Theropod Track & Serrated Tooth Cast',
+      tag:'전시대 04 · 수각류 발자국과 치관 복제', era:'쥐라기 후기 · 약 1.52억 년 전',
+      title:'수각류 세발가락 발자국과 톱니 이빨', latin:'Theropod Track & Serrated Tooth Cast',
       lines:[
-        '三趾对称前伸、中趾修长且趾端留有尖锐爪印，无前肢触地痕。',
-        '对比中央悬吊骨架右足，可见“趾行式”三趾承重留下的真实印记。',
-        '侧伴一枚弯曲侧扁齿冠，前后缘皆具细密锯齿以撕裂肌肉纤维。',
-        '兽脚类终生不断换牙，脱落的独立齿冠是晚侏罗世最常见化石。'
+        '세 발가락이 대칭으로 앞을 향하고 가운뎃발가락이 길며 발가락 끝에 날카로운 발톱 자국이 남아 있고, 앞다리 착지 흔적은 없습니다.',
+        '중앙 현수 골격의 오른발과 비교하면 “지행식” 세 발가락 하중이 남긴 실제 흔적을 볼 수 있습니다.',
+        '곁에는 굽고 옆으로 납작한 치관 한 개가 있고, 앞뒤 가장자리에 촘촘한 톱니가 있어 근육 섬유를 찢습니다.',
+        '수각류는 평생 끊임없이 이를 갈아, 떨어져 나온 독립 치관은 쥐라기 후기 가장 흔한 화석입니다.'
       ],
-      origin:'美国犹他州克利夫兰-劳埃德采石场', scaleNote:'复制比例 1:1'
+      origin:'미국 유타주 클리블랜드-로이드 채석장', scaleNote:'복제 비율 1:1'
     }
   }
 ];
@@ -2097,7 +2097,7 @@ function buildTheropodSkeleton(gl) {
     ];
     builders.skull.addFenestraPlate(narOut, narIn, latN, 0.018, { colOuter: boneCol, colFossa: darkBone, colInner: warmCol });
 
-    // Plate 2: Maxilla & Antorbital Wall enclosing huge sculpted triangular Antorbital Fenestra (眶前孔) with deep recessed Antorbital Fossa!
+    // Plate 2: Maxilla & Antorbital Wall enclosing huge sculpted triangular Antorbital Fenestra (눈앞구멍) with deep recessed Antorbital Fossa!
     const aofOut = [
       sCheek(0.81, -0.088, s), sCheek(0.80, 0.134, s), sCheek(0.67, 0.168, s),
       sCheek(0.55, 0.186, s),  sCheek(0.45, 0.194, s), sCheek(0.45, -0.080, s),
@@ -2112,7 +2112,7 @@ function buildTheropodSkeleton(gl) {
     // Authentic small Maxillary Fenestra bony septum inside anterior antorbital fossa!
     builders.skull.addCylinder(sCheek(0.715, -0.026, s, -0.008), sCheek(0.695, 0.078, s, -0.008), 0.010, 0.009, 6, darkBone);
 
-    // Plate 3: Lacrimal + Postorbital + Jugal Orbital Wall framing the Keyhole Orbit (眼眶)
+    // Plate 3: Lacrimal + Postorbital + Jugal Orbital Wall framing the Keyhole Orbit (눈구멍)
     const orbOut = [
       sCheek(0.48, -0.080, s), sCheek(0.48, 0.196, s), sCheek(0.38, 0.196, s),
       sCheek(0.26, 0.186, s),  sCheek(0.25, -0.078, s), sCheek(0.36, -0.082, s)
@@ -2123,7 +2123,7 @@ function buildTheropodSkeleton(gl) {
     ];
     builders.skull.addFenestraPlate(orbOut, orbIn, latN, 0.021, { colOuter: boneCol, colFossa: darkBone, colInner: warmCol });
 
-    // Plate 4: Postorbital + Squamosal + Quadratojugal Cheek framing tall Lateral Temporal Fenestra (下颞颥孔)
+    // Plate 4: Postorbital + Squamosal + Quadratojugal Cheek framing tall Lateral Temporal Fenestra (아래관자구멍)
     const ltfOut = [
       sCheek(0.28, -0.078, s), sCheek(0.28, 0.186, s), sCheek(0.18, 0.180, s),
       sCheek(0.07, 0.168, s),  sCheek(0.06, -0.098, s), sCheek(0.17, -0.086, s)
@@ -2705,14 +2705,14 @@ function buildTheropodSkeleton(gl) {
 
   // Exact world-space vertebral attachment nodes for realistic steel suspension cables!
   const suspensionNodes = [
-    { label:'颅枕稳定点', pos: sPt(0.14, 0.14, 0), vSpread: 0.42, doubleV: true, saddleR: 0.05 },
-    { label:'颈椎 C5', pos: cervicalFrames[4].P, vSpread: 0.35, doubleV: true, saddleR: 0.075 },
-    { label:'前背椎 D2', pos: dorsalFrames[12].P, vSpread: 0.55, doubleV: true, saddleR: 0.095 },
-    { label:'中背椎 D8', pos: dorsalFrames[6].P, vSpread: 0.55, doubleV: true, saddleR: 0.10 },
-    { label:'荐骨主吊点 S3', pos: sacralFrames[2].P, vSpread: 0.68, doubleV: true, heavy: true, saddleR: 0.12 },
-    { label:'近端尾椎 Ca5', pos: caudalFrames[4].P, vSpread: 0.45, doubleV: true, saddleR: 0.09 },
-    { label:'中段尾椎 Ca14', pos: caudalFrames[13].P, vSpread: 0.32, doubleV: false, saddleR: 0.065 },
-    { label:'远端尾椎 Ca24', pos: caudalFrames[23].P, vSpread: 0.24, doubleV: false, saddleR: 0.042 }
+    { label:'머리목 안정점', pos: sPt(0.14, 0.14, 0), vSpread: 0.42, doubleV: true, saddleR: 0.05 },
+    { label:'목뼈 C5', pos: cervicalFrames[4].P, vSpread: 0.35, doubleV: true, saddleR: 0.075 },
+    { label:'앞등뼈 D2', pos: dorsalFrames[12].P, vSpread: 0.55, doubleV: true, saddleR: 0.095 },
+    { label:'중간등뼈 D8', pos: dorsalFrames[6].P, vSpread: 0.55, doubleV: true, saddleR: 0.10 },
+    { label:'엉치뼈 주현수점 S3', pos: sacralFrames[2].P, vSpread: 0.68, doubleV: true, heavy: true, saddleR: 0.12 },
+    { label:'근위 꼬리뼈 Ca5', pos: caudalFrames[4].P, vSpread: 0.45, doubleV: true, saddleR: 0.09 },
+    { label:'중간 꼬리뼈 Ca14', pos: caudalFrames[13].P, vSpread: 0.32, doubleV: false, saddleR: 0.065 },
+    { label:'원위 꼬리뼈 Ca24', pos: caudalFrames[23].P, vSpread: 0.24, doubleV: false, saddleR: 0.042 }
   ];
 
   // Subtle limb stabilizer fine wires from ankle/foot to overhead crossbars or subtle floor anchor pins
@@ -2914,18 +2914,18 @@ function buildMuseumHall(gl) {
 
   // ---- 6 Illuminated Wall Display Windows (墙面展窗) along North & South walls ----
   const vitrineDefs = [
-    { x: -7.2, zSide: -1, cfg: { kicker:'GALLERY PANEL 01', title:'兽脚类镂空头骨演化', diagram:'skull',
-      lines:['大型兽脚类头骨演变出三大减重窗孔：','• 眶前孔：占据吻部最大面积并容纳气囊','• 眼眶：前倾提供部分立体双目视差','• 下颞颥孔：为强健闭颌肌留出膨大空间','既保高强度撕咬，又令巨颅轻盈灵巧。'] } },
-    { x: -2.4, zSide: -1, cfg: { kicker:'GALLERY PANEL 02', title:'晚侏罗世地层与埋藏', diagram:'strata',
-      lines:['本厅主展品源自北美莫里逊组河湖相砂岩，','距今约 1.55–1.45 亿年前的晚侏罗世。','克利夫兰-劳埃德采石场曾出土逾 46 具','异特龙个体，成为著名的捕食者陷阱化石库，','亦与同时期海洋菊石带精确对应地质年代。'] } },
-    { x:  2.4, zSide: -1, cfg: { kicker:'GALLERY PANEL 03', title:'双足直立与尾部配重', diagram:'silhouette',
-      lines:['不同于匍匐的蜥蜴，恐龙穿孔髋臼将股骨','垂直支于躯干正下，形成高效直立步态。','长达 4.5 米的尾椎借肌腱和脉弧平举悬空，','作为精确配重抵消胸廓与重型头骨前倾力矩，','尾股肌牵引大腿爆发高速奔袭动力。'] } },
-    { x:  7.2, zSide: -1, cfg: { kicker:'GALLERY PANEL 04', title:'主龙类到鸟类演化谱系', diagram:'cladogram',
-      lines:['兽脚亚目孕育了中生代绝大多数顶级掠食者：','中空骨骼、三趾足型、V 形叉骨（锁骨）','与气囊式呼吸系统均源自兽脚类祖先。','其中一支小型带羽兽脚类在白垩纪末幸存，','演化为今日遍布全球的一万余种鸟类。'] } },
-    { x: -2.4, zSide:  1, cfg: { kicker:'GALLERY PANEL 05', title:'悬吊钢架复原装架工艺', diagram:'silhouette',
-      lines:['现代自然历史博物馆常采用高空钢丝悬吊装架，','将承重节点精确锚定在荐椎与背椎力学重心。','避免笨重底部铁柱遮挡腹肋与骨盆细节，','令观众可步入骨架下方仰望真实生理姿态，','同时保护珍贵标本免受长期剪切变形。'] } },
-    { x:  2.4, zSide:  1, cfg: { kicker:'GALLERY PANEL 06', title:'晚侏罗世食物网与生态', diagram:'strata',
-      lines:['莫里逊组半干旱洪积平原广布银杏、苏铁','与高大针叶林，支撑起庞大蜥脚类植食群。','脆弱异特龙占据生态金字塔顶端：','凭借宽口劈砍撕咬与巨型前肢三指弯爪，','捕猎剑龙、弯龙与幼年梁龙等大型猎物。'] } }
+    { x: -7.2, zSide: -1, cfg: { kicker:'GALLERY PANEL 01', title:'수각류 속빈 두개골 진화', diagram:'skull',
+      lines:['대형 수각류의 두개골은 세 가지 큰 경량화 창구멍을 진화시켰습니다:','• 눈앞구멍: 주둥이 최대 면적을 차지하고 기낭을 수용','• 눈구멍: 앞으로 기울어 일부 입체 쌍안 시차 제공','• 아래관자구멍: 강건한 입닫힘근에 부푸는 공간 확보','고강도 물어뜯기를 유지하면서도 거대한 머리를 가볍고 민첩하게 했습니다.'] } },
+    { x: -2.4, zSide: -1, cfg: { kicker:'GALLERY PANEL 02', title:'쥐라기 후기 지층과 매장', diagram:'strata',
+      lines:['이 전시실의 주 전시품은 북미 모리슨 층의 강·호수 퇴적 사암에서 나왔으며,','지금으로부터 약 1.55–1.45억 년 전 쥐라기 후기에 해당합니다.','클리블랜드-로이드 채석장에서는 46구 이상의','알로사우루스 개체가 출토되어 유명한 포식자 함정 화석층이 되었고,','같은 시기 해양 암모나이트대와 정확히 지질연대가 대응됩니다.'] } },
+    { x:  2.4, zSide: -1, cfg: { kicker:'GALLERY PANEL 03', title:'두발 직립과 꼬리 무게추', diagram:'silhouette',
+      lines:['포복하는 도마뱀과 달리 공룡의 천공 고관절와는 대퇴골을','몸통 바로 아래에 수직으로 세워 효율적인 직립 보행을 이룹니다.','4.5m에 이르는 꼬리뼈는 건과 맥궁으로 수평으로 들려 공중에 떠 있고,','정밀한 무게추로서 가슴우리와 무거운 두개골의 앞쏠림 토크를 상쇄하며,','미대퇴근이 넙다리를 견인해 고속 질주 동력을 폭발시킵니다.'] } },
+    { x:  7.2, zSide: -1, cfg: { kicker:'GALLERY PANEL 04', title:'조룡류에서 조류로의 진화 계통', diagram:'cladogram',
+      lines:['수각아목은 중생대 대부분의 최상위 포식자를 낳았습니다:','속빈 뼈, 세 발가락 발형, V자 갈고리쇄골(쇄골),','기낭식 호흡계는 모두 수각류 조상에서 유래했습니다.','그중 한 갈래의 작은 깃털 수각류가 백악기 말에 살아남아,','오늘날 전 세계에 퍼진 1만여 종의 조류로 진화했습니다.'] } },
+    { x: -2.4, zSide:  1, cfg: { kicker:'GALLERY PANEL 05', title:'현수 철골 복원 마운트 공법', diagram:'silhouette',
+      lines:['현대 자연사박물관은 고공 와이어 현수 마운트를 흔히 사용해,','하중 매듭을 엉치뼈와 등뼈의 역학적 무게중심에 정확히 고정합니다.','둔중한 바닥 철기둥이 배갈비와 골반 세부를 가리는 것을 피하고,','관람객이 골격 아래로 들어가 실제 생리 자세를 올려다보게 하면서,','귀중한 표본이 장기적인 전단 변형을 입지 않게 보호합니다.'] } },
+    { x:  2.4, zSide:  1, cfg: { kicker:'GALLERY PANEL 06', title:'쥐라기 후기 먹이그물과 생태', diagram:'strata',
+      lines:['모리슨 층의 반건조 범람 평원에는 은행나무, 소철과','높은 침엽수림이 널리 퍼져 거대한 용각류 초식 무리를 떠받쳤습니다.','알로사우루스 프라길리스는 생태 피라미드 꼭짓점을 차지했습니다:','넓은 입의 도끼질 물어뜯기와 거대한 앞다리 세 손가락 굽은 발톱으로,','스테고사우루스, 캄토사우루스, 어린 디플로도쿠스 같은 대형 먹잇감을 사냥했습니다.'] } }
   ];
 
   const vitrinePanels = [];
@@ -3723,8 +3723,8 @@ class CuratorVoice {
   cleanText(raw) {
     // Polish Chinese museum narration for natural Mandarin TTS pronunciation
     return String(raw || '')
-      .replace(/展台\s*IV/g, '展台四').replace(/展台\s*III/g, '展台三').replace(/展台\s*II/g, '展台二').replace(/展台\s*I\b/g, '展台一')
-      .replace(/第\s*IV\s*/g, '第四').replace(/第\s*III\s*/g, '第三').replace(/第\s*II\s*/g, '第二').replace(/第\s*I\s*/g, '第一')
+      .replace(/展台\s*IV/g, '전시대 넷').replace(/展台\s*III/g, '전시대 셋').replace(/展台\s*II/g, '전시대 둘').replace(/展台\s*I\b/g, '전시대 하나')
+      .replace(/第\s*IV\s*/g, '네 번째').replace(/第\s*III\s*/g, '세 번째').replace(/第\s*II\s*/g, '두 번째').replace(/第\s*I\s*/g, '첫 번째')
       .replace(/（[A-Za-z0-9\s.,–\-+]+）/g, '')
       .replace(/\([A-Za-z0-9\s.,–\-+]+\)/g, '')
       .replace(/[，,]\s*[A-Za-z]{1,2}\d+[–\-][A-Za-z]{1,2}\d+/g, '')
@@ -3917,7 +3917,7 @@ for (let i = 0; i < 8; i++) {
 const totalIndividualBones = BONE_CATALOG.reduce((acc, b) => acc + b.count, 0);
 document.getElementById('metricLen').textContent = `${skeleton.measuredTotalLength.toFixed(2)} m`;
 document.getElementById('metricHip').textContent = '2.45 m';
-document.getElementById('metricCount').textContent = `${totalIndividualBones} 块`;
+document.getElementById('metricCount').textContent = `${totalIndividualBones} 개`;
 
 // Combined list of all ray-pickable targets (27 bone groups + 4 fossil exhibits)
 const allPickables = [...skeleton.boneMeshes, ...hall.exhibitClickables];
@@ -3986,22 +3986,22 @@ const VIEW_PRESETS = {
 
 // Guided Curator Tour Waypoints (closed smooth Catmull-Rom museum path, clear of all columns!)
 const TOUR_STOPS = [
-  { pos:[ 3.6, 1.85, 6.1], tgt:[-0.15, 2.30, 0.0], bone:null, tag:'导览 1 / 8 · 步入展厅',
-    text:`欢迎来到自然历史博物馆兽脚类展厅。中央钢丝悬吊的是一具晚侏罗世脆弱异特龙（Allosaurus fragilis）骨架，估算体长 ${skeleton.measuredTotalLength.toFixed(2)} 米，射灯与倒影勾勒出其腾跃捕猎的姿态。` },
-  { pos:[ 5.4, 3.25, 2.3], tgt:[ 3.65, 3.20, 0.0], bone:'skull', tag:'导览 2 / 8 · 轻量化镂空头骨',
-    text:'近观头骨：巨大的眶前孔、眼眶与颞颥孔让近一米长的颅骨大幅减重；泪骨顶端的角嵴极具辨识度，上下颌密布向后弯折的锯齿掠食齿。' },
-  { pos:[ 3.6, 2.25, -2.5], tgt:[ 2.35, 2.15, -0.3], bone:'manus_l', tag:'导览 3 / 8 · 颈椎与三指镰刀爪',
-    text:'九节颈椎构成灵活的 S 形曲度；短而精悍的前肢保留三枚功能指，第 I 拇指长有硕大弯曲的镰刀爪，专用于近身抱持与勾挂挣扎猎物。' },
-  { pos:[ 1.5, 1.25, 2.0], tgt:[ 1.05, 2.28, 0.0], bone:'gastralia', tag:'导览 4 / 8 · 仰望胸廓与腹肋',
-    text:'从骨架下方仰望，十二对弓形胸肋护卫心肺，而腹腔底部排列着十组 V 形真皮腹肋，既承托沉重内脏，亦辅助类似鸟类的气囊呼吸泵。' },
-  { pos:[-1.4, 1.95, 3.4], tgt:[-0.35, 1.95, 0.0], bone:'ilium_r', tag:'导览 5 / 8 · 骨盆与双足直立后肢',
-    text:'宽阔肠骨与五节愈合荐椎将股骨直立支于躯干下方，粗胫细腓加并束跗跖部组成弹性“趾行式”长腿，末端三枚承重主趾踏出矫健步幅。' },
-  { pos:[-5.4, 2.45, 3.1], tgt:[-3.45, 2.82, -0.1], bone:'caudal_dist', tag:'导览 6 / 8 · 尾椎配重系统',
-    text:'三十二节尾椎与下方脉弧向后延展逾四米半，作为精准配重平衡头部与胸腔重量，使奔跑与急转时的身体重心稳稳落在骨盆支点之上。' },
-  { pos:[-4.5, 1.52, 3.9], tgt:[-6.15, 1.18, 5.05], bone:'exhibit_ammonite', tag:'导览 7 / 8 · 展台化石副本',
-    text:'展厅四周陈列着菊石、三叶虫、侏罗纪银杏苏铁植物及兽脚类三趾足迹与锯齿牙副本，走近可清晰阅读展牌铭文，还原古生代至中生代的演化画卷。' },
-  { pos:[ 4.5, 1.52, -3.9], tgt:[ 6.15, 1.18, -5.05], bone:'exhibit_tracks', tag:'导览 8 / 8 · 遗迹印证与自由探索',
-    text:'三趾足迹与悬吊骨架右足形态严丝合缝。您可随时暂停导览，使用 WASD 自由漫步或点击任意骨骼查阅功能说明并点亮探索标记。' }
+  { pos:[ 3.6, 1.85, 6.1], tgt:[-0.15, 2.30, 0.0], bone:null, tag:'안내 1 / 8 · 전시실 입장',
+    text:`자연사박물관 수각류 전시실에 오신 것을 환영합니다. 중앙에 와이어로 현수된 것은 쥐라기 후기 알로사우루스 프라길리스(Allosaurus fragilis) 골격으로, 추정 몸길이 ${skeleton.measuredTotalLength.toFixed(2)} m이며, 조명과 반사 그림자가 도약 포획 자세를 그려 냅니다.` },
+  { pos:[ 5.4, 3.25, 2.3], tgt:[ 3.65, 3.20, 0.0], bone:'skull', tag:'안내 2 / 8 · 경량화 속빈 두개골',
+    text:'두개골을 가까이에서: 거대한 눈앞구멍, 눈구멍, 관자구멍이 1m 가까운 머리뼈의 무게를 크게 덜어 줍니다. 눈물뼈 끝의 뿔릉은 식별성이 높고, 위아래턱에는 뒤로 구부러진 톱니 포식 이빨이 빼곡합니다.' },
+  { pos:[ 3.6, 2.25, -2.5], tgt:[ 2.35, 2.15, -0.3], bone:'manus_l', tag:'안내 3 / 8 · 목뼈와 세 손가락 낫 발톱',
+    text:'아홉 개의 목뼈는 유연한 S자 곡률을 이루고, 짧고 정예한 앞다리에는 세 개의 기능 손가락이 남아 있습니다. 제1 엄지손가락에는 거대하고 굽은 낫 발톱이 있어 근신 포박과 발버둥 치는 먹잇감 걸기에 특화됐습니다.' },
+  { pos:[ 1.5, 1.25, 2.0], tgt:[ 1.05, 2.28, 0.0], bone:'gastralia', tag:'안내 4 / 8 · 가슴우리와 배갈비 올려다보기',
+    text:'골격 아래에서 올려다보면 열두 쌍의 활형 가슴갈비가 심폐를 보호하고, 복강 바닥에는 열 조의 V자 진피 배갈비가 늘어서 무거운 내장을 받치면서 조류와 유사한 기낭 호흡 펌프를 보조합니다.' },
+  { pos:[-1.4, 1.95, 3.4], tgt:[-0.35, 1.95, 0.0], bone:'ilium_r', tag:'안내 5 / 8 · 골반과 두발 직립 뒷다리',
+    text:'넓은 장골과 다섯 개 융합 엉치뼈가 대퇴골을 몸통 아래에 직립으로 세우고, 굵은 경골에 가는 비골, 묶인 부목부가 탄성 “지행식” 긴 다리를 이루어 끝의 세 개 하중 주발가락이 씩씩한 보폭을 내딛습니다.' },
+  { pos:[-5.4, 2.45, 3.1], tgt:[-3.45, 2.82, -0.1], bone:'caudal_dist', tag:'안내 6 / 8 · 꼬리뼈 무게추 시스템',
+    text:'서른두 개의 꼬리뼈와 아래 맥궁이 4미터 반이 넘게 뒤로 뻗어 정밀한 무게추로 머리와 가슴 무게의 균형을 잡아, 질주와 급회전 때 몸의 무게중심이 골반 지점 위에 안정되게 놓입니다.' },
+  { pos:[-4.5, 1.52, 3.9], tgt:[-6.15, 1.18, 5.05], bone:'exhibit_ammonite', tag:'안내 7 / 8 · 전시대 화석 복제',
+    text:'전시실 사방에는 암모나이트, 삼엽충, 쥐라기 은행나무·소철 식물, 수각류 세발가락 발자국과 톱니 이빨 복제가 진열되어 있고, 가까이 다가가면 전시판 명문을 선명히 읽으며 고생대에서 중생대까지의 진화 그림을 복원할 수 있습니다.' },
+  { pos:[ 4.5, 1.52, -3.9], tgt:[ 6.15, 1.18, -5.05], bone:'exhibit_tracks', tag:'안내 8 / 8 · 흔적 입증과 자유 탐험',
+    text:'세발가락 발자국과 현수 골격 오른발의 형태가 정확히 맞물립니다. 언제든 안내를 멈추고 WASD로 자유롭게 거닐거나 아무 뼈나 클릭해 기능 설명을 보고 탐험 표시를 밝힐 수 있습니다.' }
 ];
 const tourPosPts = TOUR_STOPS.map(s => s.pos);
 const tourTgtPts = TOUR_STOPS.map(s => s.tgt);
@@ -4034,16 +4034,16 @@ const elCardSpeakBtn = document.getElementById('cardSpeakBtn');
 function syncVoiceUI() {
   if (!voice.supported) {
     elBtnVoice.classList.remove('active');
-    elBtnVoice.textContent = '🔇 不支持语音';
-    elBtnVoice.title = '当前浏览器不支持 Web Speech 语音合成';
-    elCardSpeakBtn.textContent = '🔇 无语音';
+    elBtnVoice.textContent = '🔇 음성 미지원';
+    elBtnVoice.title = '현재 브라우저는 Web Speech 음성 합성을 지원하지 않습니다';
+    elCardSpeakBtn.textContent = '🔇 음성 없음';
     elCardSpeakBtn.disabled = true;
     return;
   }
   elBtnVoice.classList.toggle('active', voice.enabled);
-  elBtnVoice.textContent = voice.enabled ? (voice.speaking ? '🔊 正在讲解' : '🔊 语音讲解') : '🔇 语音静音';
+  elBtnVoice.textContent = voice.enabled ? (voice.speaking ? '🔊 설명 진행 중' : '🔊 음성 설명') : '🔇 음성 음소거';
   elTourWave.classList.toggle('on', voice.speaking && tourActive);
-  elCardSpeakBtn.textContent = voice.speaking && !tourActive ? '⏹ 停止朗读' : '🔊 语音讲解';
+  elCardSpeakBtn.textContent = voice.speaking && !tourActive ? '⏹ 낭독 중지' : '🔊 음성 설명';
 }
 voice.onStateChange = syncVoiceUI;
 syncVoiceUI();
@@ -4056,7 +4056,7 @@ function buildCatalogUI() {
     if (!groups.has(b.group)) groups.set(b.group, []);
     groups.get(b.group).push(b);
   }
-  groups.set('独立化石展台', EXHIBIT_CATALOG);
+  groups.set('독립 화석 전시대', EXHIBIT_CATALOG);
   elCatalog.innerHTML = '';
   for (const [gName, items] of groups) {
     const h = document.createElement('div');
@@ -4096,7 +4096,7 @@ function updateViewedUI() {
   for (const b of BONE_CATALOG) {
     if (viewedIds.has(b.id)) boneViewedCount++;
   }
-  elProgText.textContent = `骨骼探索 ${boneViewedCount} / ${BONE_CATALOG.length}`;
+  elProgText.textContent = `뼈 탐험 ${boneViewedCount} / ${BONE_CATALOG.length}`;
   elProgFill.style.width = `${(boneViewedCount / BONE_CATALOG.length) * 100}%`;
   for (const [id, btn] of catalogButtons) {
     btn.classList.toggle('viewed', viewedIds.has(id));
@@ -4118,7 +4118,7 @@ function selectTarget(id, focus=false, silent=false) {
   const m = target.meta;
   elSelectedText.textContent = m.name;
   elCardCat.textContent = m.group;
-  elCardViewed.textContent = isNew ? '✓ 新点亮已查标记' : '✓ 已查阅标记';
+  elCardViewed.textContent = isNew ? '✓ 새로 확인 표시' : '✓ 확인 완료 표시';
   elCardTitle.textContent = m.name;
   elCardLatin.textContent = m.latin;
   elCardDesc.textContent = m.desc;
@@ -4142,7 +4142,7 @@ function selectTarget(id, focus=false, silent=false) {
 function closeInfoCard() {
   elInfoCard.classList.remove('open');
   selectedId = null;
-  elSelectedText.textContent = '点击骨架或展台查看说明';
+  elSelectedText.textContent = '골격이나 전시대를 클릭해 설명 보기';
   if (!tourActive) voice.stop();
   updateViewedUI();
 }
@@ -4151,7 +4151,7 @@ function stopTour() {
   if (!tourActive) return;
   tourActive = false;
   document.getElementById('btnTour').classList.remove('active');
-  document.getElementById('btnTour').textContent = '▶ 讲解模式';
+  document.getElementById('btnTour').textContent = '▶ 설명 모드';
   elTourBanner.classList.remove('active');
   voice.stop();
   syncVoiceUI();
@@ -4161,7 +4161,7 @@ function toggleTour() {
   tourActive = !tourActive;
   const btn = document.getElementById('btnTour');
   btn.classList.toggle('active', tourActive);
-  btn.textContent = tourActive ? '⏸ 暂停讲解' : '▶ 讲解模式';
+  btn.textContent = tourActive ? '⏸ 설명 일시정지' : '▶ 설명 모드';
   elTourBanner.classList.toggle('active', tourActive);
   if (tourActive) {
     cam.glide = null;
@@ -4226,7 +4226,7 @@ elBtnVoice.addEventListener('click', () => {
       const t = findPickable(selectedId);
       if (t) voice.speak(`${t.meta.name}。${t.meta.desc}`);
     } else {
-      voice.speak('语音讲解已开启，点击任意骨骼、化石展台，或开启讲解模式即可收听解说。');
+      voice.speak('음성 설명이 켜졌습니다. 아무 뼈, 화석 전시대를 클릭하거나 설명 모드를 켜면 해설을 들을 수 있습니다.');
     }
   }
 });
@@ -4244,7 +4244,7 @@ document.getElementById('btnPins').addEventListener('click', (e) => {
 document.getElementById('btnAudio').addEventListener('click', (e) => {
   const on = audio.toggle();
   e.currentTarget.classList.toggle('active', on);
-  e.currentTarget.textContent = on ? '♪ 音效开启' : '♪ 展厅音效';
+  e.currentTarget.textContent = on ? '♪ 효과음 켜기' : '♪ 전시실 효과음';
 });
 document.querySelectorAll('[data-view]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -4334,8 +4334,8 @@ canvas.addEventListener('pointermove', (e) => {
     hoveredId = hit ? hit.id : null;
     canvas.classList.toggle('hovering', !!hit);
     if (hit) {
-      const done = viewedIds.has(hit.id) ? '<span class="tip-done">✓ 已查</span>' : '';
-      elHoverTip.innerHTML = `${hit.meta.name}<span class="tip-sub">点击查看</span>${done}`;
+      const done = viewedIds.has(hit.id) ? '<span class="tip-done">✓ 확인함</span>' : '';
+      elHoverTip.innerHTML = `${hit.meta.name}<span class="tip-sub">클릭해 보기</span>${done}`;
       elHoverTip.style.left = `${Math.min(window.innerWidth - 260, e.clientX + 16)}px`;
       elHoverTip.style.top  = `${Math.max(12, e.clientY - 14)}px`;
       elHoverTip.style.display = 'block';
