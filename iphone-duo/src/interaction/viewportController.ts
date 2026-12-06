@@ -115,7 +115,7 @@ export class ViewportController {
       this.renderer = renderer;
     } catch (err) {
       const detail = err instanceof Error ? err.message : String(err);
-      this.callbacks.onWebGLError(`当前浏览器或环境无法初始化 WebGL 3D 渲染上下文（${detail}）。请确认已启用硬件加速或更换支持 WebGL 的现代浏览器。`);
+      this.callbacks.onWebGLError(`현재 브라우저나 환경에서 WebGL 3D 렌더링 컨텍스트를 초기화할 수 없습니다(${detail}). 하드웨어 가속이 켜져 있는지 확인하거나 WebGL을 지원하는 최신 브라우저로 바꿔 보세요.`);
       return false;
     }
 

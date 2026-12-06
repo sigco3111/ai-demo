@@ -25,22 +25,22 @@ export interface ScreenHitZone {
 export const BUILTIN_WALLPAPERS: { id: WallpaperId; label: string; previewCss: string }[] = [
   {
     id: 'dusk-dunes',
-    label: '暮色沙丘',
+    label: '황혼의 사구',
     previewCss: 'linear-gradient(180deg, #162135 0%, #504358 48%, #2e252e 100%)'
   },
   {
     id: 'dawn-dunes',
-    label: '晨曦沙丘',
+    label: '아침녘 사구',
     previewCss: 'linear-gradient(180deg, #8aa7bf 0%, #dcd3c1 52%, #a2927d 100%)'
   },
   {
     id: 'archway',
-    label: '几何光廊',
+    label: '기하 빛 회랑',
     previewCss: 'linear-gradient(155deg, #2d6eb5 0%, #c96444 55%, #732319 100%)'
   },
   {
     id: 'titanium-aurora',
-    label: '钛金流光',
+    label: '티타늄 윤기',
     previewCss: 'linear-gradient(145deg, #0d1624 0%, #2b4a6f 52%, #7d96b0 100%)'
   }
 ];
@@ -54,26 +54,26 @@ interface DemoPhotoSpec {
 
 const DEMO_PHOTOS: DemoPhotoSpec[] = [
   {
-    title: '沙丘暮光 · 26mm ƒ/1.6',
-    meta: '48MP 融合式主摄 · 网页模拟图库 1/4',
+    title: '사구 황혼 · 26mm ƒ/1.6',
+    meta: '48MP 퓨전 메인 카메라 · 웹 시뮬레이션 갤러리 1/4',
     palette: ['#18263d', '#6e5868', '#c69e82'],
     style: 'dunes'
   },
   {
-    title: '光影长廊 · 13mm ƒ/2.2',
-    meta: '48MP 超广角 · 网页模拟图库 2/4',
+    title: '빛과 그림자 회랑 · 13mm ƒ/2.2',
+    meta: '48MP 울트라 와이드 · 웹 시뮬레이션 갤러리 2/4',
     palette: ['#2e72be', '#df7d55', '#7f281b'],
     style: 'arch'
   },
   {
-    title: '海岸薄雾 · 52mm 2x',
-    meta: '光学品质 2 倍长焦 · 网页模拟图库 3/4',
+    title: '해안 안개 · 52mm 2x',
+    meta: '광학 품질 2배 망원 · 웹 시뮬레이션 갤러리 3/4',
     palette: ['#1c3c4f', '#548495', '#cfd8d6'],
     style: 'coast'
   },
   {
-    title: '钛金几何 · 微距摄影',
-    meta: '48MP 微距 · 网页模拟图库 4/4',
+    title: '티타늄 기하 · 접사 촬영',
+    meta: '48MP 접사 · 웹 시뮬레이션 갤러리 4/4',
     palette: ['#131720', '#384b66', '#b8c3d0'],
     style: 'studio'
   }
@@ -455,7 +455,7 @@ export class ScreenRenderer {
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
       ctx.textAlign = 'center';
       ctx.font = '500 30px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText('12月3日 周四', w * 0.48, 128);
+      ctx.fillText('12월 3일 목요일', w * 0.48, 128);
 
       // Tall condensed iOS 27 clock "09:41"
       ctx.save();
@@ -483,7 +483,7 @@ export class ScreenRenderer {
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.font = '600 28px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
-      ctx.fillText('轻点屏幕解锁 · 演示', w * 0.5, btnY + 47);
+      ctx.fillText('화면을 가볍게 눌러 잠금 해제 · 시연', w * 0.5, btnY + 47);
       this.pushZone(this.outerHitZones, 'outer-unlock', 60, 140, w - 120, h - 220, w, h, 'unlock');
 
       // Right-stacked Flashlight & Camera shortcut circles (as in pv_display.webp!)
@@ -506,9 +506,9 @@ export class ScreenRenderer {
       drawPhotoArtwork(ctx, 42, 130, w - 84, 520, photo);
 
       // Prev / Next buttons on card
-      this.drawPillBtn(ctx, 52, 678, 176, 66, '‹ 上一张');
-      this.drawPillBtn(ctx, 246, 678, 176, 66, '下一张 ›');
-      this.drawPillBtn(ctx, 442, 678, 282, 66, '切换壁纸');
+      this.drawPillBtn(ctx, 52, 678, 176, 66, '‹ 이전');
+      this.drawPillBtn(ctx, 246, 678, 176, 66, '다음 ›');
+      this.drawPillBtn(ctx, 442, 678, 282, 66, '배경화면 전환');
       this.pushZone(this.outerHitZones, 'o-prev', 52, 678, 176, 66, w, h, 'photo-prev');
       this.pushZone(this.outerHitZones, 'o-next', 246, 678, 176, 66, w, h, 'photo-next');
       this.pushZone(this.outerHitZones, 'o-wall', 442, 678, 282, 66, w, h, 'cycle-wallpaper');
@@ -526,18 +526,18 @@ export class ScreenRenderer {
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'left';
       ctx.font = '600 28px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText(p.demoCardExpanded ? 'DUO 网页演示卡片 · 已展开' : 'DUO 网页演示卡片 · 点击展开', 72, cardY + 54);
+      ctx.fillText(p.demoCardExpanded ? 'DUO 웹 시연 카드 · 펼쳐짐' : 'DUO 웹 시연 카드 · 탭하여 펼치기', 72, cardY + 54);
       ctx.fillStyle = 'rgba(255,255,255,0.78)';
       ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText('5.4" 外屏与 7.6" 内屏壁纸及相册状态同步', 72, cardY + 94);
+      ctx.fillText('5.4" 외부 화면과 7.6" 내부 화면의 배경화면 및 사진첩 상태 동기화', 72, cardY + 94);
       if (p.demoCardExpanded) {
-        ctx.fillText('· 点按右侧 3D 侧边按钮可息屏 / 唤醒', 72, cardY + 138);
-        ctx.fillText('· 展开超 22° 自动接力至内屏（网页演示策略）', 72, cardY + 176);
+        ctx.fillText('· 오른쪽 3D 사이드 버튼을 누르면 화면 끄기 / 깨우기', 72, cardY + 138);
+        ctx.fillText('· 22° 이상 펼치면 내부 화면으로 자동 이어짐(웹 시연 정책)', 72, cardY + 176);
       }
       this.pushZone(this.outerHitZones, 'o-card', 42, cardY, w - 84, cardH, w, h, 'toggle-card');
 
       // Quick lock pill bottom-left
-      this.drawPillBtn(ctx, 42, h - 116, 172, 56, '锁定演示');
+      this.drawPillBtn(ctx, 42, h - 116, 172, 56, '잠금 시연');
       this.pushZone(this.outerHitZones, 'o-lock', 42, h - 116, 172, 56, w, h, 'lock');
     }
 
@@ -549,7 +549,7 @@ export class ScreenRenderer {
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(255,255,255,0.58)';
     ctx.font = '500 18px "SF Mono", "PingFang SC", sans-serif';
-    ctx.fillText('网页模拟 · Web Simulation', w - 42, h - 54);
+    ctx.fillText('웹 시뮬레이션 · Web Simulation', w - 42, h - 54);
 
     // Physical top-right punch hole camera (always drawn on top!)
     this.drawOuterCameraCutout(ctx, w, h, p.screenMode === 'camera');
@@ -582,7 +582,7 @@ export class ScreenRenderer {
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
       ctx.textAlign = 'center';
       ctx.font = '500 32px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText('12月3日 周四 · 7.6 英寸超视网膜 XDR 纳米纹理屏', w * 0.5, 118);
+      ctx.fillText('12월 3일 목요일 · 7.6형 슈퍼 레티나 XDR 나노 텍스처 화면', w * 0.5, 118);
 
       ctx.save();
       ctx.translate(w * 0.5, 395);
@@ -607,7 +607,7 @@ export class ScreenRenderer {
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.font = '600 28px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText('轻点内屏解锁 · 进入演示桌面', w * 0.5, btnY + 49);
+      ctx.fillText('내부 화면을 가볍게 눌러 잠금 해제 · 시연 데스크톱으로', w * 0.5, btnY + 49);
       this.pushZone(this.innerHitZones, 'inner-unlock', 80, 120, w - 160, h - 200, w, h, 'unlock');
 
       this.drawGlassCircleIcon(ctx, w - 84, h - 230, 34, '☀');
@@ -630,9 +630,9 @@ export class ScreenRenderer {
       drawPhotoArtwork(ctx, 56, 72, 624, 748, photo);
 
       // Photo gallery switcher strip below left pane
-      this.drawPillBtn(ctx, 56, 842, 186, 68, '‹ 上一张');
-      this.drawPillBtn(ctx, 258, 842, 186, 68, '下一张 ›');
-      this.drawPillBtn(ctx, 460, 842, 220, 68, '切换壁纸');
+      this.drawPillBtn(ctx, 56, 842, 186, 68, '‹ 이전');
+      this.drawPillBtn(ctx, 258, 842, 186, 68, '다음 ›');
+      this.drawPillBtn(ctx, 460, 842, 220, 68, '배경화면 전환');
       this.pushZone(this.innerHitZones, 'i-prev', 56, 842, 186, 68, w, h, 'photo-prev');
       this.pushZone(this.innerHitZones, 'i-next', 258, 842, 186, 68, w, h, 'photo-next');
       this.pushZone(this.innerHitZones, 'i-wall', 460, 842, 220, 68, w, h, 'cycle-wallpaper');
@@ -645,12 +645,12 @@ export class ScreenRenderer {
       ctx.textAlign = 'left';
       ctx.fillStyle = '#ffffff';
       ctx.font = '500 24px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText('上海市', 768, 142);
+      ctx.fillText('서울특별시', 768, 142);
       ctx.font = '300 78px -apple-system, "SF Pro Display", sans-serif';
       ctx.fillText('13°', 764, 232);
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.font = '400 22px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText('局部多云 · 最高16°', 768, 294);
+      ctx.fillText('부분적으로 흐림 · 최고 16°', 768, 294);
 
       // Widget 2: DUO Status / Specs Live Card (clickable toggle!)
       const expH = p.demoCardExpanded ? 420 : 248;
@@ -666,20 +666,20 @@ export class ScreenRenderer {
       ctx.fillText('DUO//SIM CARD', 1052, 138);
       ctx.fillStyle = '#ffffff';
       ctx.font = '600 26px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText(p.demoCardExpanded ? '详情卡片已展开' : '点击展开演示卡片', 1052, 178);
+      ctx.fillText(p.demoCardExpanded ? '상세 카드가 펼쳐졌습니다' : '탭하여 시연 카드 펼치기', 1052, 178);
       ctx.fillStyle = 'rgba(255,255,255,0.8)';
       ctx.font = '400 20px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText(`当前折角：${Math.round(p.foldAngleDeg)}°`, 1052, 224);
-      ctx.fillText(`图库进度：${(p.activePhotoIndex % DEMO_PHOTOS.length) + 1} / ${DEMO_PHOTOS.length}`, 1052, 258);
-      ctx.fillText('内屏：7.6" 纳米纹理 OLED', 1052, 292);
+      ctx.fillText(`현재 접힘 각도: ${Math.round(p.foldAngleDeg)}°`, 1052, 224);
+      ctx.fillText(`갤러리 진행: ${(p.activePhotoIndex % DEMO_PHOTOS.length) + 1} / ${DEMO_PHOTOS.length}`, 1052, 258);
+      ctx.fillText('내부 화면: 7.6" 나노 텍스처 OLED', 1052, 292);
       if (p.demoCardExpanded) {
         ctx.fillStyle = 'rgba(255,255,255,0.72)';
-        ctx.fillText('外屏：5.4" 超瓷晶面板 2', 1052, 336);
-        ctx.fillText('双屏壁纸：实时同步', 1052, 372);
-        ctx.fillText('芯片：A20 Pro · 2nm', 1052, 408);
-        ctx.fillText('状态：网页 Canvas 模拟', 1052, 444);
+        ctx.fillText('외부 화면: 5.4" 세라믹 실드 패널 2', 1052, 336);
+        ctx.fillText('듀얼 화면 배경화면: 실시간 동기화', 1052, 372);
+        ctx.fillText('칩: A20 Pro · 2nm', 1052, 408);
+        ctx.fillText('상태: 웹 Canvas 시뮬레이션', 1052, 444);
         ctx.fillStyle = '#8cc4ff';
-        ctx.fillText('轻点卡片可收起 ▲', 1052, 486);
+        ctx.fillText('카드를 가볍게 누르면 접힙니다 ▲', 1052, 486);
       }
       this.pushZone(this.innerHitZones, 'i-card', 1024, 96, 286, expH, w, h, 'toggle-card');
 
@@ -687,7 +687,7 @@ export class ScreenRenderer {
       const thumbY = p.demoCardExpanded ? 548 : 390;
       ctx.fillStyle = 'rgba(255,255,255,0.82)';
       ctx.font = '600 22px -apple-system, "PingFang SC", sans-serif';
-      ctx.fillText('模拟相册缩略图 · 点按切图', 738, thumbY);
+      ctx.fillText('시뮬레이션 사진첩 썸네일 · 탭하여 사진 전환', 738, thumbY);
 
       for (let i = 0; i < DEMO_PHOTOS.length; i++) {
         const tx = 738 + (i % 2) * 286;
@@ -728,8 +728,8 @@ export class ScreenRenderer {
       });
 
       // Bottom-right quick actions
-      this.drawPillBtn(ctx, 738, 842, 220, 68, '相机预览');
-      this.drawPillBtn(ctx, 978, 842, 220, 68, '锁定演示');
+      this.drawPillBtn(ctx, 738, 842, 220, 68, '카메라 미리보기');
+      this.drawPillBtn(ctx, 978, 842, 220, 68, '잠금 시연');
       this.pushZone(this.innerHitZones, 'i-cam', 738, 842, 220, 68, w, h, 'toggle-camera');
       this.pushZone(this.innerHitZones, 'i-lock', 978, 842, 220, 68, w, h, 'lock');
     }
@@ -745,7 +745,7 @@ export class ScreenRenderer {
     ctx.textAlign = 'right';
     ctx.fillStyle = 'rgba(255,255,255,0.62)';
     ctx.font = '500 20px "SF Mono", "PingFang SC", sans-serif';
-    ctx.fillText('网页模拟界面 · Web Simulation (非真实 iOS)', w - 52, h - 38);
+    ctx.fillText('웹 시뮬레이션 인터페이스 · Web Simulation (실제 iOS 아님)', w - 52, h - 38);
 
     // Home indicator
     ctx.fillStyle = 'rgba(255,255,255,0.72)';
@@ -789,7 +789,7 @@ export class ScreenRenderer {
     ctx.fillStyle = '#ffd60a';
     ctx.textAlign = 'center';
     ctx.font = '600 24px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText(isInner ? 'DUO 双屏取景演示 · 48MP' : '外屏自拍预览 · 网页模拟', w * 0.5, 98);
+    ctx.fillText(isInner ? 'DUO 듀얼 화면 촬영 시연 · 48MP' : '외부 화면 셀카 미리보기 · 웹 시뮬레이션', w * 0.5, 98);
 
     // Shutter ring
     ctx.strokeStyle = '#ffffff';
@@ -802,7 +802,7 @@ export class ScreenRenderer {
     ctx.arc(w * 0.5, h - 110, 34, 0, Math.PI * 2);
     ctx.fill();
 
-    this.drawPillBtn(ctx, 44, h - 142, 210, 66, '‹ 返回桌面');
+    this.drawPillBtn(ctx, 44, h - 142, 210, 66, '‹ 데스크톱으로 돌아가기');
   }
 
   private drawOuterCameraCutout(
