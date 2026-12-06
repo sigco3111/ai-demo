@@ -65,7 +65,7 @@ describe("firefighters in the incident scene", () => {
     const rooftop = elements(result.current).find(node => typeof node.type === "function" && node.type.name === "RooftopResponse")!;
     const roofNodes = elements((rooftop.type as (props: unknown) => ReactNode)(rooftop.props));
     expect(roofNodes.filter(node => node.props.name?.startsWith("rooftop-person-"))).toHaveLength(4);
-    expect(roofNodes.filter(node => node.type === Tag).map(node => labelText(node.props.children))).toContain("楼顶受困 · 4 人");
+    expect(roofNodes.filter(node => node.type === Tag).map(node => labelText(node.props.children))).toContain("옥상 고립 · 4명");
   });
 
   it("keeps all firefighters on the ground throughout delivery, boarding, transfer and reset", () => {
@@ -132,9 +132,9 @@ describe("firefighters in the incident scene", () => {
     const observer = member(crew(state), "rescue-observer");
     expect(observer.props.position![1]).toBe(SURFACE_Y);
     expect(observer.props.userData!.action).toBe("radio");
-    expect(observer.props.userData!.duty).toBe("登篮观察联络");
+    expect(observer.props.userData!.duty).toBe("바스켓 탑승 관찰 연락");
     state.approvals.lift = false;
-    expect(member(crew(state), "rescue-observer").props.userData!.duty).toBe("撤回观察联络");
+    expect(member(crew(state), "rescue-observer").props.userData!.duty).toBe("철수 관찰 연락");
     expect(action(crew(state), "rescue-observer")).toBe("radio");
   });
 
@@ -142,17 +142,17 @@ describe("firefighters in the incident scene", () => {
     const { state, cargo } = cargoState(33);
     expect(action(crew(state), "rescue-observer")).toBe("radio");
     cargo.airTime = 35;
-    expect(member(crew(state), "rescue-observer").props.userData!.duty).toBe("楼顶通信联络");
+    expect(member(crew(state), "rescue-observer").props.userData!.duty).toBe("옥상 통신 연락");
     state.metrics.delivered = 4;
     const observer = member(crew(state), "rescue-observer"), position = observer.props.position!;
     expect(position[1]).toBe(SURFACE_Y);
     expect(observer.props.userData!.action).toBe("radio");
-    expect(observer.props.userData!.duty).toBe("物资到达复核");
+    expect(observer.props.userData!.duty).toBe("물자 도착 검토");
     expect(observer.props.rotation![1]).toBeCloseTo(Math.atan2(
       ROOFTOP_CARGO_LANDING[0] - position[0], ROOFTOP_CARGO_LANDING[2] - position[2],
     ), 8);
     cargo.airReturning = true;
-    expect(member(crew(state), "rescue-observer").props.userData!.duty).toBe("回收联络");
+    expect(member(crew(state), "rescue-observer").props.userData!.duty).toBe("회수 연락");
     cargo.airReturning = false;
     cargo.airTime = AIRCRAFT_TIMING.cargo.mission;
     expect(action(crew(state), "rescue-observer")).toBe("standby");
@@ -168,7 +168,7 @@ describe("firefighters in the incident scene", () => {
     expect(action(crew(state), "ground-receiver")).toBe("receive");
     expect(action(crew(state), "ground-support")).toBe("receive");
     cargo.airRescueDelivered = true;
-    expect(member(crew(state), "ground-receiver").props.userData!.duty).toBe("交接完成");
+    expect(member(crew(state), "ground-receiver").props.userData!.duty).toBe("인계 완료");
   });
 
   it("tracks occupied recovery using the existing rescue clock, not a reset airTime", () => {
@@ -176,7 +176,7 @@ describe("firefighters in the incident scene", () => {
     Object.assign(cargo, { airRescuePassenger: true, airRescueRecovery: true, airReturning: true,
       airReturnTime: AIRCRAFT_TIMING.roofRescue.groundLower + 1 - 41, airReturnFrom: 41, airLiftDeployment: 1 });
     expect(action(crew(state), "ground-receiver")).toBe("receive");
-    expect(member(crew(state), "cargo-operator").props.userData!.duty).toBe("回收监护");
+    expect(member(crew(state), "cargo-operator").props.userData!.duty).toBe("회수 감시");
   });
 
   it("freezes gesture inputs on pause, has stable positions and resets without duplicating people", () => {
@@ -224,12 +224,12 @@ describe("firefighters in the incident scene", () => {
   it("keeps ordinary-view crew labels restrained and shows relevant module duties when selected", () => {
     const state = deployedCrewState();
     const labels = (id: string) => crew(state, id).filter(node => node.type === Tag).map(node => labelText(node.props.children));
-    expect(labels("incident")).toEqual(["消防指挥 · 人机协同"]);
-    expect(labels("M01")).toEqual(["供水保障员 · 等待接管"]);
+    expect(labels("incident")).toEqual(["소방 지휘 · 인간-로봇 협동"]);
+    expect(labels("M01")).toEqual(["급수 보장원 · 인계 대기"]);
     const cargoLabels = labels("C01");
     expect(cargoLabels).toHaveLength(3);
-    expect(cargoLabels.some(text => text.startsWith("观察联络员"))).toBe(true);
-    expect(cargoLabels.join(" ")).not.toContain("楼顶消防员");
-    expect(cargoLabels.some(text => text.startsWith("地面接应组"))).toBe(true);
+    expect(cargoLabels.some(text => text.startsWith("관찰 연락원"))).toBe(true);
+    expect(cargoLabels.join(" ")).not.toContain("옥상 소방대원");
+    expect(cargoLabels.some(text => text.startsWith("지상 인계조"))).toBe(true);
   });
 });

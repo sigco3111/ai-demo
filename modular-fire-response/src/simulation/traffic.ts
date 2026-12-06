@@ -72,7 +72,7 @@ function travelHeading(u: UnitState, next: Vec3) {
 }
 
 function wait(u: TrafficUnit, dt: number, reason: string, canYield = true) {
-  u.task = `通行等待：${reason}`;
+  u.task = `통행 대기: ${reason}`;
   u.trafficWait = (u.trafficWait ?? 0) + dt;
   // A queue must not hold an upstream region indefinitely while waiting for another.
   // Yielding changes priority only; every movement still passes swept collision checks.
@@ -111,7 +111,7 @@ export function moveVehicle(s: TrafficState, u: TrafficUnit, dt: number): boolea
   if (Math.abs(turn) > 0.005) {
     const nextHeading = heading + Math.sign(turn) * Math.min(Math.abs(turn), Math.PI * 3 * dt);
     if (reserveApron(s, u, u.position) && sweepClear(u.position, u.position, heading, nextHeading, others) && reserve(s, u, u.position)) { u.heading = nextHeading; progressed(u); }
-    else wait(u, dt, '转向空间不足', sweepClear(u.position, u.position, heading, nextHeading));
+    else wait(u, dt, '방향 전환 공간 부족', sweepClear(u.position, u.position, heading, nextHeading));
     return false;
   }
   u.heading = desired;
@@ -119,16 +119,16 @@ export function moveVehicle(s: TrafficState, u: TrafficUnit, dt: number): boolea
   const next = u.route[0], d = distance(u.position, next);
   const amount = Math.min(d, (u.kind === 'recon' ? 32 : u.kind === 'water' ? 14 : 16) * dt);
   const candidate: Vec3 = [u.position[0] + (next[0] - u.position[0]) * amount / d, SURFACE_Y, u.position[2] + (next[2] - u.position[2]) * amount / d];
-  if (!reserveApron(s, u, candidate)) { wait(u, dt, '站区前车尚未驶离'); return false; }
-  if (conflictingMergeBlocked(u, candidate, others)) { wait(u, dt, '合流车辆先行'); return false; }
+  if (!reserveApron(s, u, candidate)) { wait(u, dt, '관할 구역 앞차가 아직 떠나지 않음'); return false; }
+  if (conflictingMergeBlocked(u, candidate, others)) { wait(u, dt, '합류 차량 먼저 통행'); return false; }
   if (nearRoad(candidate) && others.some(other => moving(other) && nearRoad(other.position) && distance(candidate, other.position) < 7.8)) {
-    wait(u, dt, '保留前车转向空间'); return false;
+    wait(u, dt, '앞차의 방향 전환 공간 유지'); return false;
   }
-  if (!sweepClear(u.position, candidate, desired, desired, others)) { wait(u, dt, '保持安全车距', sweepClear(u.position, candidate, desired, desired)); return false; }
-  if (!reserve(s, u, candidate)) { wait(u, dt, '合流区域已占用'); return false; }
+  if (!sweepClear(u.position, candidate, desired, desired, others)) { wait(u, dt, '안전 차간 거리 유지', sweepClear(u.position, candidate, desired, desired)); return false; }
+  if (!reserve(s, u, candidate)) { wait(u, dt, '합류 구역 점유됨'); return false; }
   progressed(u);
   u.position = candidate; u.travel += amount;
   if (amount >= d - 0.00001) { u.position = [...next]; u.route.shift(); }
-  u.task = u.status === 'returning' ? '沿专用车道撤回' : '沿专用车道行驶';
+  u.task = u.status === 'returning' ? '전용 차선을 따라 철수' : '전용 차선 주행';
   return false;
 }

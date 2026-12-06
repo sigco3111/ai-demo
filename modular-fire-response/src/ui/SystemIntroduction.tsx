@@ -6,44 +6,44 @@ import "./SystemIntroduction.css";
 
 const advantages = [
   {
-    title: "分布式就近部署",
-    description: "将装备分布在多个站点，就近启动首轮响应并按现场需求增援。目标是缩短集结链路、提高区域覆盖，不将演示时间视为实际到场承诺。",
+    title: "분산형 인접 배치",
+    description: "장비를 여러 관할에 분산 배치하고, 가장 가까운 곳에서 첫 대응을 시작하며 현장 수요에 따라 증원합니다. 목표는 집결 경로를 줄이고 권역 커버리지를 높이는 것이며, 시연 시간을 실제 도착 약속으로 보지 않습니다.",
   },
   {
-    title: "小型专用模块",
-    description: "供水、增压、举高喷射、云梯、侦察、运输、机器人和能源各司其职。模块可独立整备与替换，并按任务组合，减少单台大型装备承担全部功能的耦合。",
+    title: "소형 전용 모듈",
+    description: "급수, 증압, 양고 분사, 사다리, 정찰, 수송, 로봇, 에너지가 각자의 역할을 맡습니다. 모듈은 독립적으로 정비·교체할 수 있고 임무별로 조합해, 대형 장비 한 대가 모든 기능을 떠맡는 결합을 줄입니다.",
   },
   {
-    title: "先侦察、再复核",
-    description: "侦察无人机先行观察可见火情、人员与通行条件，为地面力量提供线索。热成像仅提供疑似线索，需人工复核；不具备穿墙透视能力，也不能替代现场搜救判断。",
+    title: "먼저 정찰, 다시 검토",
+    description: "정찰 드론이 먼저 보이는 화세, 인원, 통행 조건을 관찰해 지상 부대에 단서를 제공합니다. 열화상은 의심 단서만 제공하며 사람의 검토가 필요합니다. 벽을 투시할 수 없고 현장 수색 판단을 대신할 수도 없습니다.",
   },
   {
-    title: "按需协同调度",
-    description: "依据规则与预案组织分批出动、作业衔接和增援，让装备围绕同一任务配合。当前为可解释的规则化模拟，不是经过实战验证的 AI 最优调度。",
+    title: "수요 기반 협동 조달",
+    description: "규칙과 예비계획에 따라 분단별 출동, 작업 연계, 증원을 조직해 장비가 같은 임무를 중심으로 협력하게 합니다. 현재는 설명 가능한 규칙 기반 시뮬레이션이며, 실전 검증을 거친 AI 최적 조달이 아닙니다.",
   },
   {
-    title: "移动增压与滚动补水",
-    description: "移动增压车提供现场供水枢纽和缓冲水箱，多台供水运输车轮换补给，连接水源与喷射端。缓冲储量有助于平滑补给间隙，但持续供水仍取决于水源、流量和道路条件。",
+    title: "이동 증압과 순환 급수",
+    description: "이동 증압차가 현장 급수 허브와 완충 수조를 제공하고, 여러 대의 급수 수송차가 교대로 보급하며 수원과 분사 단을 잇습니다. 완충 저장량은 보급 공백을 완화하지만, 지속 급수는 여전히 수원, 유량, 도로 조건에 달려 있습니다.",
   },
   {
-    title: "一条水带的空中协同",
-    description: "研究方案由 2 架承托无人机与 1 架末端喷射无人机共用一条供水软管，分担水带承托与末端指向任务。实际应用仍需验证载荷、反作用力、风场、管路稳定性和失效保护。",
+    title: "호스 하나의 공중 협동",
+    description: "연구안은 지지 드론 2대와 말단 분사 드론 1대가 급수 호스 하나를 공유하며 호스 지지와 말단 조준 임무를 나눕니다. 실제 적용에는 하중, 반작용력, 풍장, 배관 안정성, fail-safe 검증이 더 필요합니다.",
   },
   {
-    title: "屋顶物资与概念吊运",
-    description: "载重无人机向屋顶交付 4 组物资，为受困人员提供先期支持。载人吊运为独立高风险研究概念，必须单独明确授权；示意登篮与地面交接不计入云梯安全转移人数。",
+    title: "옥상 물자와 컨셉트 운반",
+    description: "중량 드론이 옥상에 물자 4세트를 전달해 고립자에게 우선 지원을 제공합니다. 인원 운반은 독립적인 고위험 연구 컨셉트로 반드시 별도의 명시적 승인이 필요하며, 시연상의 바스켓 탑승과 지상 인계는 사다리 안전 이동 인원에 포함하지 않습니다.",
   },
   {
-    title: "机器人进入高风险区域",
-    description: "地面搜索机器人与破拆工具模块承担前探、环境观察和辅助作业，目标是减少人员在高温、浓烟或受限空间中的暴露。适用范围仍受感知、通信、通行能力与耐受条件限制。",
+    title: "로봇의 고위험 구역 진입",
+    description: "지상 수색 로봇과 파괴구조 도구 모듈이 선행 탐색, 환경 관찰, 보조 작업을 맡아 고온, 짙은 연기, 제한 공간에서 인원 노출을 줄이는 것이 목표입니다. 적용 범위는 여전히 센서, 통신, 통행 능력, 내구 조건의 제한을 받습니다.",
   },
   {
-    title: "能源与后勤保障",
-    description: "能源模块为设备提供补能与电池轮换，物资、工具和供水模块配合保障连续作业。独立补给便于按消耗组织轮换，续航能力仍需结合真实负载和任务环境核算。",
+    title: "에너지와 후방 보장",
+    description: "에너지 모듈이 장비에 충전과 배터리 교체를 제공하고, 물자·도구·급수 모듈이 연속 작업을 보장합니다. 독립 보급은 소모에 따른 교체를 조직하기 쉽지만, 항속 능력은 실제 부하와 임무 환경을 반영해 산정해야 합니다.",
   },
   {
-    title: "人工授权与安全闭锁",
-    description: "出动、管路连接、生命信号复核与救援保留人工决策，设备状态、补给和事件集中呈现。故障与低电量触发模拟闭锁或回收；引导演示中的授权事件不代表无人值守救援。",
+    title: "수동 승인과 안전 잠금",
+    description: "출동, 배관 연결, 생명 신호 검토, 구조는 사람의 결정을 유지하고, 장비 상태·보급·이벤트를 한곳에 모아 보여 줍니다. 고장과 배터리 부족은 시뮬레이션 잠금 또는 회수를 유발하며, 안내 시연의 승인 이벤트가 무인 구조를 의미하지는 않습니다.",
   },
 ];
 
@@ -150,14 +150,14 @@ export function SystemIntroduction({
         ref={triggerRef}
         type="button"
         className="system-introduction-trigger"
-        title="系统介绍"
+        title="시스템 소개"
         aria-haspopup="dialog"
         aria-controls={dialogId}
         aria-expanded={open}
         onClick={show}
       >
         <Info size={16} aria-hidden="true" />
-        <span>系统介绍</span>
+        <span>시스템 소개</span>
       </button>
       {open && createPortal(
         <dialog
@@ -174,23 +174,23 @@ export function SystemIntroduction({
         >
           <header className="system-introduction-heading">
             <div>
-              <p>FIRELINK / 联合响应指挥</p>
-              <h2 id={titleId} ref={titleRef} tabIndex={-1}>系统介绍</h2>
+              <p>FIRELINK / 연합 대응 지휘</p>
+              <h2 id={titleId} ref={titleRef} tabIndex={-1}>시스템 소개</h2>
             </div>
             <button
               type="button"
               className="system-introduction-close"
-              aria-label="关闭系统介绍"
-              title="关闭系统介绍"
+              aria-label="시스템 소개 닫기"
+              title="시스템 소개 닫기"
               onClick={dismiss}
             >
               <X size={20} aria-hidden="true" />
             </button>
           </header>
-          <div className="system-introduction-body" role="region" aria-label="系统介绍正文" tabIndex={0}>
+          <div className="system-introduction-body" role="region" aria-label="시스템 소개 본문" tabIndex={0}>
             <p id={summaryId} className="system-introduction-summary">
-              <strong>模块化分布式智能消防系统</strong>将分散部署的专用车组、无人机与地面机器人连接为协同响应网络，
-              围绕侦察、供水、灭火、救援和保障按需组合。其设计目标是让先期响应更灵活、专业力量衔接更清晰，并降低人员风险暴露。
+              <strong>모듈식 분산 스마트 소방 시스템</strong>분산 배치된 전용 차조, 드론, 지상 로봇을 하나의 협동 대응 네트워크로 연결하고,
+              정찰, 급수, 소화, 구조, 보장을 수요에 따라 조합합니다. 설계 목표는 초기 대응을 더 유연하게 하고, 전문 역량의 연계를 더 명확하게 하며, 인원의 위험 노출을 낮추는 것입니다.
             </p>
             <ul className="system-introduction-advantages">
               {advantages.map(advantage => (
@@ -202,10 +202,10 @@ export function SystemIntroduction({
             </ul>
           </div>
           <section className="system-introduction-boundary" aria-labelledby={`${dialogId}-boundary`}>
-            <h3 id={`${dialogId}-boundary`}>演示边界</h3>
+            <h3 id={`${dialogId}-boundary`}>시연 범위</h3>
             <p>
-              本页面为前端概念模拟，非实战指挥系统。时间、流量、载荷和调度均为示意；
-              所述优势是设计目标，不代表已完成工程验证或真实救援验证。空中水带协同与载人吊运需另行开展安全评估、试验与审批。
+              이 페이지는 프런트엔드 컨셉트 시뮬레이션으로, 실전 지휘 시스템이 아닙니다. 시간, 유량, 하중, 조달은 모두 예시이며,
+              언급된 장점은 설계 목표일 뿐 공학적 검증이나 실제 구조 검증을 마쳤다는 뜻이 아닙니다. 공중 호스 협동과 인원 운반은 별도의 안전 평가, 시험, 승인이 필요합니다.
             </p>
           </section>
         </dialog>,

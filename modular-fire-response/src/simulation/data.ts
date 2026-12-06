@@ -2,13 +2,13 @@ import type { UnitKind, UnitState, UnitStatus, Vec3 } from '../types';
 import { STAGING, STATION_LAYOUT, WATER_SOURCES } from '../spatial/layout';
 import { crewForCarrier } from '../spatial/crew';
 
-export const PHASES = ['警情触发', '并行出动', '现场展开', '协同处置', '循环保障', '救援收束'];
+export const PHASES = ['경보 발생', '동시 출동', '현장 전개', '협동 대응', '순환 보장', '구조 마무리'];
 export const KIND_LABELS: Record<UnitKind, string> = {
-  water: '供水模块', booster: '移动增压', boom: '举高喷射', power: '能源保障', dog: '机器犬', tools: '破拆工具',
-  'fire-drone': '灭火无人机', recon: '侦察无人机', cargo: '载重无人机', ladder: '云梯救援',
+  water: '급수 모듈', booster: '이동 증압', boom: '양고 분사', power: '에너지 보장', dog: '로봇견', tools: '파괴구조 도구',
+  'fire-drone': '소화 드론', recon: '정찰 드론', cargo: '중량 드론', ladder: '사다리 구조',
 };
 export const STATUS_LABELS: Record<UnitStatus, string> = {
-  standby: '待命', enroute: '赴场', deploying: '展开', working: '作业', refilling: '补给', returning: '返程', fault: '受限', recalled: '已撤回',
+  standby: '대기', enroute: '현장 이동', deploying: '전개', working: '작업', refilling: '보급', returning: '복귀', fault: '제한됨', recalled: '철수 완료',
 };
 export const STATIONS = STATION_LAYOUT;
 export const WATER_POINTS: Vec3[] = WATER_SOURCES.map(source => source.bay);
@@ -27,7 +27,7 @@ export function createUnits(): UnitState[] {
     const home: Vec3 = [...layout.homes[localIndex]];
     return { id, name: `${KIND_LABELS[kind]} ${id}`, kind, station, position: [...home], home, heading: layout.homeHeading,
       destination: stagingFor(id), battery: 100, water: kind === 'water' ? 900 : 0,
-      capacity: kind === 'water' ? 900 : 0, status: 'standby', task: '等待调度', route: [], travel: 0, deployment: 0,
+      capacity: kind === 'water' ? 900 : 0, status: 'standby', task: '조달 대기', route: [], travel: 0, deployment: 0,
       ...(crewForCarrier(id).length ? { crewProgress: 0, crewReturning: false } : {}),
       ...(kind === 'fire-drone' || kind === 'cargo' ? { airTime: 0, airReturning: false, airReturnFrom: 0, airReturnTime: 0 } : {}),
       ...(kind === 'cargo' ? { airLiftDeployment: 0 } : {}) };

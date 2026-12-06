@@ -221,7 +221,7 @@ describe('response simulation', () => {
   it('does not label a confirmed signal as awaiting confirmation', () => {
     const s = run(createInitialState(), 70);
     expect(s.life.confirmed).toBe(true);
-    expect(s.life.source).not.toContain('待人工复核');
+    expect(s.life.source).not.toContain('수동 검토 대기');
   });
   it('dispatches a preset first response then requests high-rise support after detection', () => {
     let s = run(createInitialState(), 2);

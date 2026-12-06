@@ -11,9 +11,9 @@ export function ForceSummary({ units }: Pick<SimulationState, "units">) {
   return (
     <section className="force-summary command-section" aria-labelledby="force-summary-title">
       <h3 className="command-section-title" id="force-summary-title">
-        <Truck size={14} aria-hidden="true" />支援力量
+        <Truck size={14} aria-hidden="true" />지원 전력
       </h3>
-      <span className="force-count-label">车组现场 / 总量</span>
+      <span className="force-count-label">차조 현장 / 총량</span>
       <dl className="force-grid">
         {EQUIPMENT_KIND_ORDER.map(kind => {
           const matching = units.filter(unit => unit.kind === kind);
@@ -22,7 +22,7 @@ export function ForceSummary({ units }: Pick<SimulationState, "units">) {
           return (
             <div className="force-row" key={kind}>
               <dt><UnitIcon kind={kind} size={13} />{KIND_LABELS[kind]}</dt>
-              <dd aria-label={`${KIND_LABELS[kind]}现场 ${ready} / ${matching.length}`}>
+              <dd aria-label={`${KIND_LABELS[kind]} 현장 ${ready} / ${matching.length}`}>
                 <strong>{ready}</strong><span> / {matching.length}</span>
               </dd>
             </div>
@@ -39,7 +39,7 @@ export function SupplyGauge({ buffer, capacity }: Pick<WaterState, "buffer" | "c
     <div
       className="reserve-gauge"
       role="meter"
-      aria-label="缓冲储量"
+      aria-label="완충 저장량"
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
@@ -74,7 +74,7 @@ export function TaskMap({
   return (
     <section className="task-map command-section" aria-labelledby="task-map-title">
       <h3 className="command-section-title" id="task-map-title">
-        <MapPin size={14} aria-hidden="true" />任务区域
+        <MapPin size={14} aria-hidden="true" />임무 구역
       </h3>
       <div className="task-map-surface">
         <div className="task-map-geography" aria-hidden="true">
@@ -116,7 +116,7 @@ export function TaskMap({
           <button
             key={station.id}
             className="task-map-marker station"
-            aria-label={`查看${station.name}`}
+            aria-label={`${station.name} 보기`}
             title={station.name}
             aria-pressed={selectedId === station.id}
             style={mapPosition(station.position)}
@@ -127,9 +127,9 @@ export function TaskMap({
         ))}
         <button
           className={`task-map-marker incident ${state.complete ? "complete" : ""}`}
-          aria-label="查看滨河 01 号楼火情"
+          aria-label="빈허 01호 건물 화세 보기"
           aria-pressed={selectedId === "incident"}
-          title="滨河 01 号楼"
+          title="빈허 01호 건물"
           style={mapPosition(TOWER_POSITION)}
           onClick={() => select("incident")}
         >

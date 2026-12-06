@@ -72,16 +72,16 @@ function mountStateful(initialState = createInitialState()) {
 }
 
 function openIntroduction() {
-  const trigger = screen.getByRole("button", { name: "系统介绍" });
+  const trigger = screen.getByRole("button", { name: "시스템 소개" });
   trigger.focus();
   fireEvent.click(trigger);
-  return { trigger, dialog: screen.getByRole("dialog", { name: "系统介绍" }) as HTMLDialogElement };
+  return { trigger, dialog: screen.getByRole("dialog", { name: "시스템 소개" }) as HTMLDialogElement };
 }
 
 describe("system introduction", () => {
   it("provides an explicitly named header command without opening by default", () => {
     mount();
-    const button = screen.queryByRole("button", { name: "系统介绍" });
+    const button = screen.queryByRole("button", { name: "시스템 소개" });
     expect(button).not.toBeNull();
     expect(button!.getAttribute("aria-haspopup")).toBe("dialog");
     expect(button!.getAttribute("aria-expanded")).toBe("false");
@@ -101,27 +101,27 @@ describe("system introduction", () => {
     const content = within(dialog);
     expect(content.getByText(/FIRELINK/)).toBeTruthy();
     for (const heading of [
-      "分布式就近部署", "小型专用模块", "先侦察、再复核", "按需协同调度",
-      "移动增压与滚动补水", "一条水带的空中协同", "屋顶物资与概念吊运",
-      "机器人进入高风险区域", "能源与后勤保障", "人工授权与安全闭锁", "演示边界",
+      "분산형 인접 배치", "소형 전용 모듈", "먼저 정찰, 다시 검토", "수요 기반 협동 조달",
+      "이동 증압과 순환 급수", "호스 하나의 공중 협동", "옥상 물자와 컨셉트 운반",
+      "로봇의 고위험 구역 진입", "에너지와 후방 보장", "수동 승인과 안전 잠금", "시연 범위",
     ]) expect(content.getByRole("heading", { name: heading })).toBeTruthy();
-    expect(dialog.textContent).toContain("热成像仅提供疑似线索，需人工复核");
-    expect(dialog.textContent).toContain("规则与预案");
-    expect(dialog.textContent).toContain("2 架承托无人机与 1 架末端喷射无人机");
-    expect(dialog.textContent).toContain("共用一条供水软管");
-    expect(dialog.textContent).toContain("4 组物资");
-    expect(dialog.textContent).toContain("单独明确授权");
-    expect(dialog.textContent).toContain("非实战指挥系统");
-    expect(dialog.textContent).toContain("不代表已完成工程验证或真实救援验证");
+    expect(dialog.textContent).toContain("열화상은 의심 단서만 제공하며 사람의 검토가 필요합니다");
+    expect(dialog.textContent).toContain("규칙과 예비계획");
+    expect(dialog.textContent).toContain("지지 드론 2대와 말단 분사 드론 1대가");
+    expect(dialog.textContent).toContain("급수 호스 하나를 공유");
+    expect(dialog.textContent).toContain("물자 4세트");
+    expect(dialog.textContent).toContain("별도의 명시적 승인");
+    expect(dialog.textContent).toContain("실전 지휘 시스템이 아닙니다");
+    expect(dialog.textContent).toContain("공학적 검증이나 실제 구조 검증을 마쳤다는 뜻이 아닙니다");
   });
 
   it("starts at the title and contains forward and reverse keyboard focus", async () => {
     mount();
     const user = userEvent.setup();
     const { dialog } = openIntroduction();
-    const title = within(dialog).getByRole("heading", { name: "系统介绍" });
-    const closeButton = within(dialog).getByRole("button", { name: "关闭系统介绍" });
-    const body = within(dialog).getByRole("region", { name: "系统介绍正文" });
+    const title = within(dialog).getByRole("heading", { name: "시스템 소개" });
+    const closeButton = within(dialog).getByRole("button", { name: "시스템 소개 닫기" });
+    const body = within(dialog).getByRole("region", { name: "시스템 소개 본문" });
     expect(document.activeElement).toBe(title);
     await user.tab();
     expect(document.activeElement).toBe(closeButton);
@@ -149,7 +149,7 @@ describe("system introduction", () => {
   it("dismisses with its close button and restores focus", () => {
     mount();
     const { trigger, dialog } = openIntroduction();
-    fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(trigger);
     expect(close).toHaveBeenCalledTimes(1);
@@ -161,7 +161,7 @@ describe("system introduction", () => {
     vi.spyOn(dialog, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 100, 600, 500));
     fireEvent.click(dialog, { clientX: 150, clientY: 150 });
     expect(screen.getByRole("dialog")).toBe(dialog);
-    fireEvent.click(within(dialog).getByRole("heading", { name: "分布式就近部署" }));
+    fireEvent.click(within(dialog).getByRole("heading", { name: "분산형 인접 배치" }));
     expect(screen.getByRole("dialog")).toBe(dialog);
     fireEvent.click(dialog, { clientX: 24, clientY: 24 });
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -193,7 +193,7 @@ describe("system introduction", () => {
 describe("introduction playback ownership", () => {
   it("resumes after an already queued simulation tick commits with the pause", () => {
     const mounted = mountStateful();
-    const trigger = screen.getByRole("button", { name: "系统介绍" });
+    const trigger = screen.getByRole("button", { name: "시스템 소개" });
     act(() => {
       mounted.update(state => advance(state, 0.1));
       fireEvent.click(trigger);
@@ -201,7 +201,7 @@ describe("introduction playback ownership", () => {
     expect(mounted.state.time).toBeCloseTo(0.1);
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).toHaveBeenCalledExactlyOnceWith({ type: "toggle-play" });
-    fireEvent.click(screen.getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(screen.getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.time).toBeCloseTo(0.1);
     expect(mounted.state.playing).toBe(true);
     expect(mounted.command).toHaveBeenCalledTimes(2);
@@ -209,13 +209,13 @@ describe("introduction playback ownership", () => {
 
   it("does not resume a zero-time replacement after pausing a queued tick", () => {
     const mounted = mountStateful();
-    const trigger = screen.getByRole("button", { name: "系统介绍" });
+    const trigger = screen.getByRole("button", { name: "시스템 소개" });
     act(() => {
       mounted.update(state => advance(state, 0.1));
       fireEvent.click(trigger);
     });
     act(() => mounted.update({ ...createInitialState(), playing: false }));
-    fireEvent.click(screen.getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(screen.getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.time).toBe(0);
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).toHaveBeenCalledTimes(1);
@@ -223,12 +223,12 @@ describe("introduction playback ownership", () => {
 
   it("does not take ownership of a reset queued before the pause", () => {
     const mounted = mountStateful({ ...createInitialState(), time: 12 });
-    const trigger = screen.getByRole("button", { name: "系统介绍" });
+    const trigger = screen.getByRole("button", { name: "시스템 소개" });
     act(() => {
       mounted.update(() => createInitialState());
       fireEvent.click(trigger);
     });
-    fireEvent.click(screen.getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(screen.getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.time).toBe(0);
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).toHaveBeenCalledTimes(1);
@@ -236,13 +236,13 @@ describe("introduction playback ownership", () => {
 
   it("does not resume when a queued tick completes the simulation", () => {
     const mounted = mountStateful({ ...createInitialState(), time: 179.95 });
-    const trigger = screen.getByRole("button", { name: "系统介绍" });
+    const trigger = screen.getByRole("button", { name: "시스템 소개" });
     act(() => {
       mounted.update(state => advance(state, 0.1));
       fireEvent.click(trigger);
     });
     expect(mounted.state.complete).toBe(true);
-    fireEvent.click(screen.getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(screen.getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).toHaveBeenCalledTimes(1);
   });
@@ -253,7 +253,7 @@ describe("introduction playback ownership", () => {
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).toHaveBeenCalledExactlyOnceWith({ type: "toggle-play" });
     expect(advance(mounted.state, 5)).toBe(mounted.state);
-    fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.playing).toBe(true);
     expect(mounted.command).toHaveBeenCalledTimes(2);
   });
@@ -264,7 +264,7 @@ describe("introduction playback ownership", () => {
     state.complete = complete;
     const mounted = mount(state);
     const { dialog } = openIntroduction();
-    fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).not.toHaveBeenCalled();
   });
@@ -273,7 +273,7 @@ describe("introduction playback ownership", () => {
     const mounted = mount();
     const { dialog } = openIntroduction();
     mounted.replace({ ...mounted.state, time: 180, playing: false, complete: true });
-    fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).toHaveBeenCalledTimes(1);
   });
@@ -282,7 +282,7 @@ describe("introduction playback ownership", () => {
     const mounted = mount();
     const { dialog } = openIntroduction();
     mounted.replace({ ...createInitialState(), playing: false });
-    fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.playing).toBe(false);
     expect(mounted.command).toHaveBeenCalledTimes(1);
   });
@@ -291,7 +291,7 @@ describe("introduction playback ownership", () => {
     const mounted = mount();
     const { dialog } = openIntroduction();
     mounted.replace(applyCommand(mounted.state, { type: "speed", value: 2 }));
-    fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.playing).toBe(false);
     expect(mounted.state.speed).toBe(2);
     expect(mounted.command).toHaveBeenCalledTimes(1);
@@ -301,7 +301,7 @@ describe("introduction playback ownership", () => {
     const mounted = mount();
     const { dialog } = openIntroduction();
     mounted.replace(applyCommand(mounted.state, { type: "toggle-play" }));
-    fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+    fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
     expect(mounted.state.playing).toBe(true);
     expect(mounted.command).toHaveBeenCalledTimes(1);
   });
@@ -311,7 +311,7 @@ describe("introduction playback ownership", () => {
     for (let cycle = 0; cycle < 2; cycle += 1) {
       const { dialog } = openIntroduction();
       expect(mounted.state.playing).toBe(false);
-      fireEvent.click(within(dialog).getByRole("button", { name: "关闭系统介绍" }));
+      fireEvent.click(within(dialog).getByRole("button", { name: "시스템 소개 닫기" }));
       expect(mounted.state.playing).toBe(true);
     }
     expect(mounted.command).toHaveBeenCalledTimes(4);

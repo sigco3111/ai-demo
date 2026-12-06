@@ -26,13 +26,13 @@ export const STATION_LAYOUT: {
   id: string; name: string; position: Vec3; rotation: number;
   homeHeading: number; homes: Vec3[]; driveway: Vec3[]; entry: Vec3;
 }[] = [
-  { id:'NORTH', name:'北部消防站', position:[-49,0,-46], rotation:0, homeHeading:-Math.PI/2,
+  { id:'NORTH', name:'북부 소방서', position:[-49,0,-46], rotation:0, homeHeading:-Math.PI/2,
     homes:[-55.75,-51.25,-46.75,-42.25].map(x=>[x,SURFACE_Y,-42.3] as Vec3),
     driveway:[[-45,SURFACE_Y,-34.3],[-45,SURFACE_Y,-30]], entry:[-45,SURFACE_Y,-30] },
-  { id:'WEST', name:'西部模块站', position:[-64,0,23], rotation:Math.PI/2, homeHeading:0,
+  { id:'WEST', name:'서부 모듈 기지', position:[-64,0,23], rotation:Math.PI/2, homeHeading:0,
     homes:[28,23,18,13].map(z=>[-60.3,SURFACE_Y,z] as Vec3),
     driveway:[[-52.3,SURFACE_Y,20],[-45,SURFACE_Y,20]], entry:[-45,SURFACE_Y,20] },
-  { id:'EAST', name:'东部增援站', position:[49,0,-46], rotation:0, homeHeading:-Math.PI/2,
+  { id:'EAST', name:'동부 증원 기지', position:[49,0,-46], rotation:0, homeHeading:-Math.PI/2,
     homes:[42.25,46.75,51.25,55.75].map(x=>[x,SURFACE_Y,-42.3] as Vec3),
     driveway:[[50,SURFACE_Y,-34.3],[50,SURFACE_Y,-30]], entry:[50,SURFACE_Y,-30] },
 ];
