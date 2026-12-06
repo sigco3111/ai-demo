@@ -3348,7 +3348,7 @@ const communityQrData = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
       <dialog class="community-dialog" id="community-dialog" aria-labelledby="community-heading" aria-describedby="community-intro" aria-modal="true">
         <button class="close-dialog" data-action="close-community" type="button" aria-label="공식 계정 창 닫기">×</button>
         <p class="community-eyebrow">FENGHUA AI LAB / WECHAT</p>
-        <h2 id="community-heading">风花AI实验室</h2>
+        <h2 id="community-heading">펑화 AI 연구소 <span lang="zh-CN">风花AI实验室</span></h2>
         <p class="community-intro" id="community-intro">위챗 공식 계정 「风花AI实验室」을 팔로우하고 AI 창작, 실용 도구, 재미있는 실험을 함께 즐겨 보세요. 프로젝트 업데이트와 제작 이야기를 받아 볼 수 있습니다.</p>
         <img class="community-qrcode" width="258" height="258" alt="风花AI实验室 위챗 공식 계정 QR 코드">
         <p class="community-hint">위챗으로 QR을 스캔하거나, QR을 저장한 뒤 위챗에서 인식하세요.</p>
@@ -3433,7 +3433,7 @@ const communityQrData = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
     });
     const cleanupPageviews = Pageviews.startPageviews({window, document, onCount: (count, stats) => {
       const views = shadow.querySelector('.pageviews');
-      shadow.querySelector('.pageview-count').textContent = count.toLocaleString('zh-CN');
+      shadow.querySelector('.pageview-count').textContent = count.toLocaleString('ko-KR');
       views.setAttribute('aria-label', '이 페이지 방문 ' + count + '회; busuanzi가 IP와 페이지 주소를 수신합니다');
       views.hidden = false;
       if (stats) {
