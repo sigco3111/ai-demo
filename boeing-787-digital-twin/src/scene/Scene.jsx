@@ -9,10 +9,10 @@ import { createRunway, sampleFlight } from './flight';
 import { createAirflow } from './airflow';
 
 const ANNOTATIONS = [
-  { id: 'nose', number: '01', label: '机首与驾驶舱', offset: [-55, -72] },
-  { id: 'tail', number: '07', label: '垂直安定面', offset: [44, -45] },
-  { id: 'engine-right', number: '06', label: 'GEnx-1B 发动机', offset: [-45, 73] },
-  { id: 'wing-right', number: '04', label: '复合材料机翼', offset: [45, 50] },
+  { id: 'nose', number: '01', label: '기수와 조종석', offset: [-55, -72] },
+  { id: 'tail', number: '07', label: '수직 안정판', offset: [44, -45] },
+  { id: 'engine-right', number: '06', label: 'GEnx-1B 엔진', offset: [-45, 73] },
+  { id: 'wing-right', number: '04', label: '복합재 날개', offset: [45, 50] },
 ];
 
 export const Scene = forwardRef(function Scene(
@@ -50,7 +50,7 @@ export const Scene = forwardRef(function Scene(
         powerPreference: 'high-performance',
       });
     } catch {
-      setError('3D 渲染不可用，请启用浏览器硬件加速后重试。');
+      setError('3D 렌더링을 사용할 수 없습니다. 브라우저 하드웨어 가속을 켠 뒤 다시 시도하세요.');
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
@@ -60,7 +60,7 @@ export const Scene = forwardRef(function Scene(
     renderer.toneMappingExposure = 1.35;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.domElement.setAttribute('aria-label', '波音 787-9 三维交互模型');
+    renderer.domElement.setAttribute('aria-label', '보잉 787-9 3D 인터랙티브 모델');
     renderer.domElement.dataset.testid = 'aircraft-canvas';
     mount.prepend(renderer.domElement);
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -275,7 +275,7 @@ export const Scene = forwardRef(function Scene(
     renderer.domElement.addEventListener('pointercancel', leave);
     const contextLost = (event) => {
       event.preventDefault();
-      setError('图形设备连接中断，请刷新页面恢复模型。');
+      setError('그래픽 장치 연결이 끊겼습니다. 페이지를 새로고침해 모델을 복구하세요.');
     };
     renderer.domElement.addEventListener('webglcontextlost', contextLost);
     const projected = new THREE.Vector3();
@@ -581,7 +581,7 @@ export const Scene = forwardRef(function Scene(
       {error && (
         <div className="scene-error" role="alert">
           {error}
-          <button onClick={() => window.location.reload()}>重新加载</button>
+          <button onClick={() => window.location.reload()}>다시 로드</button>
         </div>
       )}
     </div>

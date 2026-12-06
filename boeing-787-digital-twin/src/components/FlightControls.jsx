@@ -27,18 +27,18 @@ export function FlightControls({ flight, setFlight }) {
   const stages =
     flight?.kind === 'landing'
       ? [
-          ['进近', 0],
-          ['放轮', 0.15],
-          ['拉平', 0.5],
-          ['接地', 0.62],
-          ['减速', 0.75],
+          ['접근', 0],
+          ['바퀴 내리기', 0.15],
+          ['플레어', 0.5],
+          ['착지', 0.62],
+          ['감속', 0.75],
         ]
       : [
-          ['滑跑', 0],
-          ['抬轮', 0.25],
-          ['离地', 0.38],
-          ['收轮', 0.52],
-          ['爬升', 0.72],
+          ['활주', 0],
+          ['로테이션', 0.25],
+          ['이륙', 0.38],
+          ['바퀴 접기', 0.52],
+          ['상승', 0.72],
         ];
   const stageIndex = stages.findLastIndex(([, start]) => (flight?.progress ?? 0) >= start);
   return (
@@ -56,7 +56,7 @@ export function FlightControls({ flight, setFlight }) {
           }
         >
           <PlaneTakeoff size={16} />
-          起飞
+          이륙
         </button>
         <button
           className={flight?.kind === 'landing' ? 'active' : ''}
@@ -70,13 +70,13 @@ export function FlightControls({ flight, setFlight }) {
           }
         >
           <PlaneLanding size={16} />
-          降落
+          착륙
         </button>
         {flight && (
           <button
             className={`airflow-toggle ${flight.airflow !== false ? 'active' : ''}`}
-            title="气流效果"
-            aria-label="气流效果"
+            title="기류 효과"
+            aria-label="기류 효과"
             aria-pressed={flight.airflow !== false}
             onClick={() => setFlight({ ...flight, airflow: flight.airflow === false })}
           >
@@ -84,17 +84,17 @@ export function FlightControls({ flight, setFlight }) {
           </button>
         )}
         {flight && (
-          <button title="返回结构视图" aria-label="返回结构视图" onClick={() => setFlight(null)}>
+          <button title="구조 뷰로 돌아가기" aria-label="구조 뷰로 돌아가기" onClick={() => setFlight(null)}>
             <Undo2 size={16} />
           </button>
         )}
         <span>
           {flight
             ? flight.progress >= 1
-              ? '序列完成'
+              ? '시퀀스 완료'
               : flight.paused
-                ? '已暂停'
-                : '演示中'
+                ? '일시 정지됨'
+                : '시연 중'
             : 'FLIGHT SEQUENCE'}
         </span>
       </div>
@@ -102,11 +102,11 @@ export function FlightControls({ flight, setFlight }) {
         <>
           <div className="flight-telemetry">
             <div>
-              <small>速度 / KT</small>
+              <small>속도 / KT</small>
               <strong>{Math.round(sample.speed).toString().padStart(3, '0')}</strong>
             </div>
             <div>
-              <small>离地高度 / M</small>
+              <small>지상 고도 / M</small>
               <strong>
                 {Math.round(sample.altitude * 2)
                   .toString()
@@ -114,20 +114,20 @@ export function FlightControls({ flight, setFlight }) {
               </strong>
             </div>
             <div>
-              <small>俯仰 / DEG</small>
+              <small>피치 / DEG</small>
               <strong>
                 {((sample.pitch * 180) / Math.PI).toFixed(1)}
                 <em>°</em>
               </strong>
             </div>
             <div className="flight-gear">
-              <small>起落架</small>
+              <small>착륙장치</small>
               <strong>
-                {sample.gear > 0.99 ? '已放下' : sample.gear < 0.01 ? '已收起' : '收放中'}
+                {sample.gear > 0.99 ? '내려짐' : sample.gear < 0.01 ? '접힘' : '작동 중'}
               </strong>
             </div>
           </div>
-          <div className="flight-stages" aria-label="飞行阶段">
+          <div className="flight-stages" aria-label="비행 단계">
             {stages.map(([label, start], index) => (
               <button
                 key={label}
@@ -142,8 +142,8 @@ export function FlightControls({ flight, setFlight }) {
           </div>
           <div className="flight-transport">
             <button
-              aria-label={flight.paused || flight.progress >= 1 ? '播放飞行动画' : '暂停飞行动画'}
-              title={flight.paused ? '播放' : '暂停'}
+              aria-label={flight.paused || flight.progress >= 1 ? '비행 애니메이션 재생' : '비행 애니메이션 일시 정지'}
+              title={flight.paused ? '재생' : '일시 정지'}
               onClick={() =>
                 setFlight({
                   ...flight,
@@ -155,7 +155,7 @@ export function FlightControls({ flight, setFlight }) {
               {flight.paused || flight.progress >= 1 ? <Play size={16} /> : <Pause size={16} />}
             </button>
             <input
-              aria-label="飞行进度"
+              aria-label="비행 진행"
               type="range"
               min="0"
               max="1000"
@@ -171,8 +171,8 @@ export function FlightControls({ flight, setFlight }) {
               / {FLIGHT_DURATION}s
             </time>
             <button
-              aria-label="重播飞行动画"
-              title="重播"
+              aria-label="비행 애니메이션 다시 재생"
+              title="다시 재생"
               onClick={() => setFlight({ ...flight, progress: 0, paused: false })}
             >
               <RotateCcw size={16} />
@@ -180,7 +180,7 @@ export function FlightControls({ flight, setFlight }) {
           </div>
           <div className="flight-footnote">
             <span>{sample.phase}</span>
-            <span>气流与参数为概念示意 · 非 CFD</span>
+            <span>기류와 수치는 개념 시연용 · CFD 아님</span>
           </div>
         </>
       )}

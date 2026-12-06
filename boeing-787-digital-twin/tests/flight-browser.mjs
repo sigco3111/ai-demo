@@ -10,18 +10,18 @@ try {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
-  await page.getByText('三维场景已就绪').waitFor();
+  await page.getByText('3D 장면 준비 완료').waitFor();
   const canvas = page.getByTestId('aircraft-canvas');
   for (const width of [1920, 390]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 1080 });
     for (const [label, kind] of [
-      ['起飞', 'takeoff'],
-      ['降落', 'landing'],
+      ['이륙', 'takeoff'],
+      ['착륙', 'landing'],
     ]) {
       await page.getByRole('button', { name: label, exact: true }).click();
       await page.waitForTimeout(600);
       assert.equal(await canvas.getAttribute('data-flight'), kind);
-      await page.getByRole('button', { name: '暂停飞行动画' }).click();
+      await page.getByRole('button', { name: '비행 애니메이션 일시 정지' }).click();
       await page.waitForTimeout(100);
       const paused = await canvas.getAttribute('data-flight-progress');
       await page.waitForTimeout(250);
@@ -38,10 +38,10 @@ try {
       const rotated = await canvas.evaluate((e) => e.toDataURL());
       assert.notEqual(rotated, before, 'paused flight supports orbit');
       assert.equal(await canvas.getAttribute('data-flight'), kind);
-      await page.getByRole('button', { name: '放大', exact: true }).click();
+      await page.getByRole('button', { name: '확대', exact: true }).click();
       await page.waitForTimeout(250);
       assert.notEqual(await canvas.evaluate((e) => e.toDataURL()), rotated, 'flight supports zoom');
-      await page.getByRole('button', { name: '重置视图', exact: true }).click();
+      await page.getByRole('button', { name: '뷰 초기화', exact: true }).click();
       await page.waitForTimeout(250);
       assert.equal(
         await canvas.getAttribute('data-flight-progress'),
@@ -49,7 +49,7 @@ try {
         'camera reset preserves timeline',
       );
       for (const progress of [450, 650, 1000]) {
-        await page.getByRole('slider', { name: '飞行进度' }).fill(String(progress));
+        await page.getByRole('slider', { name: '비행 진행' }).fill(String(progress));
         await page.waitForTimeout(150);
         assert.equal(
           await canvas.getAttribute('data-flight-progress'),
@@ -64,11 +64,11 @@ try {
         }
         assert.ok(bright / (png.width * png.height) > 0.005);
         if (progress === 650) {
-          await page.getByRole('button', { name: '气流效果', exact: true }).click();
+          await page.getByRole('button', { name: '기류 효과', exact: true }).click();
           await page.waitForTimeout(150);
           assert.equal(
             await page
-              .getByRole('button', { name: '气流效果', exact: true })
+              .getByRole('button', { name: '기류 효과', exact: true })
               .getAttribute('aria-pressed'),
             'false',
           );
@@ -76,7 +76,7 @@ try {
             (await canvas.evaluate((e) => e.toDataURL())) !== data,
             'airflow toggle changes visible pixels',
           );
-          await page.getByRole('button', { name: '气流效果', exact: true }).click();
+          await page.getByRole('button', { name: '기류 효과', exact: true }).click();
           await page.mouse.move(0, 0);
           await page.waitForTimeout(150);
         }
@@ -90,17 +90,17 @@ try {
         await canvas.getAttribute('data-flight-progress'),
         kind === 'takeoff' ? '0.380' : '0.500',
       );
-      await page.getByRole('button', { name: '重播飞行动画' }).click();
+      await page.getByRole('button', { name: '비행 애니메이션 다시 재생' }).click();
       await page.waitForTimeout(250);
       assert.ok(Number(await canvas.getAttribute('data-flight-progress')) < 0.1);
-      await page.getByRole('slider', { name: '飞行进度' }).fill('990');
-      await page.getByRole('button', { name: '播放飞行动画' }).click();
+      await page.getByRole('slider', { name: '비행 진행' }).fill('990');
+      await page.getByRole('button', { name: '비행 애니메이션 재생' }).click();
       await page.waitForTimeout(800);
       assert.equal(await canvas.getAttribute('data-flight-progress'), '1.000');
-      await page.getByRole('button', { name: '返回结构视图' }).click();
+      await page.getByRole('button', { name: '구조 뷰로 돌아가기' }).click();
       await page.waitForTimeout(150);
       assert.equal(await canvas.getAttribute('data-flight'), '');
-      assert.ok(await page.getByRole('button', { name: '爆炸视图', exact: true }).isVisible());
+      assert.ok(await page.getByRole('button', { name: '분해 뷰', exact: true }).isVisible());
       assert.equal(
         await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
         false,
@@ -110,10 +110,10 @@ try {
   assert.deepEqual(errors, []);
   for (const width of [1920, 1366, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.getByRole('button', { name: '降落', exact: true }).click();
+    await page.getByRole('button', { name: '착륙', exact: true }).click();
     const heights = [];
     for (const value of ['100', '500', '800', '999', '1000']) {
-      await page.getByRole('slider', { name: '飞行进度' }).fill(value);
+      await page.getByRole('slider', { name: '비행 진행' }).fill(value);
       heights.push((await page.locator('.flight-controls').boundingBox()).height);
     }
     assert.ok(

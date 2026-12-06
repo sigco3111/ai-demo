@@ -24,7 +24,7 @@ const tooltipStyle = {
 export function StrainChart({ range = '30' }) {
   const data = range === '15' ? strainData.slice(-15) : strainData;
   return (
-    <div className="strain-chart" role="img" aria-label="左右机翼应变趋势，单位微应变，演示数据">
+    <div className="strain-chart" role="img" aria-label="좌우 날개 스트레인 추이, 단위 마이크로스트레인, 시연 데이터">
       <ResponsiveContainer width="100%" height="100%" minWidth={0}>
         <AreaChart data={data} margin={{ top: 10, right: 8, bottom: 0, left: -28 }}>
           <defs>
@@ -50,7 +50,7 @@ export function StrainChart({ range = '30' }) {
           />
           <Tooltip
             contentStyle={tooltipStyle}
-            formatter={(value, name) => [`${value} με`, name === 'left' ? '左翼' : '右翼']}
+            formatter={(value, name) => [`${value} με`, name === 'left' ? '왼쪽 날개' : '오른쪽 날개']}
           />
           <Area
             type="monotone"
@@ -84,7 +84,7 @@ export function MaterialChart() {
       <div
         className="material-donut"
         role="img"
-        aria-label="材料重量占比：复合材料50%，铝合金20%，钛合金15%，钢及其他15%"
+        aria-label="재료 중량 비율: 복합재 50%, 알루미늄 합금 20%, 티타늄 합금 15%, 강철 및 기타 15%"
       >
         <ResponsiveContainer width="100%" height="100%" minWidth={0}>
           <PieChart>
@@ -125,7 +125,7 @@ export function MaterialChart() {
           <button
             key={m.name}
             className="material-option"
-            aria-label={`查看${m.name}占比`}
+            aria-label={`${m.name} 비율 보기`}
             aria-pressed={selected === m.name}
             onClick={() => setSelected(m.name)}
             onMouseEnter={() => setHovered(m.name)}
@@ -174,22 +174,22 @@ export function EngineGauge({ value, index, temperature }) {
 export function HealthBars({ selected, monitoring = false }) {
   const rows = selected
     ? [
-        ['结构完整性', selected.health],
-        ['传感器在线', 100],
-        ['疲劳余量', Math.round(selected.health - 3.4)],
+        ['구조 완전성', selected.health],
+        ['센서 온라인', 100],
+        ['피로 여유', Math.round(selected.health - 3.4)],
       ]
     : monitoring
       ? [
-          ['飞控系统', 100],
-          ['液压系统', 99.2],
-          ['供电系统', 99.9],
-          ['环境控制', 99.5],
+          ['비행 제어 시스템', 100],
+          ['유압 시스템', 99.2],
+          ['전력 공급 시스템', 99.9],
+          ['환경 제어', 99.5],
         ]
       : [
-          ['机身结构', 99.6],
-          ['机翼总成', 99.4],
-          ['动力系统', 98.9],
-          ['航电系统', 100],
+          ['동체 구조', 99.6],
+          ['날개 어셈블리', 99.4],
+          ['동력 시스템', 98.9],
+          ['항공전자 시스템', 100],
         ];
   return (
     <div className="health-bars">
