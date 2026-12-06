@@ -14,14 +14,14 @@ const shipParts = ['ship','nose','foreflap','flaps','heatshield','shipengines','
 const boosterParts = ['booster','gridfins','hotstage','engines','raptor']
 const groundParts = ['tower','catcharms']
 const allIds = parts.map(part => part.id)
-const overview = { title:'星舰第十五次飞行', en:'FULL STACK', description:'Ship 42 与 Booster 22 从得克萨斯州升空。约 22.5 小时后，上面级返回 Starbase，由塔架机械臂接住。' }
+const overview = { title:'스타십 15번째 비행', en:'FULL STACK', description:'Ship 42와 Booster 22가 텍사스주에서 이륙했습니다. 약 22.5시간 뒤 상단 스테이지가 Starbase로 돌아와 타워 기계팔에 받쳐졌습니다.' }
 const state = { pose:-1, part:'', position:0, explosion:0, playing:false, replay:false, speed:1 }
 let viewer, fallback = false, imageZoom = 1, frameId = 0, previousFrame = 0
 let displayedPhase
 let previousImage = 'overview'
 
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon) })
-poseField.add(new Option('整箭构型', '-1'))
+poseField.add(new Option('전체 구성', '-1'))
 phases.forEach((phase,i) => poseField.add(new Option(phase.title, String(i))))
 
 function availableParts() {
@@ -30,7 +30,7 @@ function availableParts() {
   return state.pose >= 6 ? [...shipParts,...groundParts] : shipParts
 }
 function updatePartOptions() {
-  partField.replaceChildren(new Option('整体', ''))
+  partField.replaceChildren(new Option('전체', ''))
   for (const id of availableParts()) {
     const part = partMap.get(id)
     if (part) partField.add(new Option(part.title,id))
@@ -56,10 +56,10 @@ function sourceRows(items) {
     area.append(link)
   }
   const note = document.createElement('p')
-  note.textContent = '三维外形与拆解间距用于结构观察，飞行回放按阶段压缩。'
+  note.textContent = '3D 외형과 분해 간격은 구조 관찰용이며 비행 리플레이는 단계별로 압축했습니다.'
   area.append(note)
 }
-sourceRows([...sources,{title:'NASA · 地球地平线摄影',url:'https://science.nasa.gov/earth/earth-observatory/thunderstorms-on-the-brazilian-horizon-41052/',description:'背景取自国际空间站照片 ISS020-E-047807。'}])
+sourceRows([...sources,{title:'NASA · 지구 지평선 사진',url:'https://science.nasa.gov/earth/earth-observatory/thunderstorms-on-the-brazilian-horizon-41052/',description:'배경은 국제우주정거장 사진 ISS020-E-047807에서 가져왔습니다.'}])
 
 function currentItem() {
   return partMap.get(state.part) || phases[state.pose] || overview
@@ -69,25 +69,25 @@ function syncLabels() {
   const ground = [0,2,6,7].includes(state.pose)
   document.querySelector('main').dataset.scene = state.part ? 'part' : state.pose < 0 ? 'overview' : ground ? 'ground' : 'orbit'
   poseField.value = String(state.pose)
-  $('#pose-text').textContent = phases[state.pose]?.title || '整箭构型'
+  $('#pose-text').textContent = phases[state.pose]?.title || '전체 구성'
   updatePartOptions()
-  $('#part-text').textContent = partMap.get(state.part)?.title || '整体'
+  $('#part-text').textContent = partMap.get(state.part)?.title || '전체'
   $('#subject').textContent = item.title
   $('#subject-en').textContent = item.en.toUpperCase()
   $('#description').textContent = item.description
-  viewport.setAttribute('aria-label',item.title + (fallback ? '模型图' : '三维模型'))
+  viewport.setAttribute('aria-label',item.title + (fallback ? '모형도' : '3D 모델'))
   poster.alt = item.title
   $('#anchors').hidden = !!state.part || state.pose !== -1 || state.explosion > 0
   const goBack = !!state.part || state.pose === 7
-  $('#shortcut span').textContent = state.part ? '返回当前姿势' : state.pose === 7 ? '返回整箭' : '查看塔架捕获'
+  $('#shortcut span').textContent = state.part ? '현재 자세로 돌아가기' : state.pose === 7 ? '전체 로켓으로 돌아가기' : '타워 캐치 보기'
   $('#shortcut i').innerHTML = icon(goBack ? 'reset' : 'arrow-up-right')
-  $('#render-state').textContent = fallback ? '静态渲染图' : state.playing ? '飞行回放' : state.part ? '部件视图' : '三维视图'
+  $('#render-state').textContent = fallback ? '정적 렌더링' : state.playing ? '비행 리플레이' : state.part ? '부품 뷰' : '3D 뷰'
   $('#transport').hidden = !state.replay || !!state.part
-  $('#time').textContent = 'T+ 约 ' + (phases[state.pose]?.time || '00:00')
+  $('#time').textContent = 'T+ 약 ' + (phases[state.pose]?.time || '00:00')
   syncPlay()
 }
 function syncPlay() {
-  const label = state.playing ? '暂停回放' : state.replay && !state.part && state.position < phases.length ? '继续回放' : '播放飞行'
+  const label = state.playing ? '리플레이 일시 정지' : state.replay && !state.part && state.position < phases.length ? '리플레이 재개' : '비행 재생'
   $('#play span').textContent = label
   $('#play i').innerHTML = icon(state.playing ? 'pause' : 'play-fill')
   $('#play').setAttribute('aria-label',label)
@@ -117,7 +117,7 @@ function paintExplosion(value, apply=true) {
   spread.value = Math.round(100*state.explosion)
   $('#amount').textContent = spread.value + '%'
   syncSlider(spread,spread.value)
-  $('#explode span').textContent = state.explosion ? '复原模型' : '拆解模型'
+  $('#explode span').textContent = state.explosion ? '모델 복원' : '모델 분해'
   $('#explode').setAttribute('aria-pressed', String(state.explosion > 0))
   $('#anchors').hidden = !!state.part || state.pose !== -1 || state.explosion > 0
   if (apply && viewer) viewer.explode(state.explosion)
@@ -128,7 +128,7 @@ function pause() {
   cancelAnimationFrame(frameId)
   previousFrame = 0
   syncPlay()
-  if (!fallback) $('#render-state').textContent = state.part ? '部件视图' : '三维视图'
+  if (!fallback) $('#render-state').textContent = state.part ? '부품 뷰' : '3D 뷰'
 }
 function selectPose(index) {
   pause()
@@ -254,7 +254,7 @@ function staticMode() {
   viewport.querySelector('canvas')?.remove()
   poster.hidden = false
   spread.step = '100'
-  $('#gesture span').textContent = '静态渲染 · 可放大、拆解'
+  $('#gesture span').textContent = '정적 렌더링 · 확대·분해 가능'
   paintExplosion(state.explosion)
   syncLabels()
   updateStatic()
@@ -268,7 +268,7 @@ async function boot() {
     poster.hidden = true
     viewport.querySelector('canvas').addEventListener('webglcontextlost',event=>{event.preventDefault();staticMode()},{once:true})
   } catch (error) {
-    console.warn('三维渲染不可用，载入静态模型图。',error.message)
+    console.warn('3D 렌더링을 사용할 수 없어 정적 모형도를 불러옵니다.',error.message)
     staticMode()
   }
   updateAnchors()
