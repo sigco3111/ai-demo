@@ -18,10 +18,10 @@ add('NumpadAdd','+',22,2.5,1,2,'mod'); add('NumpadEnter','Enter',22,4.5,1,2,'acc
 add('Numpad0','0',19,5.5,2); add('NumpadDecimal','.',21,5.5);
 
 export const presets = [
-  { id:'mint', name:'雾松白', en:'MIST & MINT', shell:'#454f4c', base:'#e6e8df', mod:'#a9b9ad', accent:'#7ba996', ink:'#37433e' },
-  { id:'sand', name:'沙丘日落', en:'DUNE SUNSET', shell:'#726358', base:'#ede0c9', mod:'#c7ae8e', accent:'#c97c5e', ink:'#4f4137' },
-  { id:'night', name:'午夜航行', en:'MIDNIGHT', shell:'#272f40', base:'#566078', mod:'#384356', accent:'#91adca', ink:'#eff4ff' },
-  { id:'retro', name:'复古信号', en:'RETRO SIGNAL', shell:'#66645e', base:'#e4ddca', mod:'#b5b5a5', accent:'#d7a64f', ink:'#42463c' },
+  { id:'mint', name:'미스트 파인 화이트', en:'MIST & MINT', shell:'#454f4c', base:'#e6e8df', mod:'#a9b9ad', accent:'#7ba996', ink:'#37433e' },
+  { id:'sand', name:'샌드듄 선셋', en:'DUNE SUNSET', shell:'#726358', base:'#ede0c9', mod:'#c7ae8e', accent:'#c97c5e', ink:'#4f4137' },
+  { id:'night', name:'미드나이트 보야지', en:'MIDNIGHT', shell:'#272f40', base:'#566078', mod:'#384356', accent:'#91adca', ink:'#eff4ff' },
+  { id:'retro', name:'레트로 시그널', en:'RETRO SIGNAL', shell:'#66645e', base:'#e4ddca', mod:'#b5b5a5', accent:'#d7a64f', ink:'#42463c' },
 ];
 export const defaultConfig = {...presets[0], material:'aluminum', switch:'linear', light:'off', volume:true};
 const hex = /^#[\da-f]{6}$/i;
