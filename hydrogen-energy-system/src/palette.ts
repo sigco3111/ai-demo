@@ -20,5 +20,5 @@ export const palette = {
 
 export type Carrier = 'electricity' | 'heat' | 'cold' | 'hydrogen' | 'gas';
 export const carrierNames: Record<Carrier, string> = {
-  electricity: '电能', heat: '热能', cold: '冷能', hydrogen: '氢能', gas: '天然气',
+  electricity: '전기', heat: '열', cold: '냉방', hydrogen: '수소', gas: '천연가스',
 };

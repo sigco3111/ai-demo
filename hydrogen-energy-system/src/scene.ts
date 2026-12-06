@@ -52,7 +52,7 @@ export class EnergyScene {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.3;
-    this.renderer.domElement.setAttribute('aria-label', '综合能源园区三维场景，可拖动旋转、滚轮缩放，或通过设备标签选择设备');
+    this.renderer.domElement.setAttribute('aria-label', '종합 에너지 단지 3D 장면. 드래그로 회전, 휠로 확대/축소하거나 장비 라벨로 장비 선택 가능');
     this.renderer.domElement.setAttribute('role', 'img');
     host.prepend(this.renderer.domElement);
     this.camera.position.set(32, 30, 38);

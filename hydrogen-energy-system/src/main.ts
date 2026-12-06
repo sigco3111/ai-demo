@@ -50,7 +50,7 @@ let selected = 'electrolyzer';
 let scene: EnergyScene | undefined;
 let elapsed = 0;
 let filtered: Carrier | null = null;
-const logEntries: { time: string; text: string }[] = [{ time: '00:00:00', text: '仿真初始化完成 · 五类能流守恒检查通过' }];
+const logEntries: { time: string; text: string }[] = [{ time: '00:00:00', text: '시뮬레이션 초기화 완료 · 5종 에너지 흐름 보존 검사 통과' }];
 const history: { second: number; generation: number; demand: number; hydrogen: number }[] = [];
 for (const [key, value] of Object.entries(palette)) document.documentElement.style.setProperty(`--${key}`, value);
 
@@ -64,74 +64,74 @@ function slider(key: keyof Controls, label: string, min: number, max: number, st
 
 $('#app').innerHTML = `
   <header class="topbar">
-    <a class="brand" href="./" aria-label="H2 NEXUS 首页"><span class="brand-symbol">H<sub>2</sub><span></span></span><span class="brand-name">NEXUS<span>综合能源智慧管理平台</span></span></a>
-    <nav class="top-nav" aria-label="主导航">
-      <button class="nav-tab active" data-view="overview">${icon('grid')}总览监控</button>
-      <button class="nav-tab" data-view="topology">${icon('network')}能量拓扑</button>
-      <button class="nav-tab" data-view="logs">${icon('chart')}运行记录</button>
+    <a class="brand" href="./" aria-label="H2 NEXUS 홈"><span class="brand-symbol">H<sub>2</sub><span></span></span><span class="brand-name">NEXUS<span>종합 에너지 스마트 관리 플랫폼</span></span></a>
+    <nav class="top-nav" aria-label="메인 내비게이션">
+      <button class="nav-tab active" data-view="overview">${icon('grid')}개요 모니터링</button>
+      <button class="nav-tab" data-view="topology">${icon('network')}에너지 토폴로지</button>
+      <button class="nav-tab" data-view="logs">${icon('chart')}운전 기록</button>
     </nav>
-    <div class="top-status"><span class="online-dot"></span><span>本地仿真在线</span><span class="top-divider"></span><time id="clock"></time><button class="icon-button" id="about" title="仿真模型说明" aria-label="仿真模型说明">${icon('info')}</button></div>
+    <div class="top-status"><span class="online-dot"></span><span>로컬 시뮬레이션 온라인</span><span class="top-divider"></span><time id="clock"></time><button class="icon-button" id="about" title="시뮬레이션 모델 설명" aria-label="시뮬레이션 모델 설명">${icon('info')}</button></div>
   </header>
-  <aside class="rail" aria-label="快捷工具">
-    <button class="rail-button active" data-view="overview" title="总览监控" aria-label="总览监控">${icon('cube')}</button>
-    <button class="rail-button" data-view="topology" title="能量拓扑" aria-label="能量拓扑">${icon('network')}</button>
-    <button class="rail-button" id="control-focus" title="气象与负荷控制" aria-label="气象与负荷控制">${icon('settings')}</button>
-    <button class="rail-button" data-view="logs" title="运行记录" aria-label="运行记录">${icon('chart')}</button>
+  <aside class="rail" aria-label="바로 가기 도구">
+    <button class="rail-button active" data-view="overview" title="개요 모니터링" aria-label="개요 모니터링">${icon('cube')}</button>
+    <button class="rail-button" data-view="topology" title="에너지 토폴로지" aria-label="에너지 토폴로지">${icon('network')}</button>
+    <button class="rail-button" id="control-focus" title="기상과 부하 제어" aria-label="기상과 부하 제어">${icon('settings')}</button>
+    <button class="rail-button" data-view="logs" title="운전 기록" aria-label="운전 기록">${icon('chart')}</button>
     <div class="rail-bottom"><span class="rail-line"></span><span class="rail-version">V1.0</span></div>
   </aside>
   <main>
     <div class="page-heading">
-      <div><div class="eyebrow"><span></span>INTEGRATED ENERGY DIGITAL TWIN</div><h1>综合能源数字孪生<span>多能协同，一屏掌控</span></h1></div>
-      <div class="site-info"><span class="site-pin"></span>低碳示范园区 <span class="site-code">SITE / 01</span><span class="mode-tag">并网运行</span></div>
+      <div><div class="eyebrow"><span></span>INTEGRATED ENERGY DIGITAL TWIN</div><h1>종합 에너지 디지털 트윈<span>다중 에너지 협동, 한 화면에서 관리</span></h1></div>
+      <div class="site-info"><span class="site-pin"></span>저탄소 시범 단지 <span class="site-code">SITE / 01</span><span class="mode-tag">계통 연계 운전</span></div>
     </div>
     <div class="workspace">
       <div class="main-column">
-        <section class="metrics" aria-label="系统关键指标">
-          <article class="metric"><div class="metric-title"><span>总发电功率</span>${icon('bolt')}</div><div class="metric-value"><strong id="metric-generation">0</strong><span>kW</span><svg class="mini-bars" viewBox="0 0 75 30" aria-hidden="true"><path d="M3 26V21M11 26V15M19 26V18M27 26V11M35 26V14M43 26V6M51 26V10M59 26V3M67 26V7" stroke="currentColor" stroke-width="4"/></svg></div><div class="metric-sub"><span class="dot yellow"></span>光伏 · 风电 · 热电联产 · 燃料电池</div></article>
-          <article class="metric"><div class="metric-title"><span>可再生能源占比</span>${icon('leaf')}</div><div class="metric-value"><strong id="metric-renewable">0</strong><span>%</span><span class="metric-orbit">${icon('leaf')}</span></div><div class="metric-sub">可再生发电 / 园区总发电</div></article>
-          <article class="metric"><div class="metric-title"><span>储氢状态</span>${icon('tank')}</div><div class="metric-value"><strong id="metric-storage">62.0</strong><span>%</span><div class="tank-meter"><i id="tank-level"></i></div></div><div class="metric-sub"><span class="dot green"></span><span id="metric-kg">74.4</span> kg <span class="sub-separator">/</span> 120.0 kg</div></article>
-          <article class="metric"><div class="metric-title"><span>电网交互功率</span>${icon('activity')}</div><div class="metric-value"><strong id="metric-grid">0</strong><span>kW</span><span class="grid-direction" id="grid-direction">↗</span></div><div class="metric-sub"><span class="dot blue"></span><span id="grid-label">外部电网实时平衡</span></div></article>
+        <section class="metrics" aria-label="시스템 핵심 지표">
+          <article class="metric"><div class="metric-title"><span>총 발전 출력</span>${icon('bolt')}</div><div class="metric-value"><strong id="metric-generation">0</strong><span>kW</span><svg class="mini-bars" viewBox="0 0 75 30" aria-hidden="true"><path d="M3 26V21M11 26V15M19 26V18M27 26V11M35 26V14M43 26V6M51 26V10M59 26V3M67 26V7" stroke="currentColor" stroke-width="4"/></svg></div><div class="metric-sub"><span class="dot yellow"></span>태양광 · 풍력 · 열병합발전 · 연료전지</div></article>
+          <article class="metric"><div class="metric-title"><span>재생에너지 비중</span>${icon('leaf')}</div><div class="metric-value"><strong id="metric-renewable">0</strong><span>%</span><span class="metric-orbit">${icon('leaf')}</span></div><div class="metric-sub">재생 발전 / 단지 총 발전</div></article>
+          <article class="metric"><div class="metric-title"><span>수소 저장 상태</span>${icon('tank')}</div><div class="metric-value"><strong id="metric-storage">62.0</strong><span>%</span><div class="tank-meter"><i id="tank-level"></i></div></div><div class="metric-sub"><span class="dot green"></span><span id="metric-kg">74.4</span> kg <span class="sub-separator">/</span> 120.0 kg</div></article>
+          <article class="metric"><div class="metric-title"><span>전력망 교환 출력</span>${icon('activity')}</div><div class="metric-value"><strong id="metric-grid">0</strong><span>kW</span><span class="grid-direction" id="grid-direction">↗</span></div><div class="metric-sub"><span class="dot blue"></span><span id="grid-label">외부 전력망 실시간 평형</span></div></article>
         </section>
         <section class="scene-card" aria-labelledby="scene-title">
-          <div class="scene-toolbar"><div class="panel-title"><span class="section-mark"></span><h2 id="scene-title">园区实时全景</h2><span class="small-tag">3D LIVE</span></div><div class="scene-actions"><button class="text-button" id="label-toggle" aria-pressed="true">${icon('layers')}设备标签</button><button class="icon-button" id="fullscreen" title="全屏查看" aria-label="全屏查看">${icon('expand')}</button></div></div>
+          <div class="scene-toolbar"><div class="panel-title"><span class="section-mark"></span><h2 id="scene-title">단지 실시간 전경</h2><span class="small-tag">3D LIVE</span></div><div class="scene-actions"><button class="text-button" id="label-toggle" aria-pressed="true">${icon('layers')}장비 라벨</button><button class="icon-button" id="fullscreen" title="전체 화면 보기" aria-label="전체 화면 보기">${icon('expand')}</button></div></div>
           <div class="scene-stage" id="scene">
-            <div class="scene-coordinate"><span>能源协同示范站</span><small>DIGITAL TWIN / 01</small></div>
-            <div class="scene-live"><span class="online-dot"></span><span id="scene-live-text">实时仿真</span><span id="fps">-- FPS</span></div>
-            <div class="scene-loading" id="scene-loading"><span class="loader"></span>正在构建能源园区…</div>
-            <div class="compass" aria-hidden="true"><span>N</span><i></i><b>东北</b></div>
-            <div class="scene-hint">${icon('rotate')}拖动旋转 <span>·</span> 滚轮缩放 <span>·</span> 点击设备查看参数</div>
-            <div class="view-controls" aria-label="相机控制">
-              <button class="icon-button" id="view-reset" title="重置视角" aria-label="重置视角">${icon('target')}</button>
-              <button class="icon-button" id="view-top" title="俯视视角" aria-label="俯视视角">${icon('layers')}</button>
-              <span></span><button class="icon-button" id="zoom-in" title="放大" aria-label="放大">+</button>
-              <button class="icon-button" id="zoom-out" title="缩小" aria-label="缩小">−</button>
-              <span></span><button class="icon-button" id="auto-rotate" title="自动环绕" aria-label="自动环绕" aria-pressed="false">${icon('rotate')}</button>
+            <div class="scene-coordinate"><span>에너지 협동 시범 스테이션</span><small>DIGITAL TWIN / 01</small></div>
+            <div class="scene-live"><span class="online-dot"></span><span id="scene-live-text">실시간 시뮬레이션</span><span id="fps">-- FPS</span></div>
+            <div class="scene-loading" id="scene-loading"><span class="loader"></span>에너지 단지를 구축하는 중…</div>
+            <div class="compass" aria-hidden="true"><span>N</span><i></i><b>북동</b></div>
+            <div class="scene-hint">${icon('rotate')}드래그 회전 <span>·</span> 휠 확대/축소 <span>·</span> 장비를 클릭해 매개변수 보기</div>
+            <div class="view-controls" aria-label="카메라 제어">
+              <button class="icon-button" id="view-reset" title="시점 리셋" aria-label="시점 리셋">${icon('target')}</button>
+              <button class="icon-button" id="view-top" title="위에서 보기" aria-label="위에서 보기">${icon('layers')}</button>
+              <span></span><button class="icon-button" id="zoom-in" title="확대" aria-label="확대">+</button>
+              <button class="icon-button" id="zoom-out" title="축소" aria-label="축소">−</button>
+              <span></span><button class="icon-button" id="auto-rotate" title="자동 회전" aria-label="자동 회전" aria-pressed="false">${icon('rotate')}</button>
             </div>
           </div>
-          <div class="scene-bottom"><div class="energy-legend"><span class="legend-label">能流图层</span><button class="legend-all active" data-carrier="all">全部</button>${carriers.map(key => `<button class="legend-item" data-carrier="${key}" style="--carrier:var(--${key})" aria-pressed="false"><i></i>${carrierNames[key]}</button>`).join('')}</div><div class="simulation-actions"><button id="pause" class="text-button" aria-label="暂停仿真">${icon('pause')}<span>暂停</span></button><select id="sim-speed" aria-label="仿真速度"><option value="1">1× 速度</option><option value="10">10× 速度</option><option value="60">60× 速度</option></select></div></div>
+          <div class="scene-bottom"><div class="energy-legend"><span class="legend-label">에너지 흐름 레이어</span><button class="legend-all active" data-carrier="all">전체</button>${carriers.map(key => `<button class="legend-item" data-carrier="${key}" style="--carrier:var(--${key})" aria-pressed="false"><i></i>${carrierNames[key]}</button>`).join('')}</div><div class="simulation-actions"><button id="pause" class="text-button" aria-label="시뮬레이션 일시 정지">${icon('pause')}<span>일시 정지</span></button><select id="sim-speed" aria-label="시뮬레이션 속도"><option value="1">1× 속도</option><option value="10">10× 속도</option><option value="60">60× 속도</option></select></div></div>
         </section>
         <div class="analysis-row">
-          <section class="panel trend-panel"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2>功率运行趋势</h2></div><span class="live-caption"><span class="online-dot"></span>最近 60 秒</span></div><div class="chart-legend"><span><i class="yellow"></i>发电功率</span><span><i class="blue"></i>用电功率</span><span><i class="green"></i>制氢功率</span><small>kW</small></div><div class="chart" id="trend-chart" role="img" aria-label="最近60秒发电、用电和制氢功率趋势"></div></section>
-          <section class="panel balance-panel"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2>能量平衡</h2></div><span class="balanced">${icon('check')}守恒校验</span></div><div id="balance-rows"></div><div class="balance-footer"><span>全站能量残差</span><strong id="residual">0.000 kW</strong><button id="balance-info" class="icon-button" aria-label="查看能量平衡计算说明" title="查看计算说明">${icon('info')}</button></div></section>
+          <section class="panel trend-panel"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2>출력 운전 추이</h2></div><span class="live-caption"><span class="online-dot"></span>최근 60초</span></div><div class="chart-legend"><span><i class="yellow"></i>발전 출력</span><span><i class="blue"></i>소비 출력</span><span><i class="green"></i>수소 생산 출력</span><small>kW</small></div><div class="chart" id="trend-chart" role="img" aria-label="최근 60초 발전·소비·수소 생산 출력 추이"></div></section>
+          <section class="panel balance-panel"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2>에너지 수지</h2></div><span class="balanced">${icon('check')}보존 검증</span></div><div id="balance-rows"></div><div class="balance-footer"><span>전 스테이션 에너지 잔차</span><strong id="residual">0.000 kW</strong><button id="balance-info" class="icon-button" aria-label="에너지 수지 계산 설명 보기" title="계산 설명 보기">${icon('info')}</button></div></section>
         </div>
       </div>
       <aside class="right-column">
-        <section class="panel controls-panel"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2>气象与负荷</h2></div><button class="icon-button" id="reset-controls" aria-label="重置气象与负荷" title="重置气象与负荷">${icon('reset')}</button></div><div class="controls-inner"><div class="control-section-title"><span>环境条件</span><span class="micro">WEATHER</span></div><div class="weather-presets"><button class="preset active" data-preset="sunny">${icon('sun')}晴朗</button><button class="preset" data-preset="cloudy">多云</button><button class="preset" data-preset="night">夜间</button></div>
-          ${slider('irradiance', '太阳辐照度', 0, 1100, 10, 'W/m²', 'sun')}
-          ${slider('wind', '环境风速', 0, 30, 0.1, 'm/s', 'wind')}
-          ${slider('temperature', '环境温度', -10, 45, 1, '°C', 'temp')}
-          <div class="control-section-title load-title"><span>用户侧负荷</span><span class="micro">DEMAND</span></div>
-          ${slider('electric', '电负荷', 0, 160, 1, '%', 'bolt')}
-          ${slider('heat', '热负荷', 0, 160, 1, '%', 'temp')}
-          ${slider('cold', '冷负荷', 0, 160, 1, '%', 'activity')}
-          <div class="control-note"><span class="online-dot"></span>调节参数后，能流与设备状态实时联动</div></div>
+        <section class="panel controls-panel"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2>기상과 부하</h2></div><button class="icon-button" id="reset-controls" aria-label="기상과 부하 리셋" title="기상과 부하 리셋">${icon('reset')}</button></div><div class="controls-inner"><div class="control-section-title"><span>환경 조건</span><span class="micro">WEATHER</span></div><div class="weather-presets"><button class="preset active" data-preset="sunny">${icon('sun')}맑음</button><button class="preset" data-preset="cloudy">흐림</button><button class="preset" data-preset="night">야간</button></div>
+          ${slider('irradiance', '태양 일사량', 0, 1100, 10, 'W/m²', 'sun')}
+          ${slider('wind', '환경 풍속', 0, 30, 0.1, 'm/s', 'wind')}
+          ${slider('temperature', '환경 온도', -10, 45, 1, '°C', 'temp')}
+          <div class="control-section-title load-title"><span>사용자 측 부하</span><span class="micro">DEMAND</span></div>
+          ${slider('electric', '전기 부하', 0, 160, 1, '%', 'bolt')}
+          ${slider('heat', '열 부하', 0, 160, 1, '%', 'temp')}
+          ${slider('cold', '냉방 부하', 0, 160, 1, '%', 'activity')}
+          <div class="control-note"><span class="online-dot"></span>매개변수를 조절하면 에너지 흐름과 장비 상태가 실시간으로 연동됩니다</div></div>
         </section>
-        <section class="panel device-panel" aria-labelledby="device-heading"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2 id="device-heading">设备运行参数</h2></div><span class="micro">INSPECTOR</span></div><div class="device-inner"><label class="sr-only" for="device-select">选择能源设备</label><select id="device-select">${devices.map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${d.name} / ${d.code}</option>`).join('')}</select><div class="device-identity"><span class="device-symbol">${icon('tank')}</span><div><h3 id="device-name"></h3><span id="device-english"></span></div><span class="device-status" id="device-status">运行</span></div><div class="device-values" id="device-values"></div><div class="device-conversion"><span>能量转换</span><p id="device-formula"></p></div><button id="device-detail" class="detail-button">查看设备原理与详情 ${icon('chevron')}</button></div></section>
+        <section class="panel device-panel" aria-labelledby="device-heading"><div class="panel-heading"><div class="panel-title"><span class="section-mark"></span><h2 id="device-heading">장비 운전 매개변수</h2></div><span class="micro">INSPECTOR</span></div><div class="device-inner"><label class="sr-only" for="device-select">에너지 장비 선택</label><select id="device-select">${devices.map(d => `<option value="${d.id}" ${d.id === selected ? 'selected' : ''}>${d.name} / ${d.code}</option>`).join('')}</select><div class="device-identity"><span class="device-symbol">${icon('tank')}</span><div><h3 id="device-name"></h3><span id="device-english"></span></div><span class="device-status" id="device-status">운전</span></div><div class="device-values" id="device-values"></div><div class="device-conversion"><span>에너지 변환</span><p id="device-formula"></p></div><button id="device-detail" class="detail-button">장비 원리와 상세 보기 ${icon('chevron')}</button></div></section>
       </aside>
     </div>
-    <footer class="footer"><span><span class="online-dot"></span>系统运行正常 <i>·</i> <span id="equipment-count">10</span> 台设备已接入仿真</span><span>本地物理模型 · 数据为模拟值 <i>|</i> 模拟时长 <b id="elapsed">00:00:00</b></span><span>H₂ NEXUS <small>ENERGY OS / 1.0</small></span></footer>
+    <footer class="footer"><span><span class="online-dot"></span>시스템 정상 운전 <i>·</i> <span id="equipment-count">10</span> 대 장비가 시뮬레이션에 접속됨</span><span>로컬 물리 모델 · 데이터는 시뮬레이션 값 <i>|</i> 시뮬레이션 시간 <b id="elapsed">00:00:00</b></span><span>H₂ NEXUS <small>ENERGY OS / 1.0</small></span></footer>
   </main>
-  <dialog id="modal"><div class="modal-heading"><div><span class="eyebrow" id="modal-eyebrow">ENERGY NEXUS</span><h2 id="modal-title"></h2></div><button id="modal-close" class="icon-button" aria-label="关闭">${icon('close')}</button></div><div id="modal-body"></div></dialog>
+  <dialog id="modal"><div class="modal-heading"><div><span class="eyebrow" id="modal-eyebrow">ENERGY NEXUS</span><h2 id="modal-title"></h2></div><button id="modal-close" class="icon-button" aria-label="닫기">${icon('close')}</button></div><div id="modal-body"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
 `;
 
@@ -160,19 +160,19 @@ function openModal(title: string, body: string, eyebrow = 'SYSTEM OVERVIEW') {
 }
 
 function modelInfo() {
-  openModal('有据可循的能量守恒', `
-    <p class="modal-intro">这是一个本地交互式物理仿真。所有运行参数来自同一套确定性计算模型，未连接真实现场设备。</p>
-    <div class="model-grid"><article><h3>电能平衡</h3><p>光伏 + 风电 + CHP + 燃料电池 + 电网净输入 = 用户电负荷 + 电解槽 + 热泵 + 压缩式制冷耗电。</p></article><article><h3>热与冷的物理边界</h3><p>热泵输出 = 耗电 + 环境吸热。冷量指移走的用户侧热量，冷凝排热 = 冷量 + 驱动电能 / 热能，制冷不创造能量。</p></article><article><h3>氢能储存</h3><p>氢能按低位热值 33.33 kWh/kg 计量。储量变化 =（产氢功率 − 用氢功率）× 时间；容量 4,000 kWh，禁止超充及透支。</p></article><article><h3>边界与假设</h3><p>稳态功率与动态储氢结合；不模拟启停滞后、管道压降、气体状态方程或水处理。净制氢效率已包含辅助用电。不替代工程设计计算。</p></article></div>
-    <div class="equation-block"><span>全站第一定律</span><p>可再生电 + 天然气 + 购电 + 环境吸热 + 用户侧移热 + 储氢释放<br>= 用户电热负荷 + 冷凝排热 + 设备损耗 + 售电 + 储氢充入</p><strong>当前残差 ${format(Math.abs(state.residuals.total), 6)} kW</strong></div>
-    <div class="efficiency-table"><span>电解净效率 <b>68%</b></span><span>CHP 电 / 热 <b>36% / 46%</b></span><span>燃料电池 电 / 热 <b>52% / 32%</b></span><span>吸收式制冷 COP <b>0.72</b></span></div>`, 'PHYSICS / ENERGY CONSERVATION');
+  openModal('근거 있는 에너지 보존', `
+    <p class="modal-intro">이것은 로컬 인터랙티브 물리 시뮬레이션입니다. 모든 운전 매개변수는 동일한 결정론적 계산 모델에서 나오며 실제 현장 장비와 연결되어 있지 않습니다.</p>
+    <div class="model-grid"><article><h3>전기 수지</h3><p>태양광 + 풍력 + CHP + 연료전지 + 전력망 순 입력 = 사용자 전기 부하 + 전해조 + 히트펌프 + 압축식 냉각 소비 전력.</p></article><article><h3>열과 냉각의 물리적 경계</h3><p>히트펌프 출력 = 소비 전력 + 환경 흡열. 냉량은 제거한 사용자 측 열을 말하며, 응축 배열 = 냉량 + 구동 전기/열. 냉각은 에너지를 만들어 내지 않습니다.</p></article><article><h3>수소 저장</h3><p>수소는 저위발열량 33.33 kWh/kg로 계량. 저장량 변화 = (수소 생산 출력 - 수소 사용 출력) × 시간. 용량 4,000 kWh, 과충전 및 초과 사용 금지.</p></article><article><h3>경계와 가정</h3><p>정상 상태 출력과 동적 수소 저장을 결합. 기동/정지 지연, 배관 압력 강하, 기체 상태 방정식, 수처리는 시뮬레이션하지 않음. 순 수소 생산 효율에는 보조 전력이 포함됨. 엔지니어링 설계 계산을 대체하지 않습니다.</p></article></div>
+    <div class="equation-block"><span>전 스테이션 제1법칙</span><p>재생 전력 + 천연가스 + 구매 전력 + 환경 흡열 + 사용자 측 제거 열 + 저장 수소 방출<br>= 사용자 전기·열 부하 + 응축 배열 + 장비 손실 + 판매 전력 + 저장 수소 충전</p><strong>현재 잔차 ${format(Math.abs(state.residuals.total), 6)} kW</strong></div>
+    <div class="efficiency-table"><span>전해 순효율 <b>68%</b></span><span>CHP 전기 / 열 <b>36% / 46%</b></span><span>연료전지 전기 / 열 <b>52% / 32%</b></span><span>흡수식 냉각 COP <b>0.72</b></span></div>`, 'PHYSICS / ENERGY CONSERVATION');
 }
 
 function topology() {
-  openModal('五种能流，一个协同系统', `
-    <p class="modal-intro">点击下方设备可定位到三维园区并查看实时运行参数。所有功率以 kW 计，氢和天然气使用低位热值口径。</p>
-    <div class="topology-source"><span>太阳能 / 风能</span><b>→</b><span class="carrier-electricity">电母线 ↔ 外部电网</span><b>→</b><span>用户电负荷</span></div>
+  openModal('다섯 가지 에너지 흐름, 하나의 협동 시스템', `
+    <p class="modal-intro">아래 장비를 클릭하면 3D 단지로 이동해 실시간 운전 매개변수를 볼 수 있습니다. 모든 출력은 kW 기준이며 수소와 천연가스는 저위발열량 기준을 사용합니다.</p>
+    <div class="topology-source"><span>태양광 / 풍력</span><b>→</b><span class="carrier-electricity">전기 모선 ↔ 외부 전력망</span><b>→</b><span>사용자 전기 부하</span></div>
     <div class="topology-grid">${devices.filter(d => !['solar', 'wind', 'load', 'gas'].includes(d.id)).map(d => `<button class="topology-device" data-select="${d.id}" style="--carrier:var(--${d.carrier})"><span>${d.code}</span><h3>${d.name}</h3><p>${d.formula}</p><strong>${format(d.values(state)[0][1])} <small>${d.values(state)[0][2]}</small></strong></button>`).join('')}</div>
-    <p class="topology-note">${icon('info')}余热优先用于供热与吸收式制冷，热泵及压缩式制冷补足缺口。多余可再生电力优先制氢；电网承担剩余功率平衡。</p>`, 'ENERGY FLOW / TOPOLOGY');
+    <p class="topology-note">${icon('info')}잔열은 난방과 흡수식 냉각에 우선 사용되며, 히트펌프와 압축식 냉각이 부족분을 보충합니다. 잉여 재생 전력은 수소 생산에 우선 사용하고 전력망이 나머지 출력 평형을 담당합니다.</p>`, 'ENERGY FLOW / TOPOLOGY');
   document.querySelectorAll<HTMLButtonElement>('[data-select]').forEach(button => button.addEventListener('click', () => {
     selectDevice(button.dataset.select!);
     ($('#modal') as HTMLDialogElement).close();
@@ -180,16 +180,16 @@ function topology() {
 }
 
 function showLogs() {
-  openModal('运行记录', `<div class="log-toolbar"><p class="modal-intro">记录本次会话的参数调整与操作。</p><button class="detail-button" id="export-logs">${icon('download')}导出 CSV</button></div><div class="log-list">${logEntries.map(entry => `<div><time>${entry.time}</time><span class="online-dot"></span><p>${entry.text}</p></div>`).join('')}</div>`, 'OPERATIONS / SESSION LOG');
+  openModal('운전 기록', `<div class="log-toolbar"><p class="modal-intro">이번 세션의 매개변수 조정과 조작을 기록합니다.</p><button class="detail-button" id="export-logs">${icon('download')}CSV보내기</button></div><div class="log-list">${logEntries.map(entry => `<div><time>${entry.time}</time><span class="online-dot"></span><p>${entry.text}</p></div>`).join('')}</div>`, 'OPERATIONS / SESSION LOG');
   $('#export-logs').addEventListener('click', () => {
-    const csv = '\ufeff模拟时间,事件\n' + logEntries.map(entry => `${entry.time},"${entry.text.replaceAll('"', '""')}"`).join('\n');
+    const csv = '﻿시뮬레이션 시간,이벤트\n' + logEntries.map(entry => `${entry.time},"${entry.text.replaceAll('"', '""')}"`).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'H2-NEXUS-运行记录.csv';
+    a.download = 'H2-NEXUS-운전기록.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('运行记录已导出');
+    toast('운전 기록보내기 완료');
   });
 }
 
@@ -210,7 +210,7 @@ function updateDevice() {
   $('#device-values').innerHTML = values.map(([label, value, unit]) => `<div><span>${label}</span><strong>${format(value, label.includes('COP') || unit === 'kg/h' ? 2 : 1)}<small>${unit}</small></strong></div>`).join('');
   $('#device-formula').textContent = device.formula;
   const running = Math.abs(values[0][1]) > 0.01;
-  $('#device-status').textContent = running ? '运行' : '待机';
+  $('#device-status').textContent = running ? '운전' : '대기';
   $('#device-status').classList.toggle('idle', !running);
 }
 
@@ -223,13 +223,13 @@ function updateUI() {
   $('#metric-grid').textContent = format(Math.abs(state.grid));
   const exchange = Math.abs(state.grid) < 1e-6 ? 0 : state.grid;
   $('#grid-direction').textContent = exchange > 0 ? '↙' : exchange < 0 ? '↗' : '→';
-  $('#grid-label').textContent = exchange > 0 ? '电网购电 · 补足用电缺口' : exchange < 0 ? '余电上网 · 双向功率平衡' : '电网平衡 · 无功率交换';
+  $('#grid-label').textContent = exchange > 0 ? '전력망 구매 · 부족 전력 보충' : exchange < 0 ? '잉여 전력 판매 · 양방향 출력 평형' : '전력망 평형 · 출력 교환 없음';
   $('#residual').textContent = `${format(Math.abs(state.residuals.total), 3)} kW`;
   const rows: [Carrier, number, string][] = [
-    ['electricity', state.consumption, '供需平衡'],
-    ['heat', state.heatLoad, '供需平衡'],
-    ['cold', state.coldLoad, '供需平衡'],
-    ['hydrogen', Math.abs(state.hydrogenDelta), state.hydrogenDelta >= 0 ? '净储氢' : '净释氢'],
+    ['electricity', state.consumption, '수급 균형'],
+    ['heat', state.heatLoad, '수급 균형'],
+    ['cold', state.coldLoad, '수급 균형'],
+    ['hydrogen', Math.abs(state.hydrogenDelta), state.hydrogenDelta >= 0 ? '순 수소 저장' : '순 수소 방출'],
   ];
   const max = Math.max(...rows.map(row => row[1]), 1);
   $('#balance-rows').innerHTML = rows.map(([carrier, value, label]) => `<div class="balance-row" style="--carrier:var(--${carrier})"><span class="balance-name">${carrierNames[carrier]}</span><div class="balance-track"><i style="width:${Math.max(1, value / max * 100)}%"></i></div><strong>${format(value, 0)}<small>kW</small></strong><span class="balance-status">${label}</span></div>`).join('');
@@ -244,7 +244,7 @@ function refreshControls() {
     input.value = String(controls[key]);
     input.style.setProperty('--fill', `${(controls[key] - Number(input.min)) / (Number(input.max) - Number(input.min)) * 100}%`);
     $(`#value-${key}`).textContent = key === 'wind' ? format(controls[key]) : String(controls[key]);
-    input.setAttribute('aria-valuetext', `${controls[key]} ${key === 'irradiance' ? '瓦每平方米' : key === 'wind' ? '米每秒' : key === 'temperature' ? '摄氏度' : '百分比'}`);
+    input.setAttribute('aria-valuetext', `${controls[key]} ${key === 'irradiance' ? '와트/제곱미터' : key === 'wind' ? '미터/초' : key === 'temperature' ? '섭씨' : '퍼센트'}`);
   }
 }
 
@@ -262,9 +262,9 @@ document.querySelectorAll<HTMLInputElement>('[data-control]').forEach(input => {
     recalculate();
   });
   input.addEventListener('change', () => {
-    const labels = { irradiance: '太阳辐照度', wind: '环境风速', temperature: '环境温度', electric: '电负荷', heat: '热负荷', cold: '冷负荷' };
+    const labels = { irradiance: '태양 일사량', wind: '환경 풍속', temperature: '환경 온도', electric: '전기 부하', heat: '열 부하', cold: '냉방 부하' };
     const key = input.dataset.control as keyof Controls;
-    log(`${labels[key]}调整为 ${controls[key]}${key === 'irradiance' ? ' W/m²' : key === 'wind' ? ' m/s' : key === 'temperature' ? ' °C' : '%'}`);
+    log(`${labels[key]}을(를) ${controls[key]}${key === 'irradiance' ? ' W/m²' : key === 'wind' ? ' m/s' : key === 'temperature' ? ' °C' : '%'}(으)로 조정`);
   });
 });
 document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach(button => button.addEventListener('click', () => {
@@ -273,15 +273,15 @@ document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach(button => 
   document.querySelectorAll('.preset').forEach(p => p.classList.toggle('active', p === button));
   refreshControls();
   recalculate();
-  log(`切换气象场景：${button.textContent}`);
+  log(`기상 시나리오 전환: ${button.textContent}`);
 }));
 $('#reset-controls').addEventListener('click', () => {
   Object.assign(controls, defaults);
   document.querySelectorAll<HTMLButtonElement>('.preset').forEach(p => p.classList.toggle('active', p.dataset.preset === 'sunny'));
   refreshControls();
   recalculate();
-  log('气象与负荷已恢复默认值，储氢库存保留');
-  toast('已重置气象与负荷，储氢库存保留');
+  log('기상과 부하가 기본값으로 복원되었습니다. 저장 수소 재고는 유지');
+  toast('기상과 부하를 리셋했습니다. 저장 수소 재고는 유지');
 });
 document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach(button => button.addEventListener('click', () => {
   if (button.dataset.view === 'topology') topology();
@@ -295,7 +295,7 @@ $('#modal').addEventListener('click', e => { if (e.target === $('#modal')) ($('#
 $('#device-select').addEventListener('change', e => selectDevice((e.target as HTMLSelectElement).value));
 $('#device-detail').addEventListener('click', () => {
   const device = devices.find(d => d.id === selected)!;
-  openModal(device.name, `<p class="modal-intro">${device.description}</p><div class="equation-block"><span>${device.code} / 能量转换</span><p>${device.formula}</p></div><div class="detail-readings">${device.values(state).map(([label, value, unit]) => `<div><span>${label}</span><strong>${format(value, 2)} <small>${unit}</small></strong></div>`).join('')}</div><p class="model-footnote">数值为打开详情时的仿真快照。关闭窗口后可在侧栏持续观察实时参数。</p>`, device.english);
+  openModal(device.name, `<p class="modal-intro">${device.description}</p><div class="equation-block"><span>${device.code} / 에너지 변환</span><p>${device.formula}</p></div><div class="detail-readings">${device.values(state).map(([label, value, unit]) => `<div><span>${label}</span><strong>${format(value, 2)} <small>${unit}</small></strong></div>`).join('')}</div><p class="model-footnote">수치는 상세 정보를 연 시점의 시뮬레이션 스냅샷입니다. 창을 닫은 후에도 사이드바에서 실시간 매개변수를 계속 볼 수 있습니다.</p>`, device.english);
 });
 $('#control-focus').addEventListener('click', () => {
   $('.controls-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -303,16 +303,16 @@ $('#control-focus').addEventListener('click', () => {
 });
 $('#pause').addEventListener('click', () => {
   paused = !paused;
-  $('#pause').innerHTML = `${icon(paused ? 'play' : 'pause')}<span>${paused ? '继续' : '暂停'}</span>`;
-  $('#pause').setAttribute('aria-label', paused ? '继续仿真' : '暂停仿真');
-  $('#scene-live-text').textContent = paused ? '仿真已暂停' : '实时仿真';
+  $('#pause').innerHTML = `${icon(paused ? 'play' : 'pause')}<span>${paused ? '계속' : '일시 정지'}</span>`;
+  $('#pause').setAttribute('aria-label', paused ? '시뮬레이션 계속' : '시뮬레이션 일시 정지');
+  $('#scene-live-text').textContent = paused ? '시뮬레이션이 일시 정지되었습니다' : '실시간 시뮬레이션';
   $('.scene-live').classList.toggle('is-paused', paused);
-  log(paused ? '暂停仿真时钟与能流动画' : '恢复仿真');
+  log(paused ? '시뮬레이션 시계와 에너지 흐름 애니메이션 일시 정지' : '시뮬레이션 재개');
   scene?.update(state, controls.wind, !paused);
 });
 $('#sim-speed').addEventListener('change', e => {
   speed = Number((e.target as HTMLSelectElement).value);
-  log(`仿真速度调整为 ${speed}×`);
+  log(`시뮬레이션 속도를 ${speed}×로 조정`);
 });
 document.querySelectorAll<HTMLButtonElement>('[data-carrier]').forEach(button => button.addEventListener('click', () => {
   filtered = button.dataset.carrier === 'all' || filtered === button.dataset.carrier ? null : button.dataset.carrier as Carrier;
@@ -341,7 +341,7 @@ $('#fullscreen').addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
     else await $('.scene-card').requestFullscreen();
-  } catch { toast('当前浏览器不支持全屏，可使用缩放与视角工具'); }
+  } catch { toast('현재 브라우저는 전체 화면을 지원하지 않습니다. 확대/축소와 시점 도구를 사용하세요'); }
 });
 
 function drawTrend() {
@@ -359,7 +359,7 @@ function drawTrend() {
     const last = history.at(-1);
     return `<path d="${points}" fill="none" stroke="${colors[index]}" stroke-width="1.8"/>${last ? `<circle cx="${x(last.second)}" cy="${y(last[key])}" r="2.8" fill="${colors[index]}"/>` : ''}`;
   }).join('');
-  const ticks = [0, 15, 30, 45, 60].map(t => `<text x="${left + t / 60 * plotWidth}" y="${height - 3}" text-anchor="middle">${t === 60 ? '现在' : `−${60 - t}s`}</text>`).join('');
+  const ticks = [0, 15, 30, 45, 60].map(t => `<text x="${left + t / 60 * plotWidth}" y="${height - 3}" text-anchor="middle">${t === 60 ? '지금' : `−${60 - t}s`}</text>`).join('');
   $('#trend-chart').innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${grid}${paths}${ticks}</svg>`;
 }
 
@@ -375,7 +375,7 @@ requestAnimationFrame(() => {
     $('#scene-loading').remove();
   } catch (error) {
     console.error(error);
-    $('#scene-loading').innerHTML = `<div class="webgl-fallback">${icon('info')}<h3>三维视图暂不可用</h3><p>请启用浏览器硬件加速并重新加载。能量仿真与设备选择仍可使用。</p><button id="retry-scene" class="detail-button">重新加载</button></div>`;
+    $('#scene-loading').innerHTML = `<div class="webgl-fallback">${icon('info')}<h3>3D 뷰를 일시적으로 사용할 수 없습니다</h3><p>브라우저 하드웨어 가속을 켜고 새로고침하세요. 에너지 시뮬레이션과 장비 선택은 계속 사용할 수 있습니다.</p><button id="retry-scene" class="detail-button">새로고침</button></div>`;
     $('#retry-scene').addEventListener('click', () => location.reload());
   }
 });
