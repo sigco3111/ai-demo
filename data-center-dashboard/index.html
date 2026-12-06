@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#04080f">
-<title>DC-01 · 机房运行态势</title>
+<title>DC-01 · 데이터센터 룸 운영 상황</title>
 <style>
 :root {
   color-scheme: dark;
@@ -1126,93 +1126,93 @@ kbd { font: 10px var(--mono); color: #a7c4d3; text-align: center; min-width: 14p
 </style>
 </head>
 <body>
-<main id="dashboard" aria-label="机房运行态势">
+<main id="dashboard" aria-label="데이터센터 룸 운영 상황">
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div><h1>机房运行态势</h1><p>DATA CENTER MONITOR &nbsp;/&nbsp; DC-01</p></div>
+      <div><h1>데이터센터 룸 운영 상황</h1><p>DATA CENTER MONITOR &nbsp;/&nbsp; DC-01</p></div>
     </div>
-    <nav class="mode-nav" aria-label="数据模式">
-      <button type="button" data-mode="temp" aria-pressed="true"><i class="mode-icon therm" aria-hidden="true"></i>温度</button>
-      <button type="button" data-mode="load" aria-pressed="false"><i class="mode-icon load" aria-hidden="true"></i>负载</button>
-      <button type="button" data-mode="current" aria-pressed="false"><i class="mode-icon amp" aria-hidden="true"></i>电流</button>
-      <button type="button" data-mode="flow" aria-pressed="false"><i class="mode-icon flow" aria-hidden="true"></i>数据流</button>
+    <nav class="mode-nav" aria-label="데이터 모드">
+      <button type="button" data-mode="temp" aria-pressed="true"><i class="mode-icon therm" aria-hidden="true"></i>온도</button>
+      <button type="button" data-mode="load" aria-pressed="false"><i class="mode-icon load" aria-hidden="true"></i>부하</button>
+      <button type="button" data-mode="current" aria-pressed="false"><i class="mode-icon amp" aria-hidden="true"></i>전류</button>
+      <button type="button" data-mode="flow" aria-pressed="false"><i class="mode-icon flow" aria-hidden="true"></i>데이터 흐름</button>
     </nav>
-    <div class="snapshot"><time datetime="14:32:08">数据快照 14:32:08</time><span class="demo"><i class="dot" aria-hidden="true"></i>演示数据</span></div>
+    <div class="snapshot"><time datetime="14:32:08">데이터 스냅샷 14:32:08</time><span class="demo"><i class="dot" aria-hidden="true"></i>데모 데이터</span></div>
   </header>
-  <section class="kpis" id="kpis" aria-label="机房关键指标"></section>
+  <section class="kpis" id="kpis" aria-label="데이터센터 룸 핵심 지표"></section>
   <div class="main">
-    <aside class="column column-left" aria-label="环境和告警">
+    <aside class="column column-left" aria-label="환경과 경보">
       <section class="panel">
-        <header class="section-head"><h2>分区温度</h2><span class="section-meta">平均进风 <span aria-hidden="true">/</span> °C</span></header>
+        <header class="section-head"><h2>구역 온도</h2><span class="section-meta">평균 흡기 <span aria-hidden="true">/</span> °C</span></header>
         <div class="zones" id="zones"></div>
-        <p class="section-foot">每格对应一台机柜，点击编号可定位</p>
+        <p class="section-foot">각 칸이 랙 한 대에 대응, 번호를 클릭하면 위치로 이동</p>
       </section>
       <section class="panel alert-panel">
-        <header class="section-head"><h2>实时告警</h2><span class="section-meta" id="alert-count"></span></header>
+        <header class="section-head"><h2>실시간 경보</h2><span class="section-meta" id="alert-count"></span></header>
         <div class="alerts" id="alerts"></div>
-        <p class="section-foot alert-key"><span><i style="--alarm-color:var(--red)"></i>严重</span><span><i style="--alarm-color:var(--orange)"></i>注意</span></p>
+        <p class="section-foot alert-key"><span><i style="--alarm-color:var(--red)"></i>심각</span><span><i style="--alarm-color:var(--orange)"></i>주의</span></p>
       </section>
     </aside>
-    <section class="viewport" id="viewport" aria-label="机房视口" data-view="1">
+    <section class="viewport" id="viewport" aria-label="데이터센터 룸 뷰포트" data-view="1">
       <div id="scene-host"></div>
       <div class="scene-dimmer" aria-hidden="true"></div>
       <div id="device-host" hidden></div>
-      <section class="rack-units" id="rack-units" aria-label="柜内设备" hidden>
-        <header class="section-head"><h2>柜内设备</h2><span class="section-meta" id="rack-units-meta"></span></header>
+      <section class="rack-units" id="rack-units" aria-label="랙 내부 장비" hidden>
+        <header class="section-head"><h2>랙 내부 장비</h2><span class="section-meta" id="rack-units-meta"></span></header>
         <ul class="rack-unit-list" id="rack-unit-list"></ul>
       </section>
       <header class="viewport-top">
-        <div class="scene-title"><h2 id="scene-title">主机房</h2><span id="scene-context">DC-01 / 4 排 × 6 列</span></div>
+        <div class="scene-title"><h2 id="scene-title">메인 룸</h2><span id="scene-context">DC-01 / 4열 × 6행</span></div>
         <div class="view-control">
-          <span class="current-view" id="view-name" aria-live="polite">上帝视角</span>
-          <nav class="view-nav" aria-label="切换视角">
-            <button type="button" data-view="1" aria-label="上帝视角" aria-keyshortcuts="1" aria-pressed="true"><kbd>1</kbd>全场</button>
-            <button type="button" data-view="2" aria-label="第一视角" aria-keyshortcuts="2" aria-pressed="false"><kbd>2</kbd>通道</button>
-            <button type="button" data-view="3" aria-label="单柜视角" aria-keyshortcuts="3" aria-pressed="false"><kbd>3</kbd>单柜</button>
-            <button type="button" data-view="4" aria-label="单机视角" aria-keyshortcuts="4" aria-pressed="false"><kbd>4</kbd>单机</button>
-            <button type="button" data-view="5" aria-label="机内视角" aria-keyshortcuts="5" aria-pressed="false"><kbd>5</kbd>机内</button>
+          <span class="current-view" id="view-name" aria-live="polite">전체 시점</span>
+          <nav class="view-nav" aria-label="시점 전환">
+            <button type="button" data-view="1" aria-label="전체 시점" aria-keyshortcuts="1" aria-pressed="true"><kbd>1</kbd>전체</button>
+            <button type="button" data-view="2" aria-label="1인칭 시점" aria-keyshortcuts="2" aria-pressed="false"><kbd>2</kbd>통로</button>
+            <button type="button" data-view="3" aria-label="단일 랙 시점" aria-keyshortcuts="3" aria-pressed="false"><kbd>3</kbd>단일 랙</button>
+            <button type="button" data-view="4" aria-label="단독 시점" aria-keyshortcuts="4" aria-pressed="false"><kbd>4</kbd>단독</button>
+            <button type="button" data-view="5" aria-label="내부 시점" aria-keyshortcuts="5" aria-pressed="false"><kbd>5</kbd>내부</button>
           </nav>
         </div>
       </header>
-      <footer class="viewport-bottom"><span class="scene-hint" id="scene-hint"></span><div class="legend" id="legend" aria-label="数据图例"></div></footer>
+      <footer class="viewport-bottom"><span class="scene-hint" id="scene-hint"></span><div class="legend" id="legend" aria-label="데이터 범례"></div></footer>
     </section>
-    <aside class="column column-right" aria-label="机柜与供配电">
+    <aside class="column column-right" aria-label="랙과 전원 공급·배전">
       <section class="panel">
-        <header class="section-head"><h2>选中机柜</h2><span class="section-meta" id="rack-location"></span></header>
+        <header class="section-head"><h2>선택한 랙</h2><span class="section-meta" id="rack-location"></span></header>
         <div class="detail">
           <div class="rack-heading"><div><strong id="rack-id"></strong><small id="rack-u"></small></div><span class="rack-state" id="rack-state"></span></div>
           <div class="rack-metrics" id="rack-metrics"></div>
-          <div class="rack-workload"><span>承载业务</span><b id="rack-work"></b></div>
-          <button type="button" class="detail-action" id="inspect-rack">查看柜内设备 <span aria-hidden="true">↗</span></button>
+          <div class="rack-workload"><span>수용 비즈니스</span><b id="rack-work"></b></div>
+          <button type="button" class="detail-action" id="inspect-rack">랙 내부 장비 보기 <span aria-hidden="true">↗</span></button>
         </div>
       </section>
       <section class="panel">
-        <header class="section-head"><h2>供配电</h2><span class="section-meta">UPS A / B</span></header>
+        <header class="section-head"><h2>전원 공급·배전</h2><span class="section-meta">UPS A / B</span></header>
         <div class="power-body">
-          <div class="power-source"><b>双路供电</b><span>230 V / PF 0.95</span></div>
+          <div class="power-source"><b>이중 전원 공급</b><span>230 V / PF 0.95</span></div>
           <div class="power-path" id="power-path"></div>
-          <div class="power-total"><span>两路合计</span><b id="power-total"></b></div>
+          <div class="power-total"><span>두 회로 합계</span><b id="power-total"></b></div>
           <div class="power-rack" id="power-rack"></div>
         </div>
       </section>
     </aside>
   </div>
-  <section class="charts" aria-label="机房统计图表">
+  <section class="charts" aria-label="데이터센터 룸 통계 차트">
     <section class="panel chart-panel">
-      <header class="section-head"><h2>回风温度趋势</h2><span class="section-meta" id="chart-return-meta"></span></header>
+      <header class="section-head"><h2>리턴 온도 추이</h2><span class="section-meta" id="chart-return-meta"></span></header>
       <div class="chart-host" id="chart-return"></div>
     </section>
     <section class="panel chart-panel">
-      <header class="section-head"><h2>总电流趋势</h2><span class="section-meta" id="chart-current-meta"></span></header>
+      <header class="section-head"><h2>총 전류 추이</h2><span class="section-meta" id="chart-current-meta"></span></header>
       <div class="chart-host" id="chart-current"></div>
     </section>
     <section class="panel chart-panel">
-      <header class="section-head"><h2>各柜负载</h2><span class="section-meta" id="chart-load-meta"></span></header>
+      <header class="section-head"><h2>각 랙 부하</h2><span class="section-meta" id="chart-load-meta"></span></header>
       <div class="chart-host" id="chart-load"></div>
     </section>
   </section>
-  <footer class="statusbar"><span><i class="dot" aria-hidden="true"></i>DC-01 / 主机房</span><span>按 1–5 切换视角　·　点击机柜查看详情</span></footer>
+  <footer class="statusbar"><span><i class="dot" aria-hidden="true"></i>DC-01 / 메인 룸</span><span>1–5로 시점 전환　·　랙을 클릭해 상세 보기</span></footer>
 </main>
 <script>
 'use strict';
@@ -1269,11 +1269,11 @@ function createRoom(host, { onRack, onDevice }) {
   label(backWall, 'dc-room-wall-text', 'DATA HALL · A');
   plane(world, 'dc-room-wall', roomLength, roomHeight, -roomWidth / 2, -roomHeight / 2, 0, 'rotateY(90deg)');
   plane(world, 'dc-room-entry', 67, 134, -164, -67, wallZ + 2);
-  plane(world, 'dc-room-exit', 39, 10, -164, -145, wallZ + 3).textContent = '安全出口';
+  plane(world, 'dc-room-exit', 39, 10, -164, -145, wallZ + 3).textContent = '비상 출구';
 
   for (const [index, x] of aisleCenters.entries()) {
     floorPlane('dc-room-tape', 76, 571, x, -.15, 0);
-    floorPlane('dc-room-lane-mark', 76, 21, x, -.2, 298).textContent = `冷通道 ${index + 1}`;
+    floorPlane('dc-room-lane-mark', 76, 21, x, -.2, 298).textContent = `콜드 아일 ${index + 1}`;
     floorPlane('dc-room-bridge', 26, roomLength - 59, x, trayY, -13);
     floorPlane('dc-room-bus', 1.6, roomLength - 59, x - 9, trayY - .25, -13);
     floorPlane('dc-room-bus', 1.6, roomLength - 59, x + 9, trayY - .25, -13);
@@ -1402,8 +1402,8 @@ function createRoom(host, { onRack, onDevice }) {
     label(door, 'dc-room-rack-code', record.id);
     const faces = [lid, door, left, right, rear];
     for (const face of faces) {
-      face.setAttribute('aria-label', `机柜 ${record.id}`);
-      face.title = `查看机柜 ${record.id}`;
+      face.setAttribute('aria-label', `랙 ${record.id}`);
+      face.title = `랙 ${record.id} 보기`;
       face.tabIndex = face === lid ? 0 : -1;
       face.addEventListener('click', () => onRack(index));
     }
@@ -1678,7 +1678,7 @@ function createRoom(host, { onRack, onDevice }) {
       if (state.mode === 'current') cabinet.amp.textContent = ampReading;
       const detail = state.mode === 'current' ? ampReading : record.toneLabel;
       for (const face of cabinet.faces) {
-        face.title = detail ? `查看 ${record.id} · ${detail}` : `查看 ${record.id}`;
+        face.title = detail ? `${record.id} · ${detail} 보기` : `${record.id} 보기`;
       }
       if (isOpen) {
         fillInterior(cabinet);
@@ -1705,10 +1705,10 @@ function createRoom(host, { onRack, onDevice }) {
 /* END_SCENE_JS */
 /* DEVICE_JS */
 const devicePanelTypes = {
-  server: { label: '计算服务器', sockets: '双路处理器', bays: 8, ports: 4, fans: 6, memory: 'DDR5 DIMM', memoryLabel: '16 个内存插槽', supply: '800 W × 2', intake: '前进风', cpu: ['CPU 1', 'CPU 2'], groups: ['NVMe 硬盘槽', '管理接口', '系统指示灯'] },
-  switch: { label: '核心交换机', sockets: '双交换控制器', bays: 0, ports: 48, fans: 5, memory: '转发缓存', memoryLabel: '16 个缓存模块', supply: '400 W × 2', intake: '端口侧进风', cpu: ['ASIC 1', 'ASIC 2'], groups: ['10G RJ45 接口', 'QSFP+ 上联', '系统指示灯'] },
-  storage: { label: '存储阵列', sockets: '双存储控制器', bays: 24, ports: 4, fans: 5, memory: 'ECC 缓存', memoryLabel: '16 个缓存模块', supply: '1200 W × 2', intake: '前进风', cpu: ['CTL A', 'CTL B'], groups: ['SAS 硬盘槽', '管理接口', '系统指示灯'] },
-  blade: { label: '刀片服务器', sockets: '双路处理器', bays: 16, ports: 2, fans: 8, memory: 'DDR5 DIMM', memoryLabel: '16 个内存插槽', supply: '1600 W × 2', intake: '前进风', cpu: ['CPU 1', 'CPU 2'], groups: ['计算节点', '管理接口', '系统指示灯'] },
+  server: { label: '컴퓨트 서버', sockets: '듀얼 프로세서', bays: 8, ports: 4, fans: 6, memory: 'DDR5 DIMM', memoryLabel: '메모리 슬롯 16개', supply: '800 W × 2', intake: '전면 흡기', cpu: ['CPU 1', 'CPU 2'], groups: ['NVMe 드라이브 베이', '관리 포트', '시스템 표시등'] },
+  switch: { label: '코어 스위치', sockets: '듀얼 스위치 컨트롤러', bays: 0, ports: 48, fans: 5, memory: '포워딩 버퍼', memoryLabel: '캐시 모듈 16개', supply: '400 W × 2', intake: '포트 측 흡기', cpu: ['ASIC 1', 'ASIC 2'], groups: ['10G RJ45 포트', 'QSFP+ 업링크', '시스템 표시등'] },
+  storage: { label: '스토리지 어레이', sockets: '듀얼 스토리지 컨트롤러', bays: 24, ports: 4, fans: 5, memory: 'ECC 캐시', memoryLabel: '캐시 모듈 16개', supply: '1200 W × 2', intake: '전면 흡기', cpu: ['CTL A', 'CTL B'], groups: ['SAS 드라이브 베이', '관리 포트', '시스템 표시등'] },
+  blade: { label: '블레이드 서버', sockets: '듀얼 프로세서', bays: 16, ports: 2, fans: 8, memory: 'DDR5 DIMM', memoryLabel: '메모리 슬롯 16개', supply: '1600 W × 2', intake: '전면 흡기', cpu: ['CPU 1', 'CPU 2'], groups: ['컴퓨트 노드', '관리 포트', '시스템 표시등'] },
 };
 
 function devicePanelRepeat(count, render) {
@@ -1722,10 +1722,10 @@ function devicePanelEscape(value) {
 
 function devicePanelMetrics(device) {
   const values = [
-    ['进风温度', Number(device.temp).toFixed(1), '°C', 'cool'],
-    ['排风温度', Number(device.exhaust).toFixed(1), '°C', 'warm'],
-    ['实时功耗', Number(device.power).toFixed(2), 'kW', 'power'],
-    ['当前负载', Number(device.load).toFixed(0), '%', 'load'],
+    ['흡기 온도', Number(device.temp).toFixed(1), '°C', 'cool'],
+    ['배기 온도', Number(device.exhaust).toFixed(1), '°C', 'warm'],
+    ['실시간 소비전력', Number(device.power).toFixed(2), 'kW', 'power'],
+    ['현재 부하', Number(device.load).toFixed(0), '%', 'load'],
   ];
   return values.map(([label, value, unit, color]) => `
     <div class="dcp-metric dcp-${color}">
@@ -1739,7 +1739,7 @@ function devicePanelBays(device, profile) {
     return `
       <div class="dcp-port-array" style="--per-row:24">
         ${devicePanelRepeat(profile.ports, index => `
-          <span class="dcp-front-port ${index % 13 < 10 ? 'dcp-linked' : ''}" title="端口 ${index + 1}">
+          <span class="dcp-front-port ${index % 13 < 10 ? 'dcp-linked' : ''}" title="포트 ${index + 1}">
             <i></i>${index + 1}
           </span>`)}
       </div>`;
@@ -1748,7 +1748,7 @@ function devicePanelBays(device, profile) {
   const perRow = device.type === 'storage' ? 12 : device.type === 'blade' ? 16 : 8;
   return `<div class="dcp-bay-array" style="--per-row:${perRow}">
     ${devicePanelRepeat(profile.bays, index => {
-      const warning = device.health === '注意' && index === 2;
+      const warning = device.health === '주의' && index === 2;
       const idle = (device.type === 'blade' && index >= 14) || (device.type === 'storage' && index >= 22);
       return `<span class="dcp-bay${warning ? ' dcp-bay-warn' : ''}${idle ? ' dcp-bay-idle' : ''}" title="${profile.groups[0]} ${index + 1}">
         <span class="dcp-bay-grille"></span><i></i><b>${String(index + 1).padStart(2, '0')}</b>
@@ -1778,16 +1778,16 @@ function devicePanelFront(device, profile) {
             <div class="dcp-statusbar" aria-label="${profile.groups[2]}">
               <span><i></i>PWR</span>
               <span><i></i>NET</span>
-              <span><i class="${device.health === '注意' ? 'dcp-alert-led' : 'dcp-off-led'}"></i>ALM</span>
+              <span><i class="${device.health === '주의' ? 'dcp-alert-led' : 'dcp-off-led'}"></i>ALM</span>
             </div>
             <div class="dcp-front-ear" aria-hidden="true"></div>
           </div>
           <div class="dcp-front-rail"></div>
         </div>
         <div class="dcp-front-callouts">
-          <div><b>${profile.groups[0]}</b><span>${isSwitch ? profile.ports : profile.bays} 个</span></div>
-          <div><b>${profile.groups[1]}</b><span>${portCount} 个</span></div>
-          <div><b>${profile.groups[2]}</b><span>3 个</span></div>
+          <div><b>${profile.groups[0]}</b><span>${isSwitch ? profile.ports : profile.bays} 개</span></div>
+          <div><b>${profile.groups[1]}</b><span>${portCount} 개</span></div>
+          <div><b>${profile.groups[2]}</b><span>3 개</span></div>
         </div>
       </div>
     </div>`;
@@ -1795,7 +1795,7 @@ function devicePanelFront(device, profile) {
 
 function devicePanelInterior(device, profile) {
   const usesDrives = profile.bays > 0;
-  const frontLabel = usesDrives ? '驱动器背板' : '交换端口背板';
+  const frontLabel = usesDrives ? '드라이브 백플레인' : '스위치 포트 백플레인';
   const chips = profile.cpu.map(label => `
     <div class="dcp-chip-row">
       <div class="dcp-dimms" aria-hidden="true">${devicePanelRepeat(4, () => '<i></i>')}</div>
@@ -1806,11 +1806,11 @@ function devicePanelInterior(device, profile) {
   return `
     <div class="dcp-figure dcp-open-figure">
       <div class="dcp-air-track">
-        <strong>${profile.intake} <b>${Number(device.temp).toFixed(1)} °C</b></strong><i></i><strong>后排风 <b>${Number(device.exhaust).toFixed(1)} °C</b></strong>
+        <strong>${profile.intake} <b>${Number(device.temp).toFixed(1)} °C</b></strong><i></i><strong>후방 배기 <b>${Number(device.exhaust).toFixed(1)} °C</b></strong>
       </div>
-      <div class="dcp-open-layout" aria-label="机箱开盖俯视示意图">
+      <div class="dcp-open-layout" aria-label="섀시 커버 오픈 평면 도식">
         <div class="dcp-open-labels" aria-hidden="true">
-          <span>${frontLabel}</span><span>风扇墙</span><span>${profile.sockets} · ${profile.memory}</span><span>冗余电源</span>
+          <span>${frontLabel}</span><span>팬 월</span><span>${profile.sockets} · ${profile.memory}</span><span>이중화 전원</span>
         </div>
         <div class="dcp-open-hardware">
           <div class="dcp-open-front">
@@ -1830,8 +1830,8 @@ function devicePanelInterior(device, profile) {
           </div>
         </div>
         <div class="dcp-open-specs">
-          <span>${usesDrives ? profile.bays + ' 槽位' : profile.ports + ' 个端口'}</span>
-          <span>${profile.fans} 个风扇</span>
+          <span>${usesDrives ? profile.bays + ' 슬롯' : profile.ports + ' 개 포트'}</span>
+          <span>${profile.fans} 개 팬</span>
           <span>${profile.memoryLabel}</span>
           <span>${profile.supply}</span>
         </div>
@@ -1850,15 +1850,15 @@ function renderDevicePanel(host, rack, device, view, onView) {
   const position = rackStart === rackEnd ? `U${rackStart}` : `U${rackStart}–U${rackEnd}`;
 
   host.innerHTML = `
-    <section class="dcp-panel" aria-label="${isOpen ? '设备内部' : '设备前面板'}">
+    <section class="dcp-panel" aria-label="${isOpen ? '장비 내부' : '장비 전면 패널'}">
       <header class="dcp-header">
         <div class="dcp-identity">
           <div class="dcp-location">${devicePanelEscape(rack.id)}<span></span>${position}<span></span>${profile.label}</div>
-          <div class="dcp-title">${devicePanelEscape(device.name)} <span class="dcp-health ${health === '注意' ? 'dcp-health-warn' : ''}"><i></i>${health}</span></div>
+          <div class="dcp-title">${devicePanelEscape(device.name)} <span class="dcp-health ${health === '주의' ? 'dcp-health-warn' : ''}"><i></i>${health}</span></div>
         </div>
-        <div class="dcp-views" aria-label="设备视图">
-          <button type="button" data-device-view="4" aria-pressed="${!isOpen}"><span class="dcp-view-icon dcp-view-front" aria-hidden="true"></span>前面板</button>
-          <button type="button" data-device-view="5" aria-pressed="${isOpen}"><span class="dcp-view-icon dcp-view-open" aria-hidden="true"></span>打开机箱</button>
+        <div class="dcp-views" aria-label="장비 뷰">
+          <button type="button" data-device-view="4" aria-pressed="${!isOpen}"><span class="dcp-view-icon dcp-view-front" aria-hidden="true"></span>전면 패널</button>
+          <button type="button" data-device-view="5" aria-pressed="${isOpen}"><span class="dcp-view-icon dcp-view-open" aria-hidden="true"></span>케이스 열기</button>
         </div>
       </header>
       ${isOpen ? devicePanelInterior(device, profile) : devicePanelFront(device, profile)}
@@ -1978,7 +1978,7 @@ const renderCharts = (() => {
       stroke(context, x, plot.top, x, plot.bottom, '#1a2a3a');
       context.setLineDash([]);
       const isLatest = index === totalSteps;
-      chartText(context, isLatest ? '当前' : '−' + (totalSteps - index) + 'h', x, plot.bottom + 14, {
+      chartText(context, isLatest ? '현재' : '−' + (totalSteps - index) + 'h', x, plot.bottom + 14, {
         align: 'center', font: isLatest ? labelFont : numberFont, color: isLatest ? color : chartInk
       });
     }
@@ -2029,7 +2029,7 @@ const renderCharts = (() => {
       dot(context, x, y, 4, color);
       dot(context, x, y, 1.8, '#effdff');
       const offset = totalSteps - surface.hovered;
-      showTooltip(surface, offset ? offset + ' 小时前' : '当前',
+      showTooltip(surface, offset ? offset + ' 시간 전' : '현재',
         values[surface.hovered].toFixed(1) + ' ' + unit, x, y);
     }
   }
@@ -2073,7 +2073,7 @@ const renderCharts = (() => {
         const start = plot.left + groupStart * step;
         stroke(context, start + 5, plot.bottom + 5, end - 5, plot.bottom + 5, color + '5a');
         const rowName = String(rack.id).match(/^[a-z]+/i)?.[0] || String(groupIndex + 1);
-        chartText(context, rowName + ' 排', (start + end) / 2, plot.bottom + 17, {
+        chartText(context, rowName + ' 열', (start + end) / 2, plot.bottom + 17, {
           align: 'center', color, font: labelFont
         });
         groupStart = index + 1;
@@ -2182,13 +2182,13 @@ const renderCharts = (() => {
     const temperature = temperatureOffsets.map(offset => averageExhaust + offset);
     const current = currentFactors.map(factor => totalCurrent * factor);
     getSurface('chart-return', false).update({ values: temperature, unit: '°C', color: '#22d3ee' },
-      '过去 24 小时回风温度趋势，当前平均回风温度 ' + averageExhaust.toFixed(1) + ' °C');
+      '지난 24시간 리턴 온도 추이, 현재 평균 리턴 온도 ' + averageExhaust.toFixed(1) + ' °C');
     getSurface('chart-current', false).update({ values: current, unit: 'A', color: '#669aff' },
-      '过去 24 小时总电流趋势，当前总电流 ' + totalCurrent.toFixed(1) + ' A');
+      '지난 24시간 총 전류 추이, 현재 총 전류 ' + totalCurrent.toFixed(1) + ' A');
     const selectedRack = racks[state.rack];
-    const selectedLabel = selectedRack ? '当前选中 ' + selectedRack.id + '，负载 ' + selectedRack.load + '%。' : '';
+    const selectedLabel = selectedRack ? '현재 선택 ' + selectedRack.id + ', 부하 ' + selectedRack.load + '%。' : '';
     getSurface('chart-load', true).update({ racks, selected: state.rack, onRack },
-      racks.length + ' 台机柜负载。' + selectedLabel + '使用左右方向键浏览，按回车键选中。');
+      racks.length + ' 대 랙 부하.' + selectedLabel + '좌우 방향키로 탐색하고 엔터 키로 선택하세요.');
   };
 })();
 /* END_CHARTS_JS */
@@ -2201,17 +2201,17 @@ const renderCharts = (() => {
   const colors = ['#39d6ad', '#22d3ee', '#f2cd68', '#f49855', '#fb6578'];
   const band = (label, range, limit, index) => ({ label, range, limit, color: colors[index] });
   const modes = {
-    temp: { title: '进风温度 °C', key: 'temp', bands: [
-      band('凉', '≤22', 22, 0), band('正常', '>22–29', 29, 1),
-      band('偏热', '>29–33', 33, 2), band('注意', '>33–37', 37, 3),
-      band('超温', '>37', Infinity, 4)
+    temp: { title: '흡기 온도 °C', key: 'temp', bands: [
+      band('차가움', '≤22', 22, 0), band('정상', '>22–29', 29, 1),
+      band('다소 뜨거움', '>29–33', 33, 2), band('주의', '>33–37', 37, 3),
+      band('과온', '>37', Infinity, 4)
     ] },
-    load: { title: '机柜负载 %', key: 'load', bands: [
-      band('低', '≤40', 40, 0), band('中', '>40–60', 60, 1),
-      band('高', '>60–75', 75, 2), band('繁忙', '>75–85', 85, 3),
-      band('超阈值', '>85', Infinity, 4)
+    load: { title: '랙 부하 %', key: 'load', bands: [
+      band('낮음', '≤40', 40, 0), band('중간', '>40–60', 60, 1),
+      band('높음', '>60–75', 75, 2), band('혼잡', '>75–85', 85, 3),
+      band('임계값 초과', '>85', Infinity, 4)
     ] },
-    current: { title: '单柜电流 A', key: 'amps', bands: [
+    current: { title: '단일 랙 전류 A', key: 'amps', bands: [
       band('', '≤12', 12, 0), band('', '>12–16', 16, 1),
       band('', '>16–20', 20, 2), band('', '>20–24', 24, 3),
       band('', '>24', Infinity, 4)
@@ -2220,21 +2220,21 @@ const renderCharts = (() => {
   const getBand = (rack, mode) => modes[mode].bands.find(item => rack[modes[mode].key] <= item.limit);
 
   const groups = [
-    { letter: 'A', temps: [22.0, 23.2, 24.6, 23.9, 25.8, 26.1], loads: [36, 47, 53, 62, 58, 60], apps: ['身份认证', '业务网关', '应用服务', '缓存服务', '消息队列', '日志采集'] },
-    { letter: 'B', temps: [24.9, 26.2, 28.7, 30.8, 28.3, 35.4], loads: [52, 56, 87, 72, 68, 78], apps: ['会话管理', '内容分发', '批量计算', '核心交易', '在线查询', '实时分析'] },
-    { letter: 'C', temps: [23.7, 34.8, 27.6, 31.7, 28.2, 26.9], loads: [40, 77, 61, 74, 68, 58], apps: ['指标存储', '对象存储', '检索服务', '聚合计算', '关系数据库', '容器集群'] },
-    { letter: 'D', temps: [21.4, 24.8, 25.4, 32.2, 38.6, 29.4], loads: [38, 49, 56, 76, 83, 65], apps: ['任务编排', '数据备份', '快照管理', '报表计算', '数据处理', '异步调度'] }
+    { letter: 'A', temps: [22.0, 23.2, 24.6, 23.9, 25.8, 26.1], loads: [36, 47, 53, 62, 58, 60], apps: ['인증', '비즈니스 게이트웨이', '애플리케이션 서비스', '캐시 서비스', '메시지 큐', '로그 수집'] },
+    { letter: 'B', temps: [24.9, 26.2, 28.7, 30.8, 28.3, 35.4], loads: [52, 56, 87, 72, 68, 78], apps: ['세션 관리', '콘텐츠 배포', '배치 연산', '코어 트랜잭션', '온라인 조회', '실시간 분석'] },
+    { letter: 'C', temps: [23.7, 34.8, 27.6, 31.7, 28.2, 26.9], loads: [40, 77, 61, 74, 68, 58], apps: ['지표 저장', '오브젝트 스토리지', '검색 서비스', '집계 연산', '관계형 데이터베이스', '컨테이너 클러스터'] },
+    { letter: 'D', temps: [21.4, 24.8, 25.4, 32.2, 38.6, 29.4], loads: [38, 49, 56, 76, 83, 65], apps: ['작업 오케스트레이션', '데이터 백업', '스냅샷 관리', '리포트 연산', '데이터 처리', '비동기 스케줄링'] }
   ];
   // Device starts are numbered from the bottom of a 42U rack.
   const profiles = [
-    ['SW', 'switch', '汇聚交换机', 41, 2, .05],
-    ['SV', 'server', '计算服务器', 37, 2, .15],
-    ['SV', 'server', '业务服务器', 33, 2, .14],
-    ['SW', 'switch', '接入交换机', 29, 2, .04],
-    ['ST', 'storage', '磁盘阵列', 24, 4, .14],
-    ['SV', 'server', '应用服务器', 18, 4, .14],
-    ['BL', 'blade', '刀片机箱', 10, 6, .2],
-    ['ST', 'storage', '备份阵列', 3, 4, .12]
+    ['SW', 'switch', '어그리게이션 스위치', 41, 2, .05],
+    ['SV', 'server', '컴퓨트 서버', 37, 2, .15],
+    ['SV', 'server', '비즈니스 서버', 33, 2, .14],
+    ['SW', 'switch', '액세스 스위치', 29, 2, .04],
+    ['ST', 'storage', '디스크 어레이', 24, 4, .14],
+    ['SV', 'server', '애플리케이션 서버', 18, 4, .14],
+    ['BL', 'blade', '블레이드 섀시', 10, 6, .2],
+    ['ST', 'storage', '백업 어레이', 3, 4, .12]
   ];
   const racks = groups.flatMap((group, row) => group.temps.map((temp, col) => {
     const id = `${group.letter}-${String(col + 1).padStart(2, '0')}`;
@@ -2246,7 +2246,7 @@ const renderCharts = (() => {
       id: `${id}-${prefix}${String(index + 1).padStart(2, '0')}`, type, name, start, units,
       temp: round(temp + .3 + (index % 4) * .4),
       exhaust: round(exhaust + (index % 5 - 2) * .32),
-      health: temp > 37 || (load > 85 && index === 1) ? '注意' : '正常',
+      health: temp > 37 || (load > 85 && index === 1) ? '주의' : '정상',
       load: Math.min(99, load + (index % 5 - 2) * 3),
       power: round(power * fraction, 2)
     }));
@@ -2263,14 +2263,14 @@ const renderCharts = (() => {
   const alertTimes = ['14:31:42', '14:29:17', '14:26:09', '14:23:51'];
   const alerts = racks.flatMap((rack, index) => {
     const items = [];
-    if (rack.temp > 33) items.push({ rack, index, high: rack.temp > 37, title: rack.temp > 37 ? '进风超温' : '进风偏高', value: `进风 ${number(rack.temp)} °C` });
-    if (rack.load > 85) items.push({ rack, index, high: false, title: '负载超阈值', value: `负载 ${rack.load}%` });
+    if (rack.temp > 33) items.push({ rack, index, high: rack.temp > 37, title: rack.temp > 37 ? '흡기 과온' : '흡기 온도 높음', value: `흡기 ${number(rack.temp)} °C` });
+    if (rack.load > 85) items.push({ rack, index, high: false, title: '부하 임계값 초과', value: `부하 ${rack.load}%` });
     return items;
   }).sort((a, b) => Number(b.high) - Number(a.high) || b.rack.temp - a.rack.temp);
   const state = { view: 1, rack: 9, device: 1, mode: 'temp' };
   const rememberedDevice = racks.map(() => 1);
-  const viewNames = ['上帝视角', '第一视角', '单柜视角', '单机视角', '机内视角'];
-  const viewHints = ['点击机柜，或按 2 进入冷通道', '冷通道 · 人眼高度', '点击设备进入单机视角', '查看设备面板，或按 5 打开机盖', '查看主板、气流与冗余电源'];
+  const viewNames = ['전체 시점', '1인칭 시점', '단일 랙 시점', '단독 시점', '내부 시점'];
+  const viewHints = ['랙을 클릭하거나 2를 눌러 콜드 아일로', '콜드 아일 · 눈높이', '장비를 클릭해 단독 시점으로', '장비 패널을 보거나 5를 눌러 커버 열기', '메인보드, 기류와 이중화 전원 보기'];
   const viewButtons = [...document.querySelectorAll('.view-nav button')];
   const modeButtons = [...document.querySelectorAll('.mode-nav button')];
   const zoneButtons = [];
@@ -2286,13 +2286,13 @@ const renderCharts = (() => {
 
   function renderOverview() {
     const kpis = [
-      ['机柜总数', racks.length, '台', '4 排 × 6 列'],
-      ['平均进风', number(totals.intake), '°C', '机柜正面'],
-      ['平均回风', number(totals.return), '°C', '机柜背部'],
-      ['平均负载', number(totals.load), '%', '设备利用率'],
-      ['总电流', number(totals.amps), 'A', '机柜合计'],
-      ['IT 总功率', number(totals.power, 2), 'kW', '机柜合计'],
-      ['活跃告警', alerts.length, '条', `${alerts.filter(item => item.high).length} 条严重`, 'alarm']
+      ['랙 총수', racks.length, '대', '4열 × 6행'],
+      ['평균 흡기', number(totals.intake), '°C', '랙 전면'],
+      ['평균 리턴', number(totals.return), '°C', '랙 후면'],
+      ['평균 부하', number(totals.load), '%', '장비 이용률'],
+      ['총 전류', number(totals.amps), 'A', '랙 합계'],
+      ['IT 총 전력', number(totals.power, 2), 'kW', '랙 합계'],
+      ['활성 경보', alerts.length, '건', `${alerts.filter(item => item.high).length} 건 심각`, 'alarm']
     ];
     $('kpis').innerHTML = kpis.map(([label, value, unit, note, style = '']) =>
       `<div class="kpi ${style}"><div><div class="kpi-label">${label}</div><div class="kpi-value">${value}<small>${unit}</small></div></div><span class="kpi-note">${note}</span></div>`
@@ -2305,12 +2305,12 @@ const renderCharts = (() => {
         const label = `${rack.id} · ${number(rack.temp)} °C`;
         return `<button type="button" class="zone-unit" data-rack="${index}" aria-pressed="false" aria-label="${label}" title="${label}" style="--tile:${getBand(rack, 'temp').color}">${rack.id.slice(-2)}</button>`;
       }).join('');
-      return `<div class="zone"><div class="zone-text"><span>${group.letter} 区</span><span><b>${number(mean)}</b> <small>°C</small></span></div><div class="zone-strip">${tiles}</div></div>`;
+      return `<div class="zone"><div class="zone-text"><span>${group.letter} 구역</span><span><b>${number(mean)}</b> <small>°C</small></span></div><div class="zone-strip">${tiles}</div></div>`;
     }).join('');
     zoneButtons.push(...$('zones').querySelectorAll('button'));
     zoneButtons.forEach(button => button.addEventListener('click', () => selectRack(Number(button.dataset.rack))));
 
-    $('alert-count').textContent = `${alerts.length} 条活跃`;
+    $('alert-count').textContent = `${alerts.length} 건 활성`;
     $('alerts').innerHTML = alerts.map(({ rack, index, high, title, value }, alertIndex) =>
       `<button type="button" class="alert-row" style="--severity:var(--${high ? 'red' : 'orange'})" data-alert-rack="${index}"><i class="dot" aria-hidden="true"></i><span class="alert-text"><span class="alert-title">${rack.id} · ${title}</span><span class="alert-subtitle">${value}</span></span><time class="alert-time" datetime="${alertTimes[alertIndex]}">${alertTimes[alertIndex]}</time></button>`
     ).join('');
@@ -2326,12 +2326,12 @@ const renderCharts = (() => {
     ];
     $('power-path').innerHTML = feeds.map(feed => {
       const share = Math.round(feed.power / totals.power * 100);
-      return `<div class="feed" style="--feed:${feed.color};--feed-share:${share}%"><span>UPS-${feed.id}<small>${share}% 分流</small></span><strong>${number(feed.amps)}<small>A</small></strong><p>${number(feed.power, 2)} kW</p><div class="feed-meter" aria-hidden="true"><i></i></div></div>`;
+      return `<div class="feed" style="--feed:${feed.color};--feed-share:${share}%"><span>UPS-${feed.id}<small>${share}% 분배</small></span><strong>${number(feed.amps)}<small>A</small></strong><p>${number(feed.power, 2)} kW</p><div class="feed-meter" aria-hidden="true"><i></i></div></div>`;
     }).join('');
     $('power-total').textContent = `${number(totals.amps)} A  /  ${number(totals.power, 2)} kW`;
-    $('chart-return-meta').textContent = `近 24 小时 / ${number(totals.return)} °C`;
-    $('chart-current-meta').textContent = `近 24 小时 / ${number(totals.amps)} A`;
-    $('chart-load-meta').textContent = `A–D 区 / ${racks.length} 台`;
+    $('chart-return-meta').textContent = `최근 24시간 / ${number(totals.return)} °C`;
+    $('chart-current-meta').textContent = `최근 24시간 / ${number(totals.amps)} A`;
+    $('chart-load-meta').textContent = `A–D 구역 / ${racks.length} 대`;
   }
 
   function renderRack(rack) {
@@ -2339,23 +2339,23 @@ const renderCharts = (() => {
     const used = sum(rack.devices, 'units');
     const isRackView = state.view === 3;
     $('rack-id').textContent = rack.id;
-    $('rack-location').textContent = `${groups[rack.row].letter} 区 · 第 ${rack.col + 1} 列`;
-    $('rack-u').textContent = `42U · 已用 ${used}U · ${rack.devices.length} 台设备`;
+    $('rack-location').textContent = `${groups[rack.row].letter} 구역 · 제 ${rack.col + 1} 행`;
+    $('rack-u').textContent = `42U · 사용 ${used}U · 장비 ${rack.devices.length} 대`;
     $('rack-state').style.setProperty('--status', thermal.color);
     $('rack-state').innerHTML = `<i class="dot" aria-hidden="true"></i>${thermal.label}`;
     const metrics = [
-      ['进风温度', number(rack.temp), '°C', thermal.color],
-      ['出风温度', number(rack.exhaust), '°C'],
-      ['机柜负载', rack.load, '%', getBand(rack, 'load').color],
-      ['机柜电流', number(rack.amps), 'A'],
-      ['IT 功率', number(rack.power, 2), 'kW'],
-      ['进出风温差', number(rack.exhaust - rack.temp), '°C']
+      ['흡기 온도', number(rack.temp), '°C', thermal.color],
+      ['배기 온도', number(rack.exhaust), '°C'],
+      ['랙 부하', rack.load, '%', getBand(rack, 'load').color],
+      ['랙 전류', number(rack.amps), 'A'],
+      ['IT 전력', number(rack.power, 2), 'kW'],
+      ['흡배기 온도차', number(rack.exhaust - rack.temp), '°C']
     ];
     $('rack-metrics').innerHTML = metrics.map(([label, value, unit, color = '#ddecf9']) =>
       `<div class="rack-metric" style="--metric-color:${color}"><small>${label}</small><b>${value}<em>${unit}</em></b></div>`
     ).join('');
     $('rack-work').textContent = rack.app;
-    const action = isRackView ? '查看选中设备' : state.view > 3 ? '返回柜内设备' : '查看柜内设备';
+    const action = isRackView ? '선택한 장비 보기' : state.view > 3 ? '랙 내부 장비로 돌아가기' : '랙 내부 장비 보기';
     $('inspect-rack').innerHTML = `${action} <span aria-hidden="true">↗</span>`;
     const feedA = round(rack.amps * .54);
     $('power-rack').innerHTML = `<p><span>${rack.id} · PDU-A</span><b>${number(feedA)} A</b></p><p><span>${rack.id} · PDU-B</span><b>${number(rack.amps - feedA)} A</b></p>`;
@@ -2364,20 +2364,20 @@ const renderCharts = (() => {
 
   function renderLegend() {
     if (state.mode === 'flow') {
-      $('legend').innerHTML = `<span class="legend-title">数据流</span><span class="legend-item legend-flow" style="--swatch:#22d3ee"><i aria-hidden="true"></i>地面光点表示流动方向</span><span class="legend-item"><b>${racks.length}</b>台参与</span>`;
+      $('legend').innerHTML = `<span class="legend-title">데이터 흐름</span><span class="legend-item legend-flow" style="--swatch:#22d3ee"><i aria-hidden="true"></i>바닥 광점이 흐름 방향을 표시</span><span class="legend-item"><b>${racks.length}</b>대 참여</span>`;
       return;
     }
     const mode = modes[state.mode];
     $('legend').innerHTML = `<span class="legend-title">${mode.title}</span>` + mode.bands.map(item => {
       const count = racks.filter(rack => getBand(rack, state.mode) === item).length;
-      return `<span class="legend-item" style="--swatch:${item.color}"><i aria-hidden="true"></i>${item.label} <em>${item.range}</em><b>${count}</b>台</span>`;
+      return `<span class="legend-item" style="--swatch:${item.color}"><i aria-hidden="true"></i>${item.label} <em>${item.range}</em><b>${count}</b>대</span>`;
     }).join('');
   }
 
   function renderUnitList(rack) {
     $('rack-units').hidden = state.view !== 3;
     if (state.view !== 3) return;
-    $('rack-units-meta').textContent = `${rack.devices.length} 台 / 42U`;
+    $('rack-units-meta').textContent = `${rack.devices.length} 대 / 42U`;
     const typeColors = { switch: '#7daeff', server: '#59d6ec', storage: '#53d9ad', blade: '#b29cff' };
     unitList.innerHTML = rack.devices.map((device, index) => {
       const start = String(device.start).padStart(2, '0');
@@ -2393,15 +2393,15 @@ const renderCharts = (() => {
     $('viewport').dataset.view = state.view;
     $('view-name').textContent = viewNames[state.view - 1];
     $('scene-hint').textContent = viewHints[state.view - 1];
-    $('scene-title').textContent = showDevice ? device.name : state.view === 3 ? `${rack.id} 机柜` : '主机房';
-    $('scene-context').textContent = showDevice ? device.id : state.view === 3 ? 'DC-01 / 42U' : 'DC-01 / 4 排 × 6 列';
+    $('scene-title').textContent = showDevice ? device.name : state.view === 3 ? `${rack.id} 랙` : '메인 룸';
+    $('scene-context').textContent = showDevice ? device.id : state.view === 3 ? 'DC-01 / 42U' : 'DC-01 / 4열 × 6행';
     viewButtons.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.view) === state.view));
     modeButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === state.mode));
     renderRack(rack);
     renderLegend();
     renderUnitList(rack);
     const coloredRacks = racks.map(item => {
-      const style = state.mode === 'flow' ? { color: '#51839e', label: '数据流' } : getBand(item, state.mode);
+      const style = state.mode === 'flow' ? { color: '#51839e', label: '데이터 흐름' } : getBand(item, state.mode);
       return { ...item, color: style.color, toneLabel: style.label };
     });
     room.update(coloredRacks, state);
