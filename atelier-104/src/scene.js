@@ -8,7 +8,7 @@ export function createKeyboardScene(host, initial, onPress) {
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.8)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.setClearColor(0x000000,0); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
-  host.appendChild(renderer.domElement); renderer.domElement.setAttribute('aria-label','原创 104 键机械键盘 3D 模型，拖动旋转、滚轮缩放，点击键帽体验');
+  host.appendChild(renderer.domElement); renderer.domElement.setAttribute('aria-label','오리지널 104키 기계식 키보드 3D 모델. 드래그 회전, 휠 확대/축소, 키캡을 눌러 체험');
   const camera=new THREE.PerspectiveCamera(34,1,.1,150);
   const controls=new OrbitControls(camera,renderer.domElement); controls.enableDamping=true; controls.dampingFactor=.09; controls.minDistance=18;controls.maxDistance=47;controls.maxPolarAngle=Math.PI*.49;controls.minPolarAngle=.06;controls.enablePan=false;
   scene.add(new THREE.HemisphereLight(0xffffff,0x7c8a80,1.8));
