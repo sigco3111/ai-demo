@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // Photo-informed, stylized banyan; dimensions and position are illustrative.
 export function createHeartTree() {
   const tree = new THREE.Group();
-  tree.name = '南后街爱心树';
+  tree.name = '난허우제 하트 트리';
   const bark = new THREE.MeshStandardMaterial({ color: '#665c46', roughness: 1 });
   const stone = new THREE.MeshStandardMaterial({ color: '#a7a38b', roughness: 1 });
   const leaves = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .92 });
