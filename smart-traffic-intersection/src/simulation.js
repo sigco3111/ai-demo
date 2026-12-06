@@ -16,8 +16,8 @@ export class TrafficSimulation {
     this.timingAdjustment = null; this.lastAllocation = { ns: 22, ew: 14 }; this.lastAdjustment = 0; this.cycleCount = 1;
     for (const dir of ['N','S','E','W']) for (let i = 0; i < (dir === 'N' || dir === 'S' ? 4 : 3); i++) this.spawnCar(dir, -15 - i * 6.5);
     this.spawnCar('N', 4); this.spawnCar('S', 21); this.spawnCar('W', 25);
-    this.log('感知系统已就绪', '4 组摄像头与毫米波雷达持续跟踪车流', 'sense');
-    this.log('南北方向绿灯放行', '自适应配时已开启，实时评估双向交通需求', 'signal');
+    this.log('감지 시스템 준비 완료', '4조의 카메라와 밀리미터파 레이더가 차량 흐름을 계속 추적합니다', 'sense');
+    this.log('남북 방향 녹색등 통행', '적응형 배시가 켜졌습니다. 양방향 교통 수요를 실시간으로 평가합니다', 'signal');
     this.sampleHistory();
   }
   random() { this.rng = (1664525 * this.rng + 1013904223) >>> 0; return this.rng / 4294967296; }
@@ -29,12 +29,12 @@ export class TrafficSimulation {
     const holding = remaining <= CLOCK_EPSILON && (this.phase === 'ALL_RED' || (this.isGreen && this.pedPhase !== 'IDLE'));
     return {
       seconds, remaining, holding,
-      text: holding ? (this.isGreen ? '过街保护中' : '清空中') : `${seconds}s`,
+      text: holding ? (this.isGreen ? '횡단 보호 중' : '비우는 중') : `${seconds}s`,
       locked: this.isGreen && remaining <= 3 + CLOCK_EPSILON,
       progress: Math.max(0, Math.min(1, remaining / this.phaseDuration)),
     };
   }
-  get phaseLabel() { return ({NS_GREEN:'南北通行',EW_GREEN:'东西通行',YELLOW:'黄灯过渡',ALL_RED:'路口清空'})[this.phase]; }
+  get phaseLabel() { return ({NS_GREEN:'남북 통행',EW_GREEN:'동서 통행',YELLOW:'황색등 전환',ALL_RED:'교차로 비우기'})[this.phase]; }
   get isGreen() { return this.phase.endsWith('_GREEN'); }
   signal(axis) { if (this.isGreen && this.activeAxis === axis) return 'green'; if (this.phase === 'YELLOW' && this.activeAxis === axis) return 'yellow'; return 'red'; }
   greenFor(own, other) { return Math.round(Math.min(this.maxGreen, Math.max(9, 12 + own * 0.65 + (own - other) * 0.85))); }
@@ -46,7 +46,7 @@ export class TrafficSimulation {
   addTraffic(axis, count = 6) {
     this.setDemand(axis, Math.max(90, this.demand[axis]));
     for (let i = 0; i < count; i++) this.spawnCar(axis === 'ns' ? (i%2?'S':'N') : (i%2?'E':'W'));
-    this.log(`${axis==='ns'?'南北':'东西'}来车增加`, `注入 ${count} 辆车的需求，雷达将重新评估绿灯时长`, 'sense');
+    this.log(`${axis==='ns'?'남북':'동서'} 유입 차량 증가`, `${count}대의 수요를 투입했습니다. 레이더가 녹색등 시간을 다시 평가합니다`, 'sense');
   }
   spawnCar(dir, position) {
     const lane = this.cars.filter(c => c.dir === dir);
@@ -63,7 +63,7 @@ export class TrafficSimulation {
     const remaining = Math.max(0, this.pedDuration-this.pedElapsed);
     const seconds = Math.max(0, Math.ceil(remaining-CLOCK_EPSILON));
     const holding = this.pedPhase === 'CLEARANCE' && remaining <= CLOCK_EPSILON;
-    return { remaining, seconds, holding, text: holding ? '清空中' : `${seconds}s` };
+    return { remaining, seconds, holding, text: holding ? '비우는 중' : `${seconds}s` };
   }
   crosswalkSignal(id) {
     if (CROSSWALKS[id]?.travelAxis !== this.pedAxis || this.pedPhase === 'IDLE') return 'red';
@@ -73,7 +73,7 @@ export class TrafficSimulation {
     if (!CROSSWALKS[crosswalk] || this.pedestrians.filter(p => p.state !== 'done').length >= 16) return;
     const p = { id: ++this.id, side: this.pedSequence++ % 2, crosswalk, progress: 0, approach: 0, state: 'approach', source, pace: 2.25+this.random()*.3 };
     this.pedestrians.push(p);
-    this.log('行人进入感知区域', `${CROSSWALKS[crosswalk].name}等待区目标跟踪已建立，接近路缘后申请${axisName(CROSSWALKS[crosswalk].travelAxis)}向过街`, 'sense');
+    this.log('보행자가 감지 구역에 들어왔습니다', `${CROSSWALKS[crosswalk].name}대기 구역 목표 추적을 설정했습니다. 연석에 가까워지면 ${axisName(CROSSWALKS[crosswalk].travelAxis)} 방향 횡단을 신청합니다`, 'sense');
     return p;
   }
   requestPedestrian(source = 'button', crosswalk = this.selectedCrosswalk) {
@@ -89,7 +89,7 @@ export class TrafficSimulation {
   registerPedestrian(p) {
     if (p.requestedAt !== undefined) return;
     p.requestedAt = this.time;
-    this.log(p.source === 'sensor' ? '检测到路缘等待行人' : '过街按钮已触发', `${CROSSWALKS[p.crosswalk].name}斑马线申请${axisName(CROSSWALKS[p.crosswalk].travelAxis)}向过街；仅停止冲突方向车流`, 'pedestrian');
+    this.log(p.source === 'sensor' ? '연석에서 대기하는 보행자를 감지했습니다' : '횡단 버튼이 눌렸습니다', `${CROSSWALKS[p.crosswalk].name}횡단보도가 ${axisName(CROSSWALKS[p.crosswalk].travelAxis)} 방향 횡단을 신청했습니다. 충돌 방향 차량 흐름만 멈춥니다`, 'pedestrian');
     if (this.pedPhase === 'WALK' && CROSSWALKS[p.crosswalk].travelAxis === this.pedAxis && this.pedClock.remaining >= ROAD.crossingLength/p.pace+.5) this.admitPedestrian(p);
     this.prioritizePedestrians();
   }
@@ -111,18 +111,18 @@ export class TrafficSimulation {
     this.pedServedThisGreen = true; this.pedProtectionUntil = this.elapsed+13;
     const before = this.phaseDuration; this.phaseDuration = Math.max(this.phaseDuration, this.pedProtectionUntil);
     this.lastAllocation[this.activeAxis] = Math.round(this.phaseDuration);
-    if (this.phaseDuration > before) this.timingAdjustment = { delta: Math.ceil(this.phaseDuration-before), at: this.time, reason: '行人并行保护' };
+    if (this.phaseDuration > before) this.timingAdjustment = { delta: Math.ceil(this.phaseDuration-before), at: this.time, reason: '보행자 병행 보호' };
     this.pendingPedestrians.filter(p => CROSSWALKS[p.crosswalk].travelAxis === this.pedAxis).forEach(p => this.admitPedestrian(p));
-    this.log('平行斑马线已开放', `${axisName(this.pedAxis)}向行人与${axisName(this.activeAxis)}向直行车辆并行，${axisName(oppositeAxis(this.activeAxis))}向车辆保持红灯`, 'pedestrian');
+    this.log('평행 횡단보도를 개방했습니다', `${axisName(this.pedAxis)} 방향 보행자와 ${axisName(this.activeAxis)} 방향 직진 차량이 병행하고, ${axisName(oppositeAxis(this.activeAxis))} 방향 차량은 적색등을 유지합니다`, 'pedestrian');
   }
   updatePedestrianPhase() {
     if (this.pedPhase === 'IDLE' || this.pedClock.remaining > CLOCK_EPSILON) return;
     if (this.pedPhase === 'WALK') {
       this.pedPhase = 'CLEARANCE'; this.pedElapsed = 0; this.pedDuration = 2;
-      this.log('行人进入清空阶段', '人行灯闪烁，禁止新行人进入；平行直行车流继续通行', 'pedestrian');
+      this.log('보행자가 비우기 단계에 들어갔습니다', '보행 신호가 깜빡입니다. 새 보행자 진입 금지. 평행 직진 차량 흐름은 계속 통행합니다', 'pedestrian');
     } else if (!this.pedestrians.some(p => p.state === 'crossing')) {
       this.pedPhase = 'IDLE'; this.pedAxis = null; this.pedElapsed = 0; this.pedDuration = 0;
-      this.log('斑马线已清空', '本次过街完成，解除冲突方向的过街保护', 'pedestrian');
+      this.log('횡단보도가 비워졌습니다', '이번 횡단 완료, 충돌 방향의 횡단 보호를 해제합니다', 'pedestrian');
       this.prioritizePedestrians();
     }
   }
@@ -133,11 +133,11 @@ export class TrafficSimulation {
     this.lastAllocation[axis] = duration; this.lastAdjustment = 0; this.timingAdjustment = null; this.cycleCount++;
     this.pedServedThisGreen = false; this.pedProtectionUntil = 0;
     this.enterPhase(axis.toUpperCase()+'_GREEN', duration); this.prioritizePedestrians();
-    this.log(`${axisName(axis)}方向绿灯放行`, `两个对向直行车道同时放行，分配 ${Math.round(this.phaseDuration)} 秒绿灯`, 'signal');
+    this.log(`${axisName(axis)} 방향 녹색등 통행`, `마주 보는 두 직진 차로를 동시에 통행시키고 ${Math.round(this.phaseDuration)}초의 녹색등을 배정합니다`, 'signal');
   }
   nextPhase() {
     if (this.isGreen) { if (this.pedPhase === 'IDLE') this.enterPhase('YELLOW', 3); }
-    else if (this.phase === 'YELLOW') { this.enterPhase('ALL_RED', 1.5); this.log('进入全红清空', '方向交替：等待已驶入车辆连同车尾驶离冲突区及斑马线', 'signal'); }
+    else if (this.phase === 'YELLOW') { this.enterPhase('ALL_RED', 1.5); this.log('전 방향 적색 비우기 진입', '방향 교체: 이미 진입한 차량이 차미까지 충돌 구역과 횡단보도를 빠져나가기를 기다립니다', 'signal'); }
     else if (this.phase === 'ALL_RED') {
       if (this.cars.some(c => c.p > ROAD.stopPosition && c.p < ROAD.clearancePosition)) return;
       this.startGreen(oppositeAxis(this.activeAxis));
@@ -148,12 +148,12 @@ export class TrafficSimulation {
     const stage = local < 15 ? 0 : local < 27 ? 1 : local < 45 ? 2 : local < 65 ? 3 : local < 82 ? 4 : 5;
     if (stage === this.demoStage) return;
     this.demoStage = stage;
-    if (stage===0) { this.setDemand('ns',66); this.setDemand('ew',34); this.log('自动演示 · 常态运行','观察传感器检测与车辆有序通行','demo'); }
-    if (stage===1) { this.setDemand('ns',95); this.setDemand('ew',20); this.addTraffic('ns',6); this.log('自动演示 · 南北高峰','南北来车增加，自适应延长绿灯','demo'); }
-    if (stage===2) { this.addPedestrian(); this.addPedestrian(); this.log('自动演示 · 行人优先','行人接近等待区后自动触发提前切换','demo'); }
-    if (stage===3) { this.setDemand('ns',22); this.setDemand('ew',88); this.addTraffic('ew',6); this.log('自动演示 · 东西高峰','需求方向改变，重新分配绿灯资源','demo'); }
-    if (stage===4) { this.addPedestrian(); this.log('自动演示 · 感知过街','验证第二次行人自动检测与安全过街','demo'); }
-    if (stage===5) { this.setDemand('ns',48); this.setDemand('ew',48); this.log('自动演示 · 均衡通行','车流恢复均衡，信号继续自适应运行','demo'); }
+    if (stage===0) { this.setDemand('ns',66); this.setDemand('ew',34); this.log('자동 시연 · 평상시 운영','센서 감지와 차량의 질서 있는 통행을 관찰하세요','demo'); }
+    if (stage===1) { this.setDemand('ns',95); this.setDemand('ew',20); this.addTraffic('ns',6); this.log('자동 시연 · 남북 혼잡','남북 유입 차량 증가, 녹색등 적응형 연장','demo'); }
+    if (stage===2) { this.addPedestrian(); this.addPedestrian(); this.log('자동 시연 · 보행자 우선','보행자가 대기 구역에 가까워지면 자동으로 미리 전환을 시작합니다','demo'); }
+    if (stage===3) { this.setDemand('ns',22); this.setDemand('ew',88); this.addTraffic('ew',6); this.log('자동 시연 · 동서 혼잡','수요 방향이 바뀌어 녹색등 자원을 다시 배분합니다','demo'); }
+    if (stage===4) { this.addPedestrian(); this.log('자동 시연 · 감지 횡단','두 번째 보행자 자동 감지와 안전 횡단을 검증합니다','demo'); }
+    if (stage===5) { this.setDemand('ns',48); this.setDemand('ew',48); this.log('자동 시연 · 균형 통행','차량 흐름이 균형을 회복하고 신호는 계속 적응형으로 운영됩니다','demo'); }
   }
   sampleHistory() {
     this.history.push({time:this.time, ns:this.metrics('ns').count, ew:this.metrics('ew').count});
@@ -212,7 +212,7 @@ export class TrafficSimulation {
       const target=this.greenFor(own,opposite);
       const duration=Math.min(this.maxGreen,Math.max(target,Math.ceil(this.elapsed+3),this.pedProtectionUntil));
       const diff=duration-this.phaseDuration;
-      if(Math.abs(diff)>=1.8){this.phaseDuration=duration;this.lastAllocation[axis]=Math.round(duration);this.lastAdjustment=Math.round(diff);this.timingAdjustment={delta:Math.round(diff),at:this.time};this.log(diff>0?'车流增加 · 延长绿灯':'车流回落 · 缩短绿灯',`${axis==='ns'?'南北':'东西'} ${own} 辆 / 对向 ${opposite} 辆，当前绿灯调整至 ${Math.round(duration)} 秒`,'decision');}
+      if(Math.abs(diff)>=1.8){this.phaseDuration=duration;this.lastAllocation[axis]=Math.round(duration);this.lastAdjustment=Math.round(diff);this.timingAdjustment={delta:Math.round(diff),at:this.time};this.log(diff>0?'차량 증가 · 녹색등 연장':'차량 감소 · 녹색등 단축',`${axis==='ns'?'남북':'동서'} ${own}대 / 맞은편 ${opposite}대, 현재 녹색등을 ${Math.round(duration)}초로 조정했습니다`,'decision');}
     }
     if(this.remaining <= CLOCK_EPSILON) {
       const previousPhase = this.phase;

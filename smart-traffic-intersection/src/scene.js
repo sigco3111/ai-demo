@@ -23,7 +23,7 @@ export class TrafficScene {
     this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.7));this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.1;
-    container.prepend(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','可拖动旋转和滚轮缩放的三维十字路口');
+    container.prepend(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','드래그 회전과 휠 확대·축소가 가능한 3D 사거리');
     this.camera=new THREE.OrthographicCamera(-55,55,40,-40,.1,350);this.camera.position.set(64,67,76);this.camera.lookAt(0,2,0);
     this.controls=new OrbitControls(this.camera,this.renderer.domElement);this.controls.target.set(0,2,0);this.controls.enableDamping=true;this.controls.dampingFactor=.065;this.controls.maxPolarAngle=Math.PI*.46;this.controls.minPolarAngle=.12;this.controls.minZoom=.65;this.controls.maxZoom=3;this.controls.enablePan=true;this.controls.maxTargetRadius=18;
     this.controls.addEventListener('start',()=>{this.cameraTarget=null;});
@@ -33,7 +33,7 @@ export class TrafficScene {
     this.world=new THREE.Group();this.scene.add(this.world);this.sensorGroup=new THREE.Group();this.scene.add(this.sensorGroup);this.signals=[];this.crosswalks=[];this.radarRings=[];this.pedSignals=[];
     this.createEnvironment();mergeStatic(this.world);this.createSensors();this.createSignals();this.createLabels();
     this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(container);this.resize();
-    this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.getElementById('scene-loading').classList.remove('hidden');document.getElementById('scene-loading').textContent='三维上下文已暂停，请刷新页面恢复';});
+    this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.getElementById('scene-loading').classList.remove('hidden');document.getElementById('scene-loading').textContent='3D 컨텍스트가 일시 중지되었습니다. 페이지를 새로 고쳐 복구하세요';});
   }
   resize(){const w=this.container.clientWidth,h=this.container.clientHeight;this.renderer.setSize(w,h);const half=w<550?43:39;this.camera.left=-half*w/h;this.camera.right=half*w/h;this.camera.top=half;this.camera.bottom=-half;this.camera.updateProjectionMatrix();}
   tree(x,z,size=1,type=0) {
@@ -205,15 +205,15 @@ export class TrafficScene {
     const el=document.createElement('div');el.className=`scene-label ${classes}`;el.innerHTML=html;document.getElementById('scene-labels').append(el);this.labels.push({el,point:new THREE.Vector3(x,y,z)});return el;
   }
   createLabels(){
-    this.nsLabel=this.label('<i></i>南北感知 <b>8 辆</b>',-3,2,-25);
-    this.ewLabel=this.label('<i></i>东西感知 <b>6 辆</b>',25,2,-2);
+    this.nsLabel=this.label('<i></i>남북 감지 <b>8대</b>',-3,2,-25);
+    this.ewLabel=this.label('<i></i>동서 감지 <b>6대</b>',25,2,-2);
     this.crosswalkLabels=CROSSWALKS.map(cw=>{
       const a=cw.id*Math.PI/2,x=-12.6,z=-10.2;
-      const el=this.label(`<i></i>${cw.name}人行 · 红灯`,x*Math.cos(a)-z*Math.sin(a),2.5,x*Math.sin(a)+z*Math.cos(a),'purple-label crosswalk-label');
+      const el=this.label(`<i></i>${cw.name}보행 · 적색등`,x*Math.cos(a)-z*Math.sin(a),2.5,x*Math.sin(a)+z*Math.cos(a),'purple-label crosswalk-label');
       el.dataset.crosswalk=cw.id;return el;
     });
-    this.label('梧 桐 路',-2,.5,34,'road-label');this.label('云 杉 大 道',-32,.5,1,'road-label');
-    this.phaseLabel=this.label('<i></i>南北方向通行',0,3,0);
+    this.label('오 동 길',-2,.5,34,'road-label');this.label('운 산 대 로',-32,.5,1,'road-label');
+    this.phaseLabel=this.label('<i></i>남북 방향 통행',0,3,0);
   }
   view(mode){this.cameraTarget=mode==='top'?{pos:new THREE.Vector3(0,110,.1),target:new THREE.Vector3(0,2,0)}:{pos:new THREE.Vector3(64,67,76),target:new THREE.Vector3(0,2,0)};this.camera.zoom=1;this.camera.updateProjectionMatrix();}
   setSensors(on){this.sensorsOn=on;this.sensorGroup.visible=on;}
@@ -245,11 +245,11 @@ export class TrafficScene {
     });
     this.crosswalkLabels.forEach((el,id)=>{
       const state=sim.crosswalkSignal(id),waiting=sim.pedestrians.filter(p=>p.crosswalk===id&&(p.state==='waiting'||p.state==='approach')).length;
-      const status=state==='walk'?`可通行 ${sim.pedClock.text}`:state==='clearance'?`禁止进入 · ${sim.pedClock.text}`:waiting?`${waiting} 人等待`:'红灯等待';
-      el.innerHTML=`<i></i>${CROSSWALKS[id].name}人行 <b>${status}</b>`;el.dataset.signal=state;el.classList.toggle('walk-label',state!=='red');
+      const status=state==='walk'?`통행 가능 ${sim.pedClock.text}`:state==='clearance'?`진입 금지 · ${sim.pedClock.text}`:waiting?`${waiting}명 대기`:'적색등 대기';
+      el.innerHTML=`<i></i>${CROSSWALKS[id].name}보행 <b>${status}</b>`;el.dataset.signal=state;el.classList.toggle('walk-label',state!=='red');
     });
     this.radarRings.forEach(r=>{if(r.userData.scan){r.position.z=-17-(time*3%17);}else{const phase=(time*.22+r.userData.phase)%1;r.scale.setScalar(.3+phase*1.3);r.material.opacity=(1-phase)*.2;}});
-    this.nsLabel.innerHTML=`<i></i>南北感知 <b>${sim.metrics('ns').count} 辆</b>`;this.ewLabel.innerHTML=`<i></i>东西感知 <b>${sim.metrics('ew').count} 辆</b>`;
+    this.nsLabel.innerHTML=`<i></i>남북 감지 <b>${sim.metrics('ns').count}대</b>`;this.ewLabel.innerHTML=`<i></i>동서 감지 <b>${sim.metrics('ew').count}대</b>`;
     this.phaseLabel.innerHTML=`<i></i>${sim.phaseLabel} <b>${sim.signalClock.text}</b>`;
     this.labels.forEach(l=>{const p=l.point.clone().project(this.camera);l.el.style.left=`${(p.x*.5+.5)*this.container.clientWidth}px`;l.el.style.top=`${(-p.y*.5+.5)*this.container.clientHeight}px`;l.el.style.display=Math.abs(p.x)>1.08||Math.abs(p.y)>1.08?'none':'flex';});
     this.renderer.render(this.scene,this.camera);
