@@ -15,7 +15,7 @@ try {
   await page.goto(process.env.AEROSTRUCT_URL || 'http://localhost:5173', {
     waitUntil: 'networkidle',
   });
-  await page.getByText('三维场景已就绪').waitFor();
+  await page.getByText('3D 장면 준비 완료').waitFor();
   const ids = [
     'nose',
     'fuselage',
@@ -35,10 +35,10 @@ try {
   ]) {
     await page.setViewportSize({ width, height });
     for (const index of width === 1920 ? ids.map((_, i) => i) : [4, 7, 8]) {
-      await page.getByRole('button', { name: '重置视图', exact: true }).click();
-      await page.getByRole('button', { name: '剖面视图', exact: true }).click();
+      await page.getByRole('button', { name: '뷰 초기화', exact: true }).click();
+      await page.getByRole('button', { name: '단면 뷰', exact: true }).click();
       await page.locator('.assembly-item').nth(index).click();
-      await page.getByRole('button', { name: '聚焦选中部件', exact: true }).click();
+      await page.getByRole('button', { name: '선택한 부품에 초점', exact: true }).click();
       await page.mouse.move(0, 0);
       await page.waitForTimeout(1500);
       assert.equal(await canvas.getAttribute('data-focused-part'), ids[index]);
@@ -73,11 +73,11 @@ try {
           fullPage: true,
         });
       }
-      await page.getByRole('button', { name: '返回全机', exact: true }).click();
+      await page.getByRole('button', { name: '전체 기체로 돌아가기', exact: true }).click();
       assert.equal(await canvas.getAttribute('data-focused-part'), '');
       assert.equal(
         await page
-          .getByRole('button', { name: '剖面视图', exact: true })
+          .getByRole('button', { name: '단면 뷰', exact: true })
           .getAttribute('aria-pressed'),
         'true',
       );

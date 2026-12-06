@@ -104,9 +104,9 @@ function Report({ onClose, onDownload, selected }) {
       <div className="report-heading">
         <span id="report-title">
           <FileCheck2 size={19} />
-          结构检测报告
+          구조 점검 보고서
         </span>
-        <IconButton label="关闭报告" onClick={onClose}>
+        <IconButton label="보고서 닫기" onClick={onClose}>
           <X size={18} />
         </IconButton>
       </div>
@@ -114,13 +114,13 @@ function Report({ onClose, onDownload, selected }) {
         <p className="eyebrow">STRUCTURAL INTEGRITY REPORT</p>
         <h2>BOEING 787-9</h2>
         <p className="report-date">
-          样机 B-789 · {new Date().toLocaleDateString('zh-CN')} · 演示数据
+          목업 B-789 · {new Date().toLocaleDateString('ko-KR')} · 시연 데이터
         </p>
         <div className="report-result">
           <ShieldCheck size={27} />
           <div>
-            <strong>结构状态正常</strong>
-            <span>{selected ? '当前总成检测在演示阈值内' : '9 项总成检测均在演示阈值内'}</span>
+            <strong>구조 상태 정상</strong>
+            <span>{selected ? '현재 어셈블리 점검이 시연 임계값 이내' : '9개 어셈블리 점검이 모두 시연 임계값 이내'}</span>
           </div>
           <b>
             {selected ? selected.health.toFixed(1) : '99.6'}
@@ -130,9 +130,9 @@ function Report({ onClose, onDownload, selected }) {
         <table>
           <thead>
             <tr>
-              <th>检测总成</th>
-              <th>结构健康度</th>
-              <th>结论</th>
+              <th>점검 어셈블리</th>
+              <th>구조 건전도</th>
+              <th>결론</th>
             </tr>
           </thead>
           <tbody>
@@ -143,7 +143,7 @@ function Report({ onClose, onDownload, selected }) {
                 <td>
                   <span className="healthy-label">
                     <Check size={12} />
-                    通过
+                    통과
                   </span>
                 </td>
               </tr>
@@ -151,11 +151,11 @@ function Report({ onClose, onDownload, selected }) {
           </tbody>
         </table>
         <p className="report-note">
-          本报告为可视化演示。模型与数值不用于实际飞机维护、适航或工程判断。
+          이 보고서는 시각화 시연용입니다. 모델과 수치는 실제 항공기 정비, 감항성 또는 엔지니어링 판단에 사용되지 않습니다.
         </p>
         <button className="primary-button" onClick={onDownload}>
           <ArrowDownToLine size={15} />
-          下载 JSON 报告
+          JSON 보고서 다운로드
         </button>
       </div>
     </dialog>
@@ -232,11 +232,11 @@ export default function App() {
   function exportImage() {
     const data = sceneRef.current?.export();
     if (!data) {
-      notify('模型尚未准备就绪');
+      notify('모델이 아직 준비되지 않음');
       return;
     }
     download(data, `B787-9-${state.mode}.png`);
-    notify('三维视图已导出为 PNG');
+    notify('3D 뷰를 PNG로 내보냄');
   }
   function downloadReport() {
     const payload = {
@@ -251,14 +251,14 @@ export default function App() {
     );
     download(url, 'B787-9-structural-report.json');
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    notify('检测报告已导出');
+    notify('점검 보고서를 내보냄');
   }
   async function toggleFullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      notify('当前浏览器不支持全屏模式');
+      notify('현재 브라우저는 전체 화면 모드를 지원하지 않음');
     }
   }
   return (
@@ -272,7 +272,7 @@ export default function App() {
             changeTab('overview');
             dispatch({ type: 'reset' });
           }}
-          aria-label="AEROSTRUCT 首页"
+          aria-label="AEROSTRUCT 홈"
         >
           <span className="brand-mark">
             <Layers3 size={25} strokeWidth={1.7} />
@@ -281,14 +281,14 @@ export default function App() {
             <strong>
               AEROSTRUCT<span>®</span>
             </strong>
-            <small>航空结构数字孪生</small>
+            <small>항공 구조 디지털 트윈</small>
           </div>
         </a>
-        <nav className="main-nav" aria-label="主导航">
+        <nav className="main-nav" aria-label="주 탐색">
           {[
-            ['overview', Plane, '飞机总览'],
-            ['structure', Layers3, '结构拆解'],
-            ['monitoring', Activity, '系统监测'],
+            ['overview', Plane, '항공기 개요'],
+            ['structure', Layers3, '구조 해체'],
+            ['monitoring', Activity, '시스템 모니터링'],
           ].map(([id, Icon, label]) => (
             <button
               key={id}
@@ -304,7 +304,7 @@ export default function App() {
         <div className="topbar-right">
           <span className="demo-badge">
             <i />
-            演示环境
+            시연 환경
           </span>
           <div className="clock">
             <strong>{time.toLocaleTimeString('en-GB', { hour12: false })}</strong>
@@ -312,7 +312,7 @@ export default function App() {
           </div>
           <span className="topbar-divider" />
           <IconButton
-            label={fullScreen ? '退出全屏' : '全屏显示'}
+            label={fullScreen ? '전체 화면 종료' : '전체 화면 표시'}
             active={fullScreen}
             onClick={toggleFullscreen}
           >
@@ -323,9 +323,9 @@ export default function App() {
 
       <div className="contextbar">
         <div>
-          <span>数字机库</span>
+          <span>디지털 격납고</span>
           <ChevronRight size={12} />
-          <span>宽体客机</span>
+          <span>광동체 여객기</span>
           <ChevronRight size={12} />
           <b>Boeing 787-9</b>
           <span className="version-tag">DIGITAL TWIN</span>
@@ -336,7 +336,7 @@ export default function App() {
           </span>
           <span className="online-indicator">
             <i />
-            模型在线
+            모델 온라인
           </span>
         </div>
       </div>
@@ -344,34 +344,34 @@ export default function App() {
       <main className="dashboard">
         <aside className="left-rail">
           <section className="aircraft-profile">
-            <SectionTitle icon={Plane} title="飞机档案" meta="AIRCRAFT" />
+            <SectionTitle icon={Plane} title="항공기 제원" meta="AIRCRAFT" />
             <div className="profile-name">
               <h3>
                 787-9 <span>Dreamliner</span>
               </h3>
-              <span className="cert-badge">宽体双发</span>
+              <span className="cert-badge">광동체 쌍발</span>
             </div>
             <div className="profile-metrics">
               <div>
-                <span>机身长度</span>
+                <span>동체 길이</span>
                 <strong>
                   62.81<small>m</small>
                 </strong>
               </div>
               <div>
-                <span>翼展</span>
+                <span>날개 폭</span>
                 <strong>
                   60.12<small>m</small>
                 </strong>
               </div>
               <div>
-                <span>最大起飞重量</span>
+                <span>최대 이륙 중량</span>
                 <strong>
                   254<small>t</small>
                 </strong>
               </div>
               <div>
-                <span>典型航程</span>
+                <span>표준 항속 거리</span>
                 <strong>
                   14,140<small>km</small>
                 </strong>
@@ -383,7 +383,7 @@ export default function App() {
             </div>
           </section>
           <section className="assembly-section">
-            <SectionTitle icon={Layers3} title="结构总成" meta="09 ASSEMBLIES" />
+            <SectionTitle icon={Layers3} title="구조 어셈블리" meta="09 ASSEMBLIES" />
             <div className="assembly-list">
               {components.map((component, i) => (
                 <button
@@ -411,14 +411,14 @@ export default function App() {
             <div className="assembly-summary">
               <span>
                 <CheckCheck size={13} />
-                全部总成已加载
+                전체 어셈블리 로드 완료
               </span>
               <b>9 / 9</b>
             </div>
           </section>
         </aside>
 
-        <section className={`viewer ${flight ? 'flight-active' : ''}`} aria-label="飞机三维视图">
+        <section className={`viewer ${flight ? 'flight-active' : ''}`} aria-label="항공기 3D 뷰">
           <div className="viewer-heading">
             <div>
               <div className="viewer-eyebrow">
@@ -431,12 +431,12 @@ export default function App() {
               <p>
                 DREAMLINER
                 <span />
-                结构数字孪生
+                구조 디지털 트윈
               </p>
             </div>
             <div className="viewer-status">
               <span className="live-dot" />
-              <span>{ready ? '三维场景已就绪' : '正在构建三维场景'}</span>
+              <span>{ready ? '3D 장면 준비 완료' : '3D 장면 구축 중'}</span>
               <small>{focused ? 'COMPONENT FOCUS · HIGH DETAIL' : 'LOD 01 · HIGH DETAIL'}</small>
             </div>
           </div>
@@ -451,24 +451,24 @@ export default function App() {
           {!ready && (
             <div className="loading-state">
               <div />
-              <span>正在构建数字样机</span>
+              <span>디지털 목업 구축 중</span>
             </div>
           )}
           <div className="viewer-side-tools">
             {focused && (
-              <IconButton label="返回全机" onClick={() => sceneRef.current?.overview()}>
+              <IconButton label="전체 기체로 돌아가기" onClick={() => sceneRef.current?.overview()}>
                 <Undo2 size={17} />
               </IconButton>
             )}
-            <IconButton label="放大" onClick={() => sceneRef.current?.zoom(0.85)}>
+            <IconButton label="확대" onClick={() => sceneRef.current?.zoom(0.85)}>
               <Plus size={17} />
             </IconButton>
-            <IconButton label="缩小" onClick={() => sceneRef.current?.zoom(1.17)}>
+            <IconButton label="축소" onClick={() => sceneRef.current?.zoom(1.17)}>
               <Minus size={17} />
             </IconButton>
             <span />
             <IconButton
-              label="重置视图"
+              label="뷰 초기화"
               onClick={() => {
                 if (flight) {
                   sceneRef.current?.overview();
@@ -480,7 +480,7 @@ export default function App() {
             >
               <Focus size={17} />
             </IconButton>
-            <IconButton label="导出视图" onClick={exportImage}>
+            <IconButton label="뷰 내보내기" onClick={exportImage}>
               <ArrowDownToLine size={16} />
             </IconButton>
           </div>
@@ -489,25 +489,25 @@ export default function App() {
               className={state.camera === 'perspective' ? 'active' : ''}
               onClick={() => dispatch({ type: 'camera', camera: 'perspective' })}
             >
-              透视
+              투시
             </button>
             <button
               className={state.camera === 'top' ? 'active' : ''}
               onClick={() => dispatch({ type: 'camera', camera: 'top' })}
             >
-              俯视
+              위에서 보기
             </button>
             <button
               className={state.camera === 'side' ? 'active' : ''}
               onClick={() => dispatch({ type: 'camera', camera: 'side' })}
             >
-              侧视
+              옆에서 보기
             </button>
             <button
               className={state.camera === 'front' ? 'active' : ''}
               onClick={() => dispatch({ type: 'camera', camera: 'front' })}
             >
-              前视
+              앞에서 보기
             </button>
           </div>
           <div className="axis-gizmo" aria-hidden="true">
@@ -524,14 +524,14 @@ export default function App() {
               className={`explosion-control ${state.mode === 'exploded' ? 'visible' : ''}`}
               aria-hidden={state.mode !== 'exploded'}
             >
-              <span>拆解程度</span>
+              <span>해체 정도</span>
               <input
                 type="range"
                 min="0"
                 max="100"
                 value={Math.round(state.explosion * 100)}
                 disabled={state.mode !== 'exploded' || state.playing}
-                aria-label="拆解程度"
+                aria-label="해체 정도"
                 onChange={(event) =>
                   dispatch({ type: 'explosion', value: Number(event.target.value) / 100 })
                 }
@@ -539,7 +539,7 @@ export default function App() {
               />
               <b>{state.playing ? 'AUTO' : `${Math.round(state.explosion * 100)}%`}</b>
               <IconButton
-                label={state.playing ? '暂停拆解演示' : '播放拆解演示'}
+                label={state.playing ? '해체 시연 일시 정지' : '해체 시연 재생'}
                 active={state.playing}
                 onClick={togglePlayback}
               >
@@ -547,11 +547,11 @@ export default function App() {
               </IconButton>
             </div>
             <div className="viewer-toolbar">
-              <div className="mode-control" aria-label="模型模式">
+              <div className="mode-control" aria-label="모델 모드">
                 {[
-                  ['assembled', Box, '整机视图'],
-                  ['exploded', Layers3, '爆炸视图'],
-                  ['cutaway', ScanLine, '剖面视图'],
+                  ['assembled', Box, '전체 기체 뷰'],
+                  ['exploded', Layers3, '분해 뷰'],
+                  ['cutaway', ScanLine, '단면 뷰'],
                 ].map(([mode, Icon, label]) => (
                   <button
                     key={mode}
@@ -567,21 +567,21 @@ export default function App() {
               <span className="tool-divider" />
               <div className="display-control">
                 <IconButton
-                  label="自动旋转"
+                  label="자동 회전"
                   active={state.autoRotate}
                   onClick={() => dispatch({ type: 'toggle', key: 'autoRotate' })}
                 >
                   <RotateCcw size={15} />
                 </IconButton>
                 <IconButton
-                  label="部件标注"
+                  label="부품 라벨"
                   active={state.labels}
                   onClick={() => dispatch({ type: 'toggle', key: 'labels' })}
                 >
                   <Tag size={15} />
                 </IconButton>
                 <IconButton
-                  label="坐标网格"
+                  label="좌표 그리드"
                   active={state.grid}
                   onClick={() => dispatch({ type: 'toggle', key: 'grid' })}
                 >
@@ -607,11 +607,11 @@ export default function App() {
           <section className="health-section">
             <SectionTitle
               icon={selected ? Crosshair : ShieldCheck}
-              title={selected ? '部件详情' : tab === 'monitoring' ? '系统状态监测' : '结构健康评估'}
+              title={selected ? '부품 상세' : tab === 'monitoring' ? '시스템 상태 모니터링' : '구조 건전성 평가'}
             >
               {selected ? (
                 <IconButton
-                  label="取消部件选择"
+                  label="부품 선택 취소"
                   onClick={() => dispatch({ type: 'select', id: null })}
                 >
                   <X size={13} />
@@ -619,7 +619,7 @@ export default function App() {
               ) : (
                 <span className="healthy-label">
                   <i />
-                  状态正常
+                  상태 정상
                 </span>
               )}
             </SectionTitle>
@@ -631,7 +631,7 @@ export default function App() {
                 </div>
                 <div className="component-title">
                   <h3>{selected.name}</h3>
-                  <IconButton label="聚焦选中部件" onClick={focusSelected} disabled={!ready}>
+                  <IconButton label="선택한 부품에 초점" onClick={focusSelected} disabled={!ready}>
                     <Focus size={17} />
                   </IconButton>
                 </div>
@@ -639,17 +639,17 @@ export default function App() {
                 <p>{selected.description}</p>
                 <div className="component-properties">
                   <div>
-                    <span>结构材料</span>
+                    <span>구조 재료</span>
                     <b>{selected.material}</b>
                   </div>
                   <div>
-                    <span>示意质量</span>
+                    <span>예시 질량</span>
                     <b>
                       {selected.mass} <small>kg</small>
                     </b>
                   </div>
                   <div>
-                    <span>应力读数</span>
+                    <span>응력 수치</span>
                     <b>
                       {selected.stress} <small>MPa</small>
                     </b>
@@ -662,12 +662,12 @@ export default function App() {
                   <div>
                     <strong>{tab === 'monitoring' ? '100.0' : '99.6'}</strong>
                     <span>%</span>
-                    <small>{tab === 'monitoring' ? '关键系统在线率' : '综合结构健康度'}</small>
+                    <small>{tab === 'monitoring' ? '핵심 시스템 가동률' : '종합 구조 건전도'}</small>
                   </div>
                   <div className="score-trend">
                     <span>
                       <Activity size={12} />
-                      稳定
+                      안정
                     </span>
                     <div>
                       {[10, 17, 14, 24, 17, 30, 23, 32, 30, 34, 33, 39, 37, 44, 42, 45].map(
@@ -683,12 +683,12 @@ export default function App() {
             )}
             <button className="report-link" onClick={() => setReport(true)}>
               <FileCheck2 size={13} />
-              <span>{selected ? '查看部件检测报告' : '查看结构检测报告'}</span>
+              <span>{selected ? '부품 점검 보고서 보기' : '구조 점검 보고서 보기'}</span>
               <ArrowRight size={13} />
             </button>
           </section>
           <section className="engine-section">
-            <SectionTitle icon={Orbit} title="动力系统" meta="GEnx-1B" />
+            <SectionTitle icon={Orbit} title="동력 시스템" meta="GEnx-1B" />
             <div className="engine-gauges">
               <EngineGauge value={84.2} index={1} temperature={642} />
               <EngineGauge value={84.5} index={2} temperature={638} />
@@ -696,13 +696,13 @@ export default function App() {
             <div className="engine-foot">
               <span>
                 <i />
-                双发运行正常
+                쌍발 엔진 정상 운전
               </span>
               <span>SIMULATED</span>
             </div>
           </section>
           <section className="sensor-section">
-            <SectionTitle icon={Radio} title="传感网络" meta="SENSOR NETWORK" />
+            <SectionTitle icon={Radio} title="센서 네트워크" meta="SENSOR NETWORK" />
             <div className="sensor-metrics">
               <div>
                 <strong>
@@ -710,7 +710,7 @@ export default function App() {
                 </strong>
                 <small>
                   <i />
-                  节点在线
+                  노드 온라인
                 </small>
               </div>
               <div className="sensor-pulse">
@@ -725,10 +725,10 @@ export default function App() {
             </div>
             <div className="sensor-foot">
               <span>
-                采样频率 <b>100 Hz</b>
+                샘플링 주파수 <b>100 Hz</b>
               </span>
               <span>
-                数据延迟 <b>12 ms</b>
+                데이터 지연 <b>12 ms</b>
               </span>
             </div>
           </section>
@@ -736,25 +736,25 @@ export default function App() {
 
         <section className="bottom-panels">
           <section className="material-panel">
-            <SectionTitle icon={SquareStack} title="机体材料构成" meta="BY WEIGHT" />
+            <SectionTitle icon={SquareStack} title="기체 재료 구성" meta="BY WEIGHT" />
             <MaterialChart />
           </section>
           <section className="strain-panel">
-            <SectionTitle icon={Activity} title="机翼应变趋势">
+            <SectionTitle icon={Activity} title="날개 스트레인 추이">
               <div className="chart-tools">
                 <span className="chart-legend">
                   <i />
-                  左翼
+                  왼쪽 날개
                   <i />
-                  右翼
+                  오른쪽 날개
                 </span>
                 <select
-                  aria-label="应变趋势时间范围"
+                  aria-label="스트레인 추이 시간 범위"
                   value={range}
                   onChange={(event) => setRange(event.target.value)}
                 >
-                  <option value="30">近 30 分钟</option>
-                  <option value="15">近 15 分钟</option>
+                  <option value="30">최근 30분</option>
+                  <option value="15">최근 15분</option>
                 </select>
               </div>
             </SectionTitle>
@@ -762,12 +762,12 @@ export default function App() {
             <StrainChart range={range} />
           </section>
           <section className="event-panel">
-            <SectionTitle icon={Clock3} title="检测动态" meta="LATEST EVENTS" />
+            <SectionTitle icon={Clock3} title="점검 소식" meta="LATEST EVENTS" />
             <div className="event-table">
               <div className="event-table-head">
-                <span>时间</span>
-                <span>检测项目</span>
-                <span>状态</span>
+                <span>시간</span>
+                <span>점검 항목</span>
+                <span>상태</span>
               </div>
               {events.map((event) => (
                 <div className="event-row" key={event.code}>
@@ -791,10 +791,10 @@ export default function App() {
           <i />
           AEROSTRUCT ENGINE <b>v1.0</b>
           <span className="status-divider" />
-          结构可视化工作站
+          구조 시각화 워크스테이션
         </span>
         <span>
-          示意模型 · 模拟监测数据 · 非工程用途
+          예시 모델 · 모의 모니터링 데이터 · 엔지니어링 용도 아님
           <span className="status-divider" />
           <span className="footer-location">AIRFRAME LAB / CN</span>
         </span>
