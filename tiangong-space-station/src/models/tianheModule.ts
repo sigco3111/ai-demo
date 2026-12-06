@@ -31,14 +31,14 @@ function makePart(id: string, group: THREE.Group, extra: Partial<PartHandle> = {
 }
 
 /**
- * 构建天和核心舱（9 个独立可分离组件，总长 16.60 m，最大直径 4.20 m）
- * 坐标系：节点舱中心在 (0, 0, 0)，主体沿 +Z 延伸至 z = +14.85 m，前向对接面在 z = -1.75 m
+ * 构建톈허 핵심 모듈（9 个独立可分离组件，总长 16.60 m，最大直径 4.20 m）
+ * 坐标系：노드 모듈中心在 (0, 0, 0)，主体沿 +Z 延伸至 z = +14.85 m，前向对接面在 z = -1.75 m
  */
 export function buildTianheModule(mats: MaterialLibrary): PartHandle[] {
   const parts: PartHandle[] = [];
 
   // =========================================================================
-  // 1. 节点舱（六通球形枢纽，中心 (0,0,0)，各对接端面 ±1.75 m）
+  // 1. 노드 모듈（六通球形枢纽，中心 (0,0,0)，各对接端面 ±1.75 m）
   // =========================================================================
   const nodeGroup = new THREE.Group();
 
@@ -283,7 +283,7 @@ export function buildTianheModule(mats: MaterialLibrary): PartHandle[] {
     largeCylGroup.add(radArc);
   }
 
-  // Curved hull branding plaques ("天和" + Red Flag + CMS) on both flanks, reading upright along Z
+  // Curved hull branding plaques ("톈허" + Red Flag + CMS) on both flanks, reading upright along Z
   const badgeStbd = createAxialHullDecal(2.1, 2.85, 0.54, mats.badgeTianhe, {
     axis: 'z',
     centerAngle: 0.25,
@@ -463,8 +463,8 @@ export function buildTianheModule(mats: MaterialLibrary): PartHandle[] {
   parts.push(makePart('tianhe-hall-thrusters', hallGroup));
 
   // =========================================================================
-  // 6 & 7. 天和右舷 & 左舷单自由度柔性太阳电池翼（单翼 12.6 m × 4.5 m）
-  // 安装于小柱段 z = +5.0 外侧，翼面完全避开问天/梦天实验舱
+  // 6 & 7. 톈허右舷 & 左舷单自由度柔性太阳电池翼（单翼 12.6 m × 4.5 m）
+  // 安装于小柱段 z = +5.0 外侧，翼面完全避开원톈/멍톈实验舱
   // =========================================================================
   for (const side of [1, -1] as const) {
     const id = side > 0 ? 'tianhe-solar-stbd' : 'tianhe-solar-port';

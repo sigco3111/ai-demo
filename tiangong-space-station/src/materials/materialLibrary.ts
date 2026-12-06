@@ -44,11 +44,11 @@ export function createMaterialLibrary(): MaterialLibrary {
   const solarBackTex = createSolarBackTexture();
   const radiatorTex = createRadiatorTexture();
 
-  const badgeTianheTex = createModuleBadgeTexture('天和', 'TH-CORE');
-  const badgeWentianTex = createModuleBadgeTexture('问天', 'WT-LAB I');
-  const badgeMengtianTex = createModuleBadgeTexture('梦天', 'MT-LAB II');
-  const badgeTianzhouTex = createModuleBadgeTexture('天舟', 'TZ-CARGO');
-  const badgeShenzhouTex = createModuleBadgeTexture('神舟', 'SZ-CREW');
+  const badgeTianheTex = createModuleBadgeTexture('톈허', 'TH-CORE');
+  const badgeWentianTex = createModuleBadgeTexture('원톈', 'WT-LAB I');
+  const badgeMengtianTex = createModuleBadgeTexture('멍톈', 'MT-LAB II');
+  const badgeTianzhouTex = createModuleBadgeTexture('톈저우', 'TZ-CARGO');
+  const badgeShenzhouTex = createModuleBadgeTexture('선저우', 'SZ-CREW');
 
   const hullWhite = new THREE.MeshStandardMaterial({
     color: 0xf4f7fb,
