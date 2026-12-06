@@ -29,9 +29,9 @@ function makePart(id: string, group: THREE.Group, extra: Partial<PartHandle> = {
 }
 
 /**
- * 构建神舟载人飞船（“三舱一段”4 个独立分件，全长 9.00 m，最大直径 2.80 m，主太阳翼展 17.0 m）
- * - variant = 'nadir'：停泊于节点舱天底 (-Y) 径向对接口，从 y = -1.75 延伸至 y = -10.75
- * - variant = 'fwd'：轮换态停泊于节点舱前向 (-Z) 轴向对接口，从 z = -1.75 延伸至 z = -10.75
+ * 构建선저우载人우주선（“三舱一段”4 个独立分件，全长 9.00 m，最大直径 2.80 m，主太阳翼展 17.0 m）
+ * - variant = 'nadir'：停泊于노드 모듈天底 (-Y) 径向对接口，从 y = -1.75 延伸至 y = -10.75
+ * - variant = 'fwd'：轮换态停泊于노드 모듈前向 (-Z) 轴向对接口，从 z = -1.75 延伸至 z = -10.75
  */
 export function buildShenzhouCraft(
   mats: MaterialLibrary,
@@ -304,7 +304,7 @@ export function buildShenzhouCraft(
   parts.push(makePart(`${prefix}-service`, mountInStationFrame(serviceLocal)));
 
   // =========================================================================
-  // 4. 神舟 17 m 主刚性太阳电池翼（双侧四折，y = -6.95，沿 ±X 展开）
+  // 4. 선저우 17 m 主刚性太阳电池翼（双侧四折，y = -6.95，沿 ±X 展开）
   // =========================================================================
   const solarLocal = new THREE.Group();
   solarLocal.position.set(0, -6.95, 0);

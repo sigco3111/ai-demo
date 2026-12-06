@@ -367,7 +367,7 @@ export function createRadiatorTexture(): THREE.CanvasTexture {
 }
 
 /**
- * 绘制精准比例五星红旗 + 中国载人航天 CMS 标识 + 舱段中文铭牌贴图
+ * 绘制精准比例五星红旗 + 중국 유인 우주 CMS 标识 + 舱段中文铭牌贴图
  */
 export function createModuleBadgeTexture(moduleChinese: string, codeLabel: string): THREE.CanvasTexture {
   const w = 1024;
@@ -458,7 +458,7 @@ export function createModuleBadgeTexture(moduleChinese: string, codeLabel: strin
 
   ctx.fillStyle = '#1a569c';
   ctx.font = '700 30px "Microsoft YaHei", "Segoe UI", sans-serif';
-  ctx.fillText(`中国载人航天 · ${codeLabel}`, 560, 244);
+  ctx.fillText(`중국 유인 우주 · ${codeLabel}`, 560, 244);
 
   // Subtle decorative aerospace stripe along bottom
   ctx.fillStyle = '#1458a8';

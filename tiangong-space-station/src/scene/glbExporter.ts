@@ -40,7 +40,7 @@ export async function serializeObjectToGlb(
 
 /**
  * 以干净的原始 PBR 材质（临时剥离选中/悬停高亮覆写）导出整站或指定单件的二进制 .glb
- * 单件导出时自动忽略当前显隐状态，确保隐藏分件也能导出完整几何体而非空文件
+ * 单件导出时自动忽略当前표시숨김状态，确保숨김藏分件也能导出完整几何体而非空文件
  */
 export async function buildCleanStationGlb(
   assembly: TiangongAssembly,

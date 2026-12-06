@@ -352,7 +352,7 @@ export function createRingFlange(
 }
 
 /**
- * 中国空间站大型柔性太阳电池翼（天和/问天/梦天通用精密生成器）
+ * 中国空间站大型柔性太阳电池翼（톈허/원톈/멍톈通用精密生成器）
  * 沿局部 +Y 轴向外伸展（根部在 y = 0，翼尖在 y = length），正面朝 +Z，琥珀金背面朝 -Z
  */
 export function createFlexibleSolarWing(
@@ -457,7 +457,7 @@ export function createFlexibleSolarWing(
 }
 
 /**
- * 刚性多折太阳电池翼（神舟四折 / 天舟三折）
+ * 刚性多折太阳电池翼（선저우四折 / 톈저우三折）
  * 沿局部 +X 方向展开，正面朝 +Y（法线方向）
  */
 export function createRigidSolarWing(

@@ -78,8 +78,8 @@ export class HudController {
         this.updateExplodeReadout(this.assembly.getExplodeProgress());
         this.showToast(
           mode === '3+3'
-            ? '已切换至“三舱三船”在轨乘组轮换构型（33 个独立分件）'
-            : '已切换至“三舱两船”常态化构型（29 个独立分件）'
+            ? '“3모듈 3우주선” 궤도 승무원 교대 구성으로 전환했습니다(독립 부품 33개)'
+            : '“3모듈 2우주선” 상시 구성으로 전환했습니다(독립 부품 29개)'
         );
       });
     });
@@ -101,7 +101,7 @@ export class HudController {
     btnLighting.addEventListener('click', () => {
       const next = this.sceneCtrl.environment.mode === 'orbital' ? 'studio' : 'orbital';
       this.sceneCtrl.setLightingMode(next);
-      lightingLabel.textContent = next === 'orbital' ? '轨道实景' : '工程棚光';
+      lightingLabel.textContent = next === 'orbital' ? '궤도 실사' : '엔지니어링 스튜디오 조명';
       btnLighting.classList.toggle('active', next === 'studio');
     });
 
@@ -125,17 +125,17 @@ export class HudController {
 
     // Export full station GLB (clean original materials, no selection highlight)
     byId<HTMLButtonElement>('btn-export-glb').addEventListener('click', async () => {
-      this.showToast('正在打包导出天宫空间站完整 .GLB 模型...');
+      this.showToast('톈궁 우주정거장 전체 .GLB 모델을 패키징해 내보내는 중...');
       try {
         const suffix = this.assembly.hasAnyExplode() ? 'exploded' : 'assembled';
         await exportCleanStationGlb(
           this.assembly,
           `tiangong-space-station-${this.assembly.getConfigMode()}-${suffix}.glb`
         );
-        this.showToast('完整空间站 .GLB 导出成功（原始材质，保留全部分件层级）');
+        this.showToast('전체 우주정거장 .GLB 내보내기 성공(원본 재질, 전체 부품 계층 유지)');
       } catch (err) {
         console.error(err);
-        this.showToast('导出失败，请查看控制台日志');
+        this.showToast('내보내기 실패. 콘솔 로그를 확인하세요');
       }
     });
 
@@ -153,7 +153,7 @@ export class HudController {
       this.syncIsolationBanner();
       this.renderOutliner();
       this.updateInspectorButtons();
-      this.showToast('已恢复显示所有组件');
+      this.showToast('모든 컴포넌트 표시를 복원했습니다');
     });
 
     // Search filter
@@ -204,17 +204,17 @@ export class HudController {
       if (!this.selectedPartId) return;
       const part = this.assembly.partMap.get(this.selectedPartId);
       if (!part) return;
-      this.showToast(`正在导出单件：${part.meta.shortLabel}.glb ...`);
+      this.showToast(`단품 내보내는 중: ${part.meta.shortLabel}.glb ...`);
       try {
         await exportCleanStationGlb(
           this.assembly,
           `tiangong-${part.id}.glb`,
           part.id
         );
-        this.showToast(`已导出单件模型：tiangong-${part.id}.glb`);
+        this.showToast(`단품 모델을 내보냈습니다: tiangong-${part.id}.glb`);
       } catch (err) {
         console.error(err);
-        this.showToast('单件导出失败');
+        this.showToast('단품 내보내기 실패');
       }
     });
 
@@ -252,7 +252,7 @@ export class HudController {
     this.btnExplodeGuides.addEventListener('click', () => {
       const next = !this.assembly.isGuidesEnabled();
       this.assembly.setGuidesEnabled(next);
-      this.btnExplodeGuides.textContent = `引导线: ${next ? '开' : '关'}`;
+      this.btnExplodeGuides.textContent = `가이드선: ${next ? '켜짐' : '꺼짐'}`;
       this.btnExplodeGuides.classList.toggle('active', next);
     });
     this.btnExplodeGuides.classList.add('active');
@@ -300,9 +300,9 @@ export class HudController {
         this.syncIsolationBanner();
       }
       this.sceneCtrl.focusOnModule(moduleId);
-      this.showToast(`单舱局部爆炸：已展开 ${modMeta?.name ?? moduleId}`);
+      this.showToast(`단일 모듈 부분 분해: ${modMeta?.name ?? moduleId} 전개됨`);
     } else {
-      this.showToast(`单舱局部爆炸：已收拢 ${modMeta?.name ?? moduleId}`);
+      this.showToast(`단일 모듈 부분 분해: ${modMeta?.name ?? moduleId} 접힘`);
     }
   }
 
@@ -383,15 +383,15 @@ export class HudController {
     if (pct === 0 && localMods.length > 0) {
       if (localMods.length === 1) {
         const mod = MODULE_GROUPS.find((m) => m.id === localMods[0]);
-        this.explodeStageLabel.textContent = `单舱局部展开 · ${mod?.name ?? localMods[0]}`;
+        this.explodeStageLabel.textContent = `단일 모듈 부분 전개 · ${mod?.name ?? localMods[0]}`;
       } else {
-        this.explodeStageLabel.textContent = `单舱局部展开 · ${localMods.length} 个舱段`;
+        this.explodeStageLabel.textContent = `단일 모듈 부분 전개 · 모듈 ${localMods.length}개`;
       }
     } else {
-      let phase = '组合态';
-      if (pct > 0 && pct <= 48) phase = '舱段级分离';
-      else if (pct > 48 && pct < 100) phase = '分件级展开';
-      else if (pct === 100) phase = '全分件精密拆解';
+      let phase = '조립 상태';
+      if (pct > 0 && pct <= 48) phase = '모듈 단위 분리';
+      else if (pct > 48 && pct < 100) phase = '부품 단위 전개';
+      else if (pct === 100) phase = '전체 부품 정밀 분해';
       this.explodeStageLabel.textContent = `${phase} · ${pct}%`;
     }
 
@@ -464,18 +464,18 @@ export class HudController {
     const part = this.assembly.partMap.get(this.selectedPartId);
     if (!part) return;
     const isIso = this.assembly.getIsolatedPartId() === this.selectedPartId;
-    this.btnIsolatePart.textContent = isIso ? '退出独立隔离' : '独立隔离查看';
-    this.btnTogglePartVis.textContent = part.visible ? '隐藏此件' : '显示此件';
+    this.btnIsolatePart.textContent = isIso ? '개별 격리 종료' : '개별 격리 보기';
+    this.btnTogglePartVis.textContent = part.visible ? '이 부품 숨기기' : '이 부품 표시';
 
     const modEffective =
       this.moduleExplodeTargets.get(part.meta.moduleId) ??
       this.assembly.getModuleExplode(part.meta.moduleId);
     const modExpanded = modEffective > 0.5;
     const modMeta = MODULE_GROUPS.find((m) => m.id === part.meta.moduleId);
-    const modShort = modMeta ? modMeta.name.replace(/（.*）/, '') : '所属舱段';
+    const modShort = modMeta ? modMeta.name.replace(/（.*）/, '') : '소속 모듈';
     this.btnExplodeModule.textContent = modExpanded
-      ? `收拢${modShort}（局部爆炸中）`
-      : `局部展开${modShort}`;
+      ? `${modShort} 접기(부분 분해 중)`
+      : `${modShort} 부분 전개`;
     this.btnExplodeModule.classList.toggle('active-amber', modExpanded);
   }
 
@@ -550,10 +550,10 @@ export class HudController {
       localExpBtn.type = 'button';
       localExpBtn.className = 'module-explode-btn';
       if (isModExploded) localExpBtn.classList.add('active');
-      localExpBtn.textContent = isModExploded ? '收拢' : '局部展开';
+      localExpBtn.textContent = isModExploded ? '접기' : '부분 전개';
       localExpBtn.title = isModExploded
-        ? `收拢 ${mod.name} 局部爆炸`
-        : `仅对 ${mod.name} 执行单舱局部爆炸`;
+        ? `${mod.name} 부분 분해 접기`
+        : `${mod.name}만 단일 모듈 부분 분해 실행`;
       localExpBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         this.toggleModuleLocalExplode(mod.id);
@@ -585,8 +585,8 @@ export class HudController {
         isoBtn.type = 'button';
         isoBtn.className = 'row-icon-btn';
         if (isoId === part.id) isoBtn.classList.add('active');
-        isoBtn.textContent = '孤立';
-        isoBtn.title = isoId === part.id ? '退出隔离' : '独立隔离此分件';
+        isoBtn.textContent = '격리';
+        isoBtn.title = isoId === part.id ? '격리 종료' : '이 부품 개별 격리';
         isoBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           const nextIso = isoId === part.id ? null : part.id;
@@ -601,8 +601,8 @@ export class HudController {
         const visBtn = document.createElement('button');
         visBtn.type = 'button';
         visBtn.className = 'row-icon-btn';
-        visBtn.textContent = part.visible ? '显' : '隐';
-        visBtn.title = part.visible ? '隐藏此分件' : '显示此分件';
+        visBtn.textContent = part.visible ? '표시' : '숨김';
+        visBtn.title = part.visible ? '이 부품 숨기기' : '이 부품 표시';
         visBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           if (this.assembly.getIsolatedPartId()) {

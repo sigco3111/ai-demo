@@ -31,13 +31,13 @@ function makePart(id: string, group: THREE.Group, extra: Partial<PartHandle> = {
 }
 
 /**
- * 构建问天实验舱（6 个独立可分离组件，右舷 +X，总长 17.90 m：x = +1.75 .. +19.65）
+ * 构建원톈实验舱（6 个独立可分离组件，右舷 +X，总长 17.90 m：x = +1.75 .. +19.65）
  */
 export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
   const parts: PartHandle[] = [];
 
   // =========================================================================
-  // 1. 问天前向对接与平面转位机构（x = +1.75 .. +2.65）
+  // 1. 원톈前向对接与平面转位机构（x = +1.75 .. +2.65）
   // =========================================================================
   const dockGroup = new THREE.Group();
 
@@ -109,7 +109,7 @@ export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
   parts.push(makePart('wentian-docking', dockGroup));
 
   // =========================================================================
-  // 2. 问天工作舱（Ø4.2 m，x = +2.65 .. +12.15，长 9.50 m）
+  // 2. 원톈工作舱（Ø4.2 m，x = +2.65 .. +12.15，长 9.50 m）
   // =========================================================================
   const workGroup = new THREE.Group();
 
@@ -139,7 +139,7 @@ export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
     workGroup.add(radPatch);
   }
 
-  // Curved hull branding plaques ("问天" + Five-Star Flag + CMS) on forward (-Z) and aft (+Z) faces
+  // Curved hull branding plaques ("원톈" + Five-Star Flag + CMS) on forward (-Z) and aft (+Z) faces
   const badgeFwd = createAxialHullDecal(2.1, 3.3, 0.56, mats.badgeWentian, {
     axis: 'x',
     centerAngle: Math.PI - 0.18,
@@ -186,7 +186,7 @@ export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
   parts.push(makePart('wentian-work', workGroup));
 
   // =========================================================================
-  // 3. 问天“外方内圆”航天员出舱气闸舱与 22 接口暴露实验平台（x = +12.15 .. +15.85）
+  // 3. 원톈“외측内圆”航天员出舱气闸舱与 22 接口暴露实验平台（x = +12.15 .. +15.85）
   // =========================================================================
   const airlockGroup = new THREE.Group();
   const axCenter = 14.0;
@@ -219,7 +219,7 @@ export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
     airlockGroup.add(endFrame);
   }
 
-  // Outer iconic SQUARE ("外方") chamfered exoskeleton frame + flat exposure platform faces
+  // Outer iconic SQUARE ("외측") chamfered exoskeleton frame + flat exposure platform faces
   const beamW = 0.24;
   const halfSq = 1.66;
   // 4 longitudinal corner beams
@@ -358,7 +358,7 @@ export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
   parts.push(makePart('wentian-airlock', airlockGroup));
 
   // =========================================================================
-  // 4. 问天小机械臂（5.0 m，7 自由度精细作业臂）
+  // 4. 원톈小机械臂（5.0 m，7 自由度精细作业臂）
   // =========================================================================
   const smallArmGroup = new THREE.Group();
   smallArmGroup.position.set(13.3, 1.84, -1.32);
@@ -374,7 +374,7 @@ export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
   parts.push(makePart('wentian-small-arm', smallArmGroup));
 
   // =========================================================================
-  // 5. 问天资源舱与尾部双自由度对日定向机构（x = +15.85 .. +19.65）
+  // 5. 원톈资源舱与尾部双自由度对日定向机构（x = +15.85 .. +19.65）
   // =========================================================================
   const resGroup = new THREE.Group();
 
@@ -434,7 +434,7 @@ export function buildWentianModule(mats: MaterialLibrary): PartHandle[] {
   parts.push(makePart('wentian-resource', resGroup));
 
   // =========================================================================
-  // 6. 问天双自由度巨型柔性太阳翼（单翼 27.0 m × 5.1 m，总翼展 55.3 m）
+  // 6. 원톈双自由度巨型柔性太阳翼（单翼 27.0 m × 5.1 m，总翼展 55.3 m）
   // 尾部 α-轴 SADA 延伸轴外探至 x = +20.25 m，并抬高根部伸展架（rootOffset = 2.15 m），
   // 确保双自由度绕 X 轴追日摆动全程与资源舱保持充足安全净距、零穿模
   // =========================================================================
