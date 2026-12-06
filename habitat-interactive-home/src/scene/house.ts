@@ -1265,7 +1265,7 @@ export function buildHouse(): HouseModel {
 
   // Lightweight provenance for debugging and exported screenshots.
   group.userData = {
-    title: "栖居 · 108㎡花园公寓",
+    title: "둥지 · 108㎡ 가든 아파트",
     layout: "Original concept floor plan, six distinct rooms",
     units: "metres",
   };

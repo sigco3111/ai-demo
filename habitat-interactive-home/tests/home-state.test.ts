@@ -281,15 +281,15 @@ test("persisted appliance values respect the available controls at both range bo
 
 test("valid appliance modes are restored while unsupported or cross-device modes fall back", () => {
   const validModes = [
-    ["living-ac", "制热"],
-    ["living-tv", "电影"],
-    ["balcony-washer", "快速洗"],
-    ["kitchen-oven", "热风"],
-    ["living-robot", "定点清扫"],
-    ["living-speaker", "钢琴"],
-    ["kitchen-hood", "手动"],
-    ["bathroom-heater", "速热"],
-    ["kitchen-fridge", "假日"],
+    ["living-ac", "난방"],
+    ["living-tv", "영화"],
+    ["balcony-washer", "빠른 세탁"],
+    ["kitchen-oven", "열풍"],
+    ["living-robot", "스폿 청소"],
+    ["living-speaker", "피아노"],
+    ["kitchen-hood", "수동"],
+    ["bathroom-heater", "급속 가열"],
+    ["kitchen-fridge", "홀리데이"],
   ] as const;
   withStorage(
     JSON.stringify(
@@ -301,14 +301,14 @@ test("valid appliance modes are restored while unsupported or cross-device modes
         assert.equal(devices.find((device) => device.id === id)?.mode, mode);
     },
   );
-  for (const invalidMode of ["unknown-mode", "电影", null, {}, 42]) {
+  for (const invalidMode of ["unknown-mode", "영화", null, {}, 42]) {
     withStorage(
       JSON.stringify([
         { id: "living-ac", on: true, value: 22, mode: invalidMode },
       ]),
       () => {
         const ac = readDevices().find((device) => device.id === "living-ac")!;
-        assert.equal(ac.mode, "制冷");
+        assert.equal(ac.mode, "냉방");
         assert.equal(
           ac.value,
           22,
@@ -338,12 +338,12 @@ test("JSON numeric overflow cannot introduce infinite light temperatures or devi
 test("devices without mode or color-temperature controls ignore injected settings", () => {
   withStorage(
     JSON.stringify([
-      { id: "living-pendant", on: true, value: 50, mode: "电影" },
+      { id: "living-pendant", on: true, value: 50, mode: "영화" },
       {
         id: "bedroom-curtain",
         on: true,
         value: 50,
-        mode: "制热",
+        mode: "난방",
         temperature: 5000,
       },
     ]),
