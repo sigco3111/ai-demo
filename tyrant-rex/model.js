@@ -226,23 +226,23 @@ export function createRex() {
   }
 
   // All cranial modules use the same anatomical hinge and a shared neck rotation.
-  const upper = module('skull', '立体开窗颅骨与腭部框架', HEAD.origin, [-1.18, .80, 0], buildCranium, 'head');
-  module('skull', '复合曲面鼻甲与颅顶', HEAD.origin, [-1.12, 1.68, 0], buildCanopy, 'head-shell');
+  const upper = module('skull', '입체 개창 두개골과 입천장 프레임', HEAD.origin, [-1.18, .80, 0], buildCranium, 'head');
+  module('skull', '복합 곡면 비갑개와 두개골 꼭대기', HEAD.origin, [-1.12, 1.68, 0], buildCanopy, 'head-shell');
   const eyelids = [];
   for (const side of [-1, 1]) {
-    const optic = module('skull', `${side < 0 ? '右' : '左'}眼眶光学总成`, HEAD.origin, [-.55, 1.05, side * 1.08], f => buildOptic(f, side), 'head-optic');
+    const optic = module('skull', `${side < 0 ? '오른쪽' : '왼쪽'} 안와 광학 어셈블리`, HEAD.origin, [-.55, 1.05, side * 1.08], f => buildOptic(f, side), 'head-optic');
     const lid = buildEyelid(side, materials);
     optic.group.add(lid.mesh);
     eyelids.push(lid);
     partCount++;
   }
-  const jaw = module('skull', '弧面下颌骨与舌侧线槽', HEAD.origin, [-1.06, -.42, 0], buildMandible, 'jaw');
-  module('skull', '上颌弯齿与牙座总成', HEAD.origin, [-1.50, .24, 0], f => buildTeeth(f), 'upper-teeth');
-  module('skull', '下颌弯齿与牙座总成', HEAD.origin, [-1.45, -.95, 0], f => buildTeeth(f, true), 'lower-teeth');
+  const jaw = module('skull', '곡면 아래턱뼈와 혀 측 홈', HEAD.origin, [-1.06, -.42, 0], buildMandible, 'jaw');
+  module('skull', '위턱 굽은 이빨과 치아 받침 어셈블리', HEAD.origin, [-1.50, .24, 0], f => buildTeeth(f), 'upper-teeth');
+  module('skull', '아래턱 굽은 이빨과 치아 받침 어셈블리', HEAD.origin, [-1.45, -.95, 0], f => buildTeeth(f, true), 'lower-teeth');
   const jawDrives = [];
   for (const side of [-1, 1]) {
-    const body = module('skull', `${side < 0 ? '右' : '左'}咬合液压缸`, HEAD.origin, [-.25, .44, side * 1.05], f => buildJawDrive(f), 'jaw-drive');
-    const rod = module('skull', `${side < 0 ? '右' : '左'}咬合活塞杆`, HEAD.origin, [-.50, -.48, side * .92], f => buildJawDrive(f, true), 'jaw-drive');
+    const body = module('skull', `${side < 0 ? '오른쪽' : '왼쪽'} 교합 유압 실린더`, HEAD.origin, [-.25, .44, side * 1.05], f => buildJawDrive(f), 'jaw-drive');
+    const rod = module('skull', `${side < 0 ? '오른쪽' : '왼쪽'} 교합 피스톤 로드`, HEAD.origin, [-.50, -.48, side * .92], f => buildJawDrive(f, true), 'jaw-drive');
     jawDrives.push({side, body, rod});
   }
 
@@ -250,7 +250,7 @@ export function createRex() {
   const neckBones = [];
   for (let i = 0; i < 5; i++) {
     const t = i / 4;
-    const bone = module('skull', `颈椎连接 ${i + 1}`, [-1.12 - t * .63, 3.45 + t * .69, 0], [-.3 - t * .15, .28 + t * .15, 0], f => {
+    const bone = module('skull', `목뼈 연결 ${i + 1}`, [-1.12 - t * .63, 3.45 + t * .69, 0], [-.3 - t * .15, .28 + t * .15, 0], f => {
       f.add(loftHull([
         [-.17, .075, 0, .17, .10], [-.05, .035, 0, .215, .145],
         [.08, -.035, 0, .215, .14], [.17, -.075, 0, .16, .10],
@@ -270,7 +270,7 @@ export function createRex() {
     }, 'neck');
     neckBones.push(bone);
   }
-  module('skull', '颈部液压与套管', [-1.1, 3.51, 0], [-.44, .3, 0], f => {
+  module('skull', '목 유압과 슬리브', [-1.1, 3.51, 0], [-.44, .3, 0], f => {
     for (const side of [-1, 1]) {
       f.piston([.10, -.25, side * .34], [-.70, .54, side * .32], .075);
       f.tube([[.22, -.12, side * .38], [-.2, .18, side * .43], [-.32, .56, side * .35], [-.63, .74, side * .32]], .045, 'rubber');
@@ -282,7 +282,7 @@ export function createRex() {
   }, 'neck-support');
 
   // The exposed central spine and paired copper-alloy ribs.
-  module('core', '脊柱承力框架', [0, 3.38, 0], [0, .12, 0], f => {
+  module('core', '척추 지지 프레임', [0, 3.38, 0], [0, .12, 0], f => {
     f.rod([-1.06, .07, 0], [1.2, .07, 0], .12, 'dark');
     f.rod([-1.04, -.69, 0], [.90, -.69, 0], .07, 'silver');
     for (let i = 0; i < 11; i++) {
@@ -307,7 +307,7 @@ export function createRex() {
       f.tube([[-1.10, -.08, side * .30], [-.3, -.04, side * .46], [.65, -.22, side * .41]], .022, 'orange');
     }
   });
-  const heartHousing = module('core', '动力心脏 · 固定定子与轴承座', [-.22, 3.01, 0], [0, -.12, 1.55], f => {
+  const heartHousing = module('core', '동력 심장 · 고정 스테이터와 베어링 시트', [-.22, 3.01, 0], [0, -.12, 1.55], f => {
     f.disc([0, 0, 0], .405, .76, 'dark');
     for (const side of [-1, 1]) {
       f.add(gearGeometry(.45, .055, 40, .83), 'steel', [0, 0, side * .405]);
@@ -329,7 +329,7 @@ export function createRex() {
       f.rod([Math.cos(a) * .32, Math.sin(a) * .32, -.35], [Math.cos(a) * .32, Math.sin(a) * .32, .35], .032, 'copper');
     }
   }, 'reactor-housing');
-  const heartRotor = module('core', '动力心脏 · 七叶涡轮飞轮', [-.22, 3.01, 0], [0, -.12, 1.55], f => {
+  const heartRotor = module('core', '동력 심장 · 일곱 잎 터빈 플라이휠', [-.22, 3.01, 0], [0, -.12, 1.55], f => {
     f.disc([0, 0, 0], .065, 1.11, 'silver');
     for (const side of [-1, 1]) {
       f.add(gearGeometry(.356, .028, 36, .80), 'steel', [0, 0, side * .525]);
@@ -356,7 +356,7 @@ export function createRex() {
       f.add(new THREE.TorusGeometry(.325, .009, 8, 24, Math.PI * .47), 'reactorGlow', [0, 0, side * .565]);
     }
   }, 'reactor-rotor');
-  module('core', '主控与电源总成', [.52, 3.13, 0], [.5, .15, -1.5], f => {
+  module('core', '메인 컨트롤과 전원 어셈블리', [.52, 3.13, 0], [.5, .15, -1.5], f => {
     f.box([0, 0, 0], [.59, .64, .63], 'dark');
     for (let side of [-1, 1]) {
       f.box([0, 0, side * .33], [.49, .52, .025], 'circuit');
@@ -375,7 +375,7 @@ export function createRex() {
   // Shingled upper carapace: dark teal, silver cheek plates and orange inlays.
   for (let i = 0; i < 6; i++) {
     const x = -.94 + i * .35;
-    module('armor', `背部装甲 ${i + 1}`, [x, 3.65, 0], [0, 1.22 + .15 * Math.sin(i), 0], f => {
+    module('armor', `등 장갑 ${i + 1}`, [x, 3.65, 0], [0, 1.22 + .15 * Math.sin(i), 0], f => {
       const w = (.76 - .1 * Math.abs(i - 2.5) / 3) / 2;
       f.add(loftHull([[-.15, .00, 0, w * .87, .07], [-.03, .025, 0, w, .10], [.15, -.015, 0, w * .93, .065]], {steps: 12, profile: CHAMFER}), 'armor');
       f.box([0, .09, 0], [.16, .055, .21], i % 2 ? 'armorLight' : 'orange');
@@ -387,7 +387,7 @@ export function createRex() {
   }
   for (const side of [-1, 1]) {
     for (let i = 0; i < 3; i++) {
-      module('armor', `${side < 0 ? '右' : '左'}侧分瓣胸甲 ${i + 1}`, [-.72 + i * .55, 3.23, side * .64], [0, .45, side * (1.22 + i * .06)], f => {
+      module('armor', `${side < 0 ? '오른쪽' : '왼쪽'} 측면 분할 흉갑 ${i + 1}`, [-.72 + i * .55, 3.23, side * .64], [0, .45, side * (1.22 + i * .06)], f => {
         const outline = i === 1
           ? [[-.29, .32], [.18, .38], [.33, .16], [.28, -.35], [.13, -.48], [-.13, -.49], [-.32, -.32], [-.32, .12]]
           : [[-.29, .32], [.18, .38], [.33, .16], [.24, -.35], [-.02, -.49], [-.28, -.24]];
@@ -415,7 +415,7 @@ export function createRex() {
       });
     }
   }
-  module('armor', '骨盆桥架', [.96, 3.06, 0], [.36, .72, 0], f => {
+  module('armor', '골반 브리지', [.96, 3.06, 0], [.36, .72, 0], f => {
     f.box([0, 0, 0], [.61, .50, .95], 'dark');
     for (const side of [-1, 1]) {
       f.add(plate([[-.41, .34], [.16, .41], [.49, .13], [.34, -.31], [-.18, -.36], [-.43, -.10]], .14, [circle(0, 0, .16, 24)], .025), 'armor', [0, 0, side * .55]);
@@ -426,7 +426,7 @@ export function createRex() {
 
   // Tiny two-finger forelimbs, a defining Tyrannosaurus feature.
   for (const side of [-1, 1]) {
-    module('legs', `${side < 0 ? '右' : '左'}双指前肢`, [-1.02, 3.1, side * .54], [-.55, -.2, side * .75], f => {
+    module('legs', `${side < 0 ? '오른쪽' : '왼쪽'} 두 발가락 앞다리`, [-1.02, 3.1, side * .54], [-.55, -.2, side * .75], f => {
       f.bearing([0, 0, 0], .16, side);
       f.rod([0, 0, 0], [-.25, -.48, side * .10], .075, 'silver', .095);
       f.rod([-.25, -.48, side * .10], [-.58, -.43, side * .14], .056, 'dark');
@@ -443,7 +443,7 @@ export function createRex() {
 
   const legParts = [];
   for (const side of [-1, 1]) {
-    const thigh = module('legs', `${side < 0 ? '右' : '左'}股节伺服`, [0, 0, 0], [-.1, .12, side * 1.25], f => {
+    const thigh = module('legs', `${side < 0 ? '오른쪽' : '왼쪽'} 대퇴절 서보`, [0, 0, 0], [-.1, .12, side * 1.25], f => {
       const len = DIM.femur;
       f.rod([0, 0, 0], [0, -len, 0], .13, 'dark', .18);
       for (const s of [-1, 1]) {
@@ -461,7 +461,7 @@ export function createRex() {
       for (const [x, y] of [[-.17, -.30], [.17, -.31], [.13, -1.06], [-.14, -1.0]]) f.bolt([x, y, side * .32], .026);
       f.tube([[.05, -.12, -side * .25], [.14, -.55, -side * .30], [.02, -1.26, -side * .24], [0, -len, -side * .19]], .034, 'rubber');
     }, 'thigh');
-    const shin = module('legs', `${side < 0 ? '右' : '左'}胫节液压`, [0, 0, 0], [.40, -.12, side * 1.52], f => {
+    const shin = module('legs', `${side < 0 ? '오른쪽' : '왼쪽'} 경골절 유압`, [0, 0, 0], [.40, -.12, side * 1.52], f => {
       const len = DIM.tibia;
       f.rod([0, 0, 0], [0, -len, 0], .085, 'silver', .12);
       f.rod([-.115, -.10, .08], [-.10, -len + .05, .08], .055, 'dark');
@@ -472,7 +472,7 @@ export function createRex() {
       for (const y of [-.26, -.80, -1.17]) f.bolt([-.03, y, side * .27], .022);
       f.tube([[.04, -.03, -side * .15], [.18, -.50, -side * .17], [.07, -1.3, -side * .17]], .023, 'orange');
     }, 'shin');
-    const foot = module('legs', `${side < 0 ? '右' : '左'}三趾承力足`, [0, 0, 0], [-.28, -.15, side * 1.55], f => {
+    const foot = module('legs', `${side < 0 ? '오른쪽' : '왼쪽'} 세 발가락 지지 발`, [0, 0, 0], [-.28, -.15, side * 1.55], f => {
       f.box([-.10, -.07, 0], [.36, .25, .42], 'dark');
       f.box([-.19, .02, 0], [.34, .13, .41], 'armor');
       f.box([-.22, .095, 0], [.13, .025, .15], 'orange');
@@ -496,7 +496,7 @@ export function createRex() {
   for (let i = 0; i < DIM.tailSegments; i++) {
     const radius = .35 * (1 - i / 16) + .026;
     const len = tailLengths[i];
-    const item = module('tail', `平衡尾椎 ${String(i + 1).padStart(2, '0')}`, [0, 0, 0], [.16 * i, .04 * i, i % 2 ? .42 : -.42], f => {
+    const item = module('tail', `균형 꼬리뼈 ${String(i + 1).padStart(2, '0')}`, [0, 0, 0], [.16 * i, .04 * i, i % 2 ? .42 : -.42], f => {
       f.rod([-.03, 0, 0], [len + .03, 0, 0], radius * .46, 'dark', radius * .43);
       f.add(new THREE.CylinderGeometry(radius * .64, radius * .78, len * .62, 8), 'armor', [len * .45, 0, 0], [0, 0, Math.PI / 2]);
       for (const side of [-1, 1]) {
@@ -513,7 +513,7 @@ export function createRex() {
     }, 'tail');
     tailModules.push(item);
   }
-  const tip = module('tail', '尾端锥形配重', [0, 0, 0], [2.4, .7, 0], f => {
+  const tip = module('tail', '꼬리 끝 원뿔형 추', [0, 0, 0], [2.4, .7, 0], f => {
     f.rod([0, 0, 0], [.50, -.09, 0], .072, 'armorLight', .004, 12);
     f.rod([.04, .01, .04], [.26, -.03, .02], .014, 'orange', .003, 8);
   }, 'tailTip');

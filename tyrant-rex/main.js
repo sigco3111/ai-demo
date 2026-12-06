@@ -9,7 +9,7 @@ import {createUI} from './ui.js';
 const mod = n => ((n % 1) + 1) % 1;
 const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const CFG = {duration: 96, fps: 60, theme: 'light', accent: '#e8874b', hud: {enabled: false, title: 'TYRANT RX-01', subtitle: '· 机械霸王龙拆解档案'}, director: {enabled: false}};
+const CFG = {duration: 96, fps: 60, theme: 'light', accent: '#e8874b', hud: {enabled: false, title: 'TYRANT RX-01', subtitle: '· 기계 티라노사우루스 분해 아카이브'}, director: {enabled: false}};
 
 function tourAt(t) {
   const p = ((t % 36) + 36) % 36;
@@ -53,7 +53,7 @@ runSim(CFG, async ({canvas, capture}) => {
     if (active) soundWanted = true;
     if (enabled && !active && !automatic) {
       soundWanted = null;
-      ui.toast('声音暂未开启，点扬声器可重试');
+      ui.toast('소리가 아직 켜지지 않았습니다. 스피커를 눌러 다시 시도하세요');
     }
     ui.update(state);
   };
@@ -157,7 +157,7 @@ runSim(CFG, async ({canvas, capture}) => {
     anchor.download = `TYRANT-RX01-${state.mode}.png`;
     anchor.href = exportCanvas.toDataURL('image/png');
     anchor.click();
-    ui.toast('三维视图已保存');
+    ui.toast('3D 뷰를 저장했습니다');
   };
   const fullscreen = async () => {
     own();
@@ -165,7 +165,7 @@ runSim(CFG, async ({canvas, capture}) => {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await app.requestFullscreen();
     } catch {
-      ui.toast('当前浏览器无法全屏，可按 F11 查看');
+      ui.toast('이 브라우저는 전체 화면을 사용할 수 없습니다. F11로 볼 수 있습니다');
     }
   };
   const toggleTour = () => {
@@ -175,7 +175,7 @@ runSim(CFG, async ({canvas, capture}) => {
     tourStart = performance.now();
     if (next) {
       state.playing = true;
-      ui.toast('开始结构导览 · 拖动即可接管');
+      ui.toast('구조 안내 시작 · 드래그하면 바로 이어받을 수 있습니다');
     }
   };
   const ui = createUI(app, {
@@ -203,7 +203,7 @@ runSim(CFG, async ({canvas, capture}) => {
     stage.render();
   } catch (error) {
     console.error(error);
-    ui.setError?.('无法初始化三维视图。请使用支持 WebGL 2 的 Chrome 或 Edge 打开。');
+    ui.setError?.('3D 뷰를 초기화할 수 없습니다. WebGL 2를 지원하는 Chrome 또는 Edge로 열어 주세요.');
     throw error;
   }
   const pointer = new THREE.Vector2();
@@ -278,7 +278,7 @@ runSim(CFG, async ({canvas, capture}) => {
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault();
     state.playing = false;
-    ui.toast('三维上下文已中断，请刷新页面恢复');
+    ui.toast('3D 컨텍스트가 끊어졌습니다. 페이지를 새로 고쳐 복구하세요');
   });
   let stats = {};
   window.TYRANT = {
@@ -393,5 +393,5 @@ runSim(CFG, async ({canvas, capture}) => {
 }).catch(error => {
   console.error('TYRANT initialization failed', error);
   const loading = document.querySelector('[data-loading], #loading');
-  if (loading) loading.textContent = '三维初始化未完成，请尝试 Chrome 或 Edge。';
+  if (loading) loading.textContent = '3D 초기화가 완료되지 않았습니다. Chrome 또는 Edge로 시도해 주세요.';
 });
