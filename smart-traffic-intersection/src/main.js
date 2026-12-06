@@ -35,29 +35,29 @@ const $=id=>document.getElementById(id);
 const sim=new TrafficSimulation();let scene;
 let paused=false,speed=1,last=performance.now(),lastUi=0,lastEvent=0,toastTimer;
 try{scene=new TrafficScene($('scene-container'),sim);$('scene-loading').classList.add('hidden');}
-catch(error){$('scene-loading').innerHTML='三维场景初始化失败。请启用浏览器 WebGL 硬件加速后刷新。';console.error(error);}
+catch(error){$('scene-loading').innerHTML='3D 장면 초기화에 실패했습니다. 브라우저 WebGL 하드웨어 가속을 켜고 새로 고치세요.';console.error(error);}
 const duration=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2800);}
-function manual(){if(sim.autoDemo){sim.autoDemo=false;toast('已进入手动模式，信号仍按实时车流自动调整');}}
+function manual(){if(sim.autoDemo){sim.autoDemo=false;toast('수동 모드로 전환했습니다. 신호는 계속 실시간 차량 흐름에 따라 자동 조정됩니다');}}
 function highlight(id){const el=$(id);el.scrollIntoView({behavior:'smooth',block:'nearest'});el.classList.remove('highlight');void el.offsetWidth;el.classList.add('highlight');}
 function showDialog(title,html){$('dialog-title').textContent=title;$('dialog-body').innerHTML=html;$('info-dialog').showModal();}
-$('pause-button').onclick=()=>{paused=!paused;$('pause-button').innerHTML=icon(paused?'play':'pause');$('pause-button').setAttribute('aria-label',paused?'继续仿真':'暂停仿真');updateUI();};
-$('speed-button').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed-button').textContent=`${speed}×`;toast(`仿真速度 ${speed} 倍`);};
-$('auto-button').onclick=()=>{sim.autoDemo=!sim.autoDemo;if(sim.autoDemo){sim.demoStage=-1;paused=false;$('pause-button').innerHTML=icon('pause');$('pause-button').setAttribute('aria-label','暂停仿真');}toast(sim.autoDemo?'已开启自动场景演示':'已关闭自动演示，可手动调节车流');updateUI();};
-$('reset-button').onclick=()=>{sim.reset();paused=false;speed=1;lastEvent=0;$('pause-button').innerHTML=icon('pause');$('pause-button').setAttribute('aria-label','暂停仿真');$('speed-button').textContent='1×';top=false;$('camera-top').classList.remove('active');scene?.view('iso');updateUI();toast('仿真已重置，重新开始感知与自适应控制');};
+$('pause-button').onclick=()=>{paused=!paused;$('pause-button').innerHTML=icon(paused?'play':'pause');$('pause-button').setAttribute('aria-label',paused?'시뮬레이션 재개':'시뮬레이션 일시 정지');updateUI();};
+$('speed-button').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('speed-button').textContent=`${speed}×`;toast(`시뮬레이션 속도 ${speed}배`);};
+$('auto-button').onclick=()=>{sim.autoDemo=!sim.autoDemo;if(sim.autoDemo){sim.demoStage=-1;paused=false;$('pause-button').innerHTML=icon('pause');$('pause-button').setAttribute('aria-label','시뮬레이션 일시 정지');}toast(sim.autoDemo?'자동 장면 시연을 켰습니다':'자동 시연을 껐습니다. 차량 흐름을 수동으로 조절할 수 있습니다');updateUI();};
+$('reset-button').onclick=()=>{sim.reset();paused=false;speed=1;lastEvent=0;$('pause-button').innerHTML=icon('pause');$('pause-button').setAttribute('aria-label','시뮬레이션 일시 정지');$('speed-button').textContent='1×';top=false;$('camera-top').classList.remove('active');scene?.view('iso');updateUI();toast('시뮬레이션을 초기화했습니다. 감지와 적응형 제어를 다시 시작합니다');};
 for(const axis of ['ns','ew']){$(`${axis}-demand`).oninput=e=>{manual();sim.setDemand(axis,e.target.value);updateUI();};$(`add-${axis}`).onclick=()=>{manual();sim.addTraffic(axis);updateUI();};}
 $('crosswalk-select').onchange=e=>{sim.selectedCrosswalk=Number(e.target.value);updateUI();};
-$('cross-button').onclick=()=>{manual();sim.requestPedestrian('button',sim.selectedCrosswalk);updateUI();toast('过街请求已接收，正在安排安全切换');};
-$('detect-button').onclick=()=>{manual();sim.addPedestrian();updateUI();toast('已添加行人，接近路缘后将被自动检测');};
-$('camera-reset').onclick=()=>{top=false;scene?.view('iso');$('camera-top').classList.remove('active');toast('已恢复默认视角');};
+$('cross-button').onclick=()=>{manual();sim.requestPedestrian('button',sim.selectedCrosswalk);updateUI();toast('횡단 요청을 받았습니다. 안전한 전환을 준비하는 중');};
+$('detect-button').onclick=()=>{manual();sim.addPedestrian();updateUI();toast('보행자를 추가했습니다. 연석에 가까워지면 자동으로 감지됩니다');};
+$('camera-reset').onclick=()=>{top=false;scene?.view('iso');$('camera-top').classList.remove('active');toast('기본 시점으로 돌아갔습니다');};
 let top=false;$('camera-top').onclick=()=>{top=!top;scene?.view(top?'top':'iso');$('camera-top').classList.toggle('active',top);};
-function toggleSensors(){if(!scene)return;scene.setSensors(!scene.sensorsOn);$('sensor-toggle').classList.toggle('active',scene.sensorsOn);$('sensor-toggle').setAttribute('aria-pressed',String(scene.sensorsOn));toast(scene.sensorsOn?'已显示雷达扫描、检测区和车辆跟踪框':'已隐藏感知可视化');}
+function toggleSensors(){if(!scene)return;scene.setSensors(!scene.sensorsOn);$('sensor-toggle').classList.toggle('active',scene.sensorsOn);$('sensor-toggle').setAttribute('aria-pressed',String(scene.sensorsOn));toast(scene.sensorsOn?'레이더 스캔, 감지 구역과 차량 추적 상자를 표시했습니다':'감지 시각화를 숨겼습니다');}
 $('sensor-toggle').onclick=toggleSensors;$('nav-sensors').onclick=toggleSensors;
 $('label-toggle').onclick=()=>{scene?.setLabels(!scene.labelsOn);$('label-toggle').classList.toggle('active',scene?.labelsOn);$('label-toggle').setAttribute('aria-pressed',String(scene?.labelsOn));};
-$('fullscreen-button').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('scene-panel').requestFullscreen();}catch{toast('当前浏览器不支持全屏，可使用鼠标滚轮放大场景');}};
+$('fullscreen-button').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('scene-panel').requestFullscreen();}catch{toast('이 브라우저는 전체 화면을 지원하지 않습니다. 마우스 휠로 장면을 확대할 수 있습니다');}};
 $('nav-overview').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});top=false;$('camera-top').classList.remove('active');scene?.view('iso');};$('nav-signal').onclick=()=>highlight('signal-card');$('nav-settings').onclick=()=>highlight('demand-card');$('nav-chart').onclick=()=>highlight('insights-panel');
-$('help-button').onclick=()=>showDialog('认识路序',`<p>这是一个在浏览器中运行的交通仿真。车辆、行人和雷达数据均来自本地模拟，感知、决策与执行过程实时联动。</p><ul><li><b>观察路口：</b>鼠标左键拖动旋转，滚轮缩放，右键拖动平移。工具栏可切换俯视、感知图层、标签与全屏。</li><li><b>调节车流：</b>改变方向来车强度，或点击「南北来车 / 东西来车」添加 6 辆车。修改后进入手动模式，自适应配时持续运行。</li><li><b>行人优先：</b>先选择四条斑马线之一；「申请过街」提交该位置的请求，添加行人按钮模拟走入该等待区后自动感知。不同方向请求分别排队。</li><li><b>安全切换：</b>本场景为四个直行车道。南北对向车辆同时通行，东西对向车辆同时通行。行人与平行直行车辆可同时放行：北/南侧人行线配合东西车流，东/西侧配合南北车流。仅在机动车换向时经历 3 秒黄灯和至少 1.5 秒全红。人行绿灯 11 秒、清空至少 2 秒，清空期间平行车流继续通行，冲突车流保持红灯。</li><li><b>自动演示：</b>100 秒循环演示常态、南北高峰、行人优先、东西高峰与均衡通行。支持暂停和 1 / 2 / 4 倍速。</li></ul><p>配时公式：12 + 本方向感知车辆数 × 0.65 + 双向车辆数差 × 0.85，绿灯限制在 9–32 秒。数据面板统计本轮真实仿真结果。</p>`);
-$('log-button').onclick=()=>showDialog('感知与决策日志',`<div class="full-log">${sim.events.map(e=>`<div><small>${duration(e.time)}</small><strong>${e.title}</strong><p>${e.detail}</p></div>`).join('')}</div>`);
+$('help-button').onclick=()=>showDialog('루쉬 알아보기',`<p>브라우저에서 실행되는 교통 시뮬레이션입니다. 차량, 보행자, 레이더 데이터는 모두 로컬 시뮬레이션에서 나오며, 감지·결정·실행 과정이 실시간으로 연동됩니다.</p><ul><li><b>교차로 관찰:</b>마우스 왼쪽 드래그로 회전, 휠로 확대·축소, 오른쪽 드래그로 이동합니다. 도구 모음에서 조감, 감지 레이어, 라벨, 전체 화면을 전환할 수 있습니다.</li><li><b>차량 흐름 조절:</b>방향별 유입 강도를 바꾸거나 「남북 유입 / 동서 유입」을 눌러 차량 6대를 추가합니다. 바꾸면 수동 모드로 들어가고 적응형 배시는 계속 실행됩니다.</li><li><b>보행자 우선:</b>네 횡단보도 중 하나를 먼저 고르세요. 「횡단 신청」은 그 위치의 요청을 제출하고, 보행자 추가 버튼은 그 대기 구역으로 걸어 들어가 자동 감지되는 것을 시뮬레이션합니다. 방향이 다른 요청은 각각 줄을 섭니다.</li><li><b>안전 전환:</b>이 장면은 직진 4차로입니다. 남북 마주 보는 차량이 동시에 통행하고, 동서 마주 보는 차량이 동시에 통행합니다. 보행자와 평행한 직진 차량은 함께 통행할 수 있습니다. 북/남쪽 보행선은 동서 차량 흐름과, 동/서쪽은 남북 차량 흐름과 맞물립니다. 차량이 방향을 바꿀 때만 3초 황색등과 최소 1.5초 전 방향 적색등을 거칩니다. 보행 녹색등은 11초, 비우기는 최소 2초이며, 비우는 동안 평행 차량 흐름은 계속 통행하고 충돌 차량 흐름은 적색등을 유지합니다.</li><li><b>자동 시연:</b>100초 주기로 평상시, 남북 혼잡, 보행자 우선, 동서 혼잡, 균형 통행을 시연합니다. 일시 정지와 1 / 2 / 4배속을 지원합니다.</li></ul><p>배시 공식: 12 + 이 방향 감지 차량 수 × 0.65 + 양방향 차량 수 차이 × 0.85, 녹색등은 9–32초로 제한됩니다. 데이터 패널은 이번 실행의 실제 시뮬레이션 결과를 집계합니다.</p>`);
+$('log-button').onclick=()=>showDialog('감지와 결정 로그',`<div class="full-log">${sim.events.map(e=>`<div><small>${duration(e.time)}</small><strong>${e.title}</strong><p>${e.detail}</p></div>`).join('')}</div>`);
 $('close-dialog').onclick=()=>$('info-dialog').close();$('info-dialog').addEventListener('click',e=>{if(e.target===$('info-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
 let signalDisplayKey = '';
 function updateSignalUI() {
@@ -71,19 +71,19 @@ function updateSignalUI() {
     $('ui-traffic-light').querySelectorAll('i').forEach(el=>el.classList.toggle('lit',el.classList.contains(current)));
     $('countdown').innerHTML=clock.holding?'—':`${clock.seconds}<span>s</span>`;
     $('countdown').dataset.remaining=clock.holding?'holding':String(clock.seconds);
-    $('countdown').setAttribute('aria-label',clock.holding?(sim.isGreen?'过街保护中':'正在等待路口清空'):`机动车当前相位剩余 ${clock.seconds} 秒`);
+    $('countdown').setAttribute('aria-label',clock.holding?(sim.isGreen?'횡단 보호 중':'교차로가 비워지기를 기다리는 중'):`차량 현재 위상 남은 시간 ${clock.seconds}초`);
     $('countdown').style.color=current==='green'?'#4e886d':current==='yellow'?'#c3a263':'#c58e7e';
-    $('signal-phase').textContent=clock.holding?(sim.isGreen?'平行车流通行 · 等待行人清空':'等待车辆驶离 · 保持全红'):sim.isGreen?(walk||clear?'绿灯剩余 · 平行行人同步通行':clock.locked?'最后 3 秒 · 配时已锁定':adjustment?`配时已${adjustment>0?'延长':'缩短'} ${Math.abs(adjustment)} 秒`:'绿灯剩余 · 自适应配时'):sim.phase==='YELLOW'?'黄灯剩余 · 准备停车':'换向全红保护倒计时';
+    $('signal-phase').textContent=clock.holding?(sim.isGreen?'평행 차량 흐름 통행 · 보행자가 비울 때까지 대기':'차량이 빠져나가기를 기다리는 중 · 전 방향 적색 유지'):sim.isGreen?(walk||clear?'녹색등 남음 · 평행 보행자 동시 통행':clock.locked?'마지막 3초 · 배시 잠김':adjustment?`배시 ${adjustment>0?'연장':'단축'} ${Math.abs(adjustment)}초`:'녹색등 남음 · 적응형 배시'):sim.phase==='YELLOW'?'황색등 남음 · 정지 준비':'방향 전환 전 방향 적색 보호 카운트다운';
     for(const axis of ['ns','ew']){
       const sig=sim.signal(axis);$(`${axis}-dot`).className=`dot ${sig}-dot`;
-      $(`${axis}-signal-text`).textContent=({green:'绿灯',yellow:'黄灯',red:'红灯'})[sig];
-      $(`${axis}-timing`).textContent=sig==='green'||sig==='yellow'?(clock.holding?'过街保护':`${clock.seconds} s`):sim.phase==='ALL_RED'?'换向清空':walk||clear?'人车冲突 · 等待':'等待放行';
+      $(`${axis}-signal-text`).textContent=({green:'녹색등',yellow:'황색등',red:'적색등'})[sig];
+      $(`${axis}-timing`).textContent=sig==='green'||sig==='yellow'?(clock.holding?'횡단 보호':`${clock.seconds} s`):sim.phase==='ALL_RED'?'방향 전환 비우기':walk||clear?'보행자·차량 충돌 · 대기':'통행 대기';
     }
-    $('ped-explainer').innerHTML=walk?`${axisName(sim.pedAxis)}向行人绿灯 ${pedClock.text}，可进入斑马线。<br/>${axisName(sim.activeAxis)}直行车流同步通行，${axisName(oppositeAxis(sim.activeAxis))}车流红灯。`:clear?`人行清空 ${pedClock.text}，请勿再进入。<br/>${axisName(sim.activeAxis)}直行继续通行，冲突方向保持红灯。`:sim.pedRequested?`已接收过街请求 · 按方向依次安排。<br/>平行直行车流继续通行，仅停止冲突车流。`:'选择过街位置后申请或添加行人。<br/>人行灯按过街方向与平行车流联动。';
+    $('ped-explainer').innerHTML=walk?`${axisName(sim.pedAxis)} 방향 보행자 녹색등 ${pedClock.text}, 횡단보도로 들어갈 수 있습니다.<br/>${axisName(sim.activeAxis)} 직진 차량 흐름 동시 통행, ${axisName(oppositeAxis(sim.activeAxis))} 차량 흐름 적색등.`:clear?`보행 비우기 ${pedClock.text}, 더 이상 들어가지 마세요.<br/>${axisName(sim.activeAxis)} 직진은 계속 통행하고 충돌 방향은 적색등을 유지합니다.`:sim.pedRequested?`횡단 요청 접수 · 방향 순서대로 배정합니다.<br/>평행 직진 차량 흐름은 계속 통행하고 충돌 차량 흐름만 멈춥니다.`:'횡단 위치를 고른 뒤 신청하거나 보행자를 추가하세요.<br/>보행 신호는 횡단 방향과 평행 차량 흐름에 연동됩니다.';
   }
   for(const cw of CROSSWALKS){
     const state=sim.crosswalkSignal(cw.id),row=$(`crosswalk-status-${cw.id}`),waiting=sim.pedestrians.filter(p=>p.crosswalk===cw.id&&(p.state==='waiting'||p.state==='approach')).length;
-    row.dataset.signal=state;row.querySelector('b').textContent=state==='walk'?`绿灯 ${pedClock.text}`:state==='clearance'?`清空 ${pedClock.text}`:waiting?`红灯 · ${waiting}人等候`:'红灯等待';
+    row.dataset.signal=state;row.querySelector('b').textContent=state==='walk'?`녹색등 ${pedClock.text}`:state==='clearance'?`비우기 ${pedClock.text}`:waiting?`적색등 · ${waiting}명 대기`:'적색등 대기';
   }
   $('countdown-ring').style.strokeDashoffset=String(213.63*(1-clock.progress));
 }
@@ -94,23 +94,23 @@ function updateUI(){
   $('wall-clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Shanghai',hour12:false});
   $('metric-cars').textContent=sim.cars.filter(c=>c.p>=-42).length;
   $('metric-wait').textContent=sim.waitSamples.length?(sim.waitSamples.reduce((a,b)=>a+b,0)/sim.waitSamples.length).toFixed(1):'0.0';
-  $('metric-passed').textContent=sim.totalPassed;$('metric-time').textContent=`本轮运行 ${duration(sim.time)}`;$('metric-peds').textContent=sim.totalCrossed;
-  $('metric-ped-note').textContent=walk?'斑马线开放中':queuedPeds?`${queuedPeds} 人等待过街`:'等待区暂无请求';
+  $('metric-passed').textContent=sim.totalPassed;$('metric-time').textContent=`이번 실행 ${duration(sim.time)}`;$('metric-peds').textContent=sim.totalCrossed;
+  $('metric-ped-note').textContent=walk?'횡단보도 개방 중':queuedPeds?`${queuedPeds}명 횡단 대기`:'대기 구역에 요청 없음';
   updateSignalUI();
   for(const axis of ['ns','ew']) {
     $(`${axis}-demand`).value=sim.demand[axis];
     $(`${axis}-demand`).style.setProperty('--range',`${sim.demand[axis]}%`);
     $(`${axis}-demand-value`).textContent=sim.demand[axis];
   }
-  $('decision-note').querySelector('p').textContent=sim.pedRequested?`行人优先请求已接收 · 已等待 ${Math.floor(sim.pedWait)} 秒`:walk?`${axisName(sim.pedAxis)}人行绿灯 · ${axisName(sim.activeAxis)}直行并行放行`:clear?`行人清空中 · ${axisName(sim.activeAxis)}直行继续通行`:sim.phase==='YELLOW'?'黄灯过渡 · 即将进入全红保护':sim.phase==='ALL_RED'?'保持全红 · 等待路口内车辆驶离':`本轮绿灯共 ${Math.round(sim.phaseDuration)} 秒 · 南北 ${ns.count} 辆 / 东西 ${ew.count} 辆`;
-  $('ped-status').innerHTML=`<i></i>${walk?'并行通行':clear?'过街清空':sim.pedRequested?'请求排队':queuedPeds?'正在接近':'等待检测'}`;
+  $('decision-note').querySelector('p').textContent=sim.pedRequested?`보행자 우선 요청 접수 · ${Math.floor(sim.pedWait)}초 대기`:walk?`${axisName(sim.pedAxis)} 보행 녹색등 · ${axisName(sim.activeAxis)} 직진 병행 통행`:clear?`보행자 비우는 중 · ${axisName(sim.activeAxis)} 직진 계속 통행`:sim.phase==='YELLOW'?'황색등 전환 · 곧 전 방향 적색 보호 진입':sim.phase==='ALL_RED'?'전 방향 적색 유지 · 교차로 안 차량이 빠져나가기를 기다리는 중':`이번 녹색등 총 ${Math.round(sim.phaseDuration)}초 · 남북 ${ns.count}대 / 동서 ${ew.count}대`;
+  $('ped-status').innerHTML=`<i></i>${walk?'병행 통행':clear?'횡단 비우기':sim.pedRequested?'요청 줄 서는 중':queuedPeds?'접근 중':'감지 대기'}`;
 
   $('crosswalk-select').value=String(sim.selectedCrosswalk);
   $('cross-button').disabled=sim.pedestrians.some(p=>p.crosswalk===sim.selectedCrosswalk&&p.state==='waiting');
   $('auto-button').classList.toggle('on',sim.autoDemo);$('auto-button').setAttribute('aria-pressed',String(sim.autoDemo));
-  $('demo-title').textContent=paused?'仿真已暂停':sim.autoDemo?'自动演示中':'手动探索中';
-  const stages=['常态运行 · 观察自适应交通','南北高峰 · 动态延长绿灯','行人优先 · 提前安全切换','东西高峰 · 重新分配信号','行人感知 · 自动申请过街','均衡通行 · 持续优化配时'];
-  $('demo-stage').textContent=sim.autoDemo?(stages[sim.demoStage]||stages[0]):'信号自适应运行 · 自由调节车流';$('demo-progress-fill').style.width=`${sim.time%100}%`;
+  $('demo-title').textContent=paused?'시뮬레이션 일시 정지됨':sim.autoDemo?'자동 시연 중':'수동 탐색 중';
+  const stages=['평상시 운영 · 적응형 교통 관찰','남북 혼잡 · 녹색등 동적 연장','보행자 우선 · 미리 안전 전환','동서 혼잡 · 신호 재분배','보행자 감지 · 자동 횡단 신청','균형 통행 · 배시 지속 최적화'];
+  $('demo-stage').textContent=sim.autoDemo?(stages[sim.demoStage]||stages[0]):'신호 적응형 운영 · 차량 흐름 자유 조절';$('demo-progress-fill').style.width=`${sim.time%100}%`;
   $('ns-live-count').textContent=ns.count;$('ew-live-count').textContent=ew.count;
   const history=sim.history,max=Math.max(12,...history.flatMap(h=>[h.ns,h.ew]));
   const chart=axis=>history.map((h,i)=>`${i===0?'M':'L'}${(59-history.length+1+i)/59*600},${64-h[axis]/max*55}`).join(' ');

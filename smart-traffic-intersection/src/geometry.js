@@ -3,12 +3,12 @@ export const ROAD = Object.freeze({
   clearancePosition: 14.65, crossingLength: 20, crossingOffset: 10.2,
 });
 export const CROSSWALKS = Object.freeze([
-  { id: 0, name: '北侧', travelAxis: 'ew', conflictAxis: 'ns' },
-  { id: 1, name: '东侧', travelAxis: 'ns', conflictAxis: 'ew' },
-  { id: 2, name: '南侧', travelAxis: 'ew', conflictAxis: 'ns' },
-  { id: 3, name: '西侧', travelAxis: 'ns', conflictAxis: 'ew' },
+  { id: 0, name: '북쪽', travelAxis: 'ew', conflictAxis: 'ns' },
+  { id: 1, name: '동쪽', travelAxis: 'ns', conflictAxis: 'ew' },
+  { id: 2, name: '남쪽', travelAxis: 'ew', conflictAxis: 'ns' },
+  { id: 3, name: '서쪽', travelAxis: 'ns', conflictAxis: 'ew' },
 ]);
-export const axisName = axis => axis === 'ns' ? '南北' : '东西';
+export const axisName = axis => axis === 'ns' ? '남북' : '동서';
 export const oppositeAxis = axis => axis === 'ns' ? 'ew' : 'ns';
 export function vehiclePose({ dir, p }) {
   return dir === 'N' ? { x: -2.4, z: p, rot: 0 }
