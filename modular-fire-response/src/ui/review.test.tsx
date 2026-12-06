@@ -7,7 +7,7 @@ import type { DashboardProps } from './types';
 afterEach(cleanup);
 function readyProps(): DashboardProps {
   const state = createInitialState();
-  state.life = { detected: true, confirmed: true, rescued: 0, source: '热成像' };
+  state.life = { detected: true, confirmed: true, rescued: 0, source: '열화상' };
   state.flags.liftConcept = true;
   state.units.find(u => u.kind === 'cargo')!.status = 'working';
   state.units.find(u => u.kind === 'cargo')!.airTime = 36;
@@ -16,8 +16,8 @@ function readyProps(): DashboardProps {
 }
 function liftButton(p: DashboardProps) {
   render(<Dashboard {...p} />);
-  fireEvent.click(screen.getByRole('button', { name: '干预' }));
-  return screen.getByRole('button', { name: '授权本轮吊人' }) as HTMLButtonElement;
+  fireEvent.click(screen.getByRole('button', { name: '개입' }));
+  return screen.getByRole('button', { name: '이번 회차 인양 승인' }) as HTMLButtonElement;
 }
 describe('reviewed lift authorization controls', () => {
   it('keeps the separately authorized lift independent from hose concept', () => {

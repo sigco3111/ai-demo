@@ -25,51 +25,51 @@ export function firefighterPoses(state: SimulationState, dogPositions: Vec3[] = 
     if (!carrier) return [];
     const journey = crewJourney(post, carrier);
     if (!journey.progress) return [];
-    let action: FirefighterAction = "standby", duty = "现场待命", target = post.target;
+    let action: FirefighterAction = "standby", duty = "현장 대기", target = post.target;
     switch (post.id) {
       case "commander":
         action = "radio";
-        duty = "人机协同";
+        duty = "인간-로봇 협동";
         break;
       case "water-operator":
-        if (deployed("M01") && state.water.connected) { action = "operate"; duty = "供水监护"; }
-        else duty = "等待接管";
+        if (deployed("M01") && state.water.connected) { action = "operate"; duty = "급수 감시"; }
+        else duty = "인계 대기";
         break;
       case "dog-handler":
         if (deployed("D01") && state.phase >= 3 && dogPositions.length) {
-          action = "operate"; duty = "机器犬协同"; target = dogPositions[0];
-        } else duty = "入口警戒";
+          action = "operate"; duty = "로봇견 협동"; target = dogPositions[0];
+        } else duty = "입구 경계";
         break;
       case "cargo-operator":
-        if (cargoWorking) { action = "operate"; duty = cargo.airReturning ? "回收监护" : "空中作业监护"; }
-        else duty = "起降区待命";
+        if (cargoWorking) { action = "operate"; duty = cargo.airReturning ? "회수 감시" : "공중 작업 감시"; }
+        else duty = "이착륙 구역 대기";
         break;
       case "rescue-observer":
-        duty = "现场观察";
+        duty = "현장 관찰";
         if (person.phase === "boarding") {
-          action = "radio"; duty = boardingAllowed ? "登篮观察联络" : "撤回观察联络"; target = person.position;
+          action = "radio"; duty = boardingAllowed ? "바스켓 탑승 관찰 연락" : "철수 관찰 연락"; target = person.position;
         } else if (cargoWorking || state.life.detected) {
           action = "radio";
-          duty = cargo?.airReturning ? "回收联络"
+          duty = cargo?.airReturning ? "회수 연락"
             : state.metrics.delivered >= 4 && flightTime >= AIRCRAFT_TIMING.cargo.delivery
-              && flightTime < AIRCRAFT_TIMING.cargo.delivery + 4 ? "物资到达复核" : "楼顶通信联络";
+              && flightTime < AIRCRAFT_TIMING.cargo.delivery + 4 ? "물자 도착 검토" : "옥상 통신 연락";
         }
         break;
       case "ground-receiver":
       case "ground-support":
-        duty = "等待人员到达";
-        if (person.phase === "safe") { duty = "交接完成"; target = GROUND_PERSON_POSITION; }
-        else if (person.phase === "handoff") { action = "receive"; duty = "人员交接"; target = person.position; }
+        duty = "인원 도착 대기";
+        if (person.phase === "safe") { duty = "인계 완료"; target = GROUND_PERSON_POSITION; }
+        else if (person.phase === "handoff") { action = "receive"; duty = "인원 인계"; target = person.position; }
         else if (cargo?.airRescuePassenger && flightTime >= AIRCRAFT_TIMING.roofRescue.groundApproach) {
-          action = "guide"; duty = "引导下篮";
+          action = "guide"; duty = "바스켓 하강 안내";
         }
         break;
     }
     if (journey.progress < 1) {
       action = "walk";
-      duty = carrier.crewReturning ? "返回登车" : "下车就位";
+      duty = carrier.crewReturning ? "차량으로 복귀" : "하차 배치";
     } else if (carrier.crewReturning) {
-      action = "standby"; duty = "等待登车";
+      action = "standby"; duty = "탑승 대기";
     }
     if (state.complete) action = "standby";
     const { id, title, role, unitId, carrierId } = post;

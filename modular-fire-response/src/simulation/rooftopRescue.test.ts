@@ -72,7 +72,7 @@ describe('rooftop rescue timing and authorization', () => {
     expect(s.metrics.delivered).toBe(0);
     s = advance(s, 0.1);
     expect(s.metrics.delivered).toBe(4);
-    expect(s.events.find(e => e.id === 'cargo-delivered')?.text).toContain('屋顶');
+    expect(s.events.find(e => e.id === 'cargo-delivered')?.text).toContain('옥상');
     s = advance(s, 30);
     expect(cargo(s).airTime).toBe(64);
     expect(cargo(s).airRescuePassenger ?? false).toBe(false);
@@ -110,14 +110,14 @@ describe('visible rooftop pickup and ground handoff', () => {
     s = advance(s, 1.5);
     expect(cargo(s).airLiftDeployment).toBeCloseTo(0.5);
     expect(cargo(s).airRescueBoarding ?? 0).toBe(0);
-    expect(cargo(s).task).toContain('下放');
+    expect(cargo(s).task).toContain('내리기');
     s = advance(s, 1.5);
     expect(cargo(s).airLiftDeployment).toBe(1);
     expect(cargo(s).airRescueBoarding ?? 0).toBe(0);
     s = advance(s, 1);
     expect(cargo(s).airLiftDeployment).toBe(1);
     expect(cargo(s).airRescueBoarding).toBeCloseTo(0.5);
-    expect(cargo(s).task).toContain('登篮');
+    expect(cargo(s).task).toContain('바스켓 탑승');
     s = advance(s, 1);
     expect(cargo(s).airRescuePassenger).toBe(true);
     expect(cargo(s).airRescueBoarding).toBe(1);
@@ -125,7 +125,7 @@ describe('visible rooftop pickup and ground handoff', () => {
     expect(s.approvals.lift).toBe(false);
     s = advance(s, 1.5);
     expect(cargo(s).airLiftDeployment).toBeCloseTo(0.5);
-    expect(cargo(s).task).toContain('转运');
+    expect(cargo(s).task).toContain('이송');
     s = advance(s, 1.5);
     expect(cargo(s).airLiftDeployment).toBe(0);
     expect(cargo(s).airRescuePassenger).toBe(true);
@@ -143,7 +143,7 @@ describe('visible rooftop pickup and ground handoff', () => {
     s = advance(s, 1.5);
     expect(cargo(s).airTime).toBe(62);
     expect(cargo(s).airLiftDeployment).toBe(1);
-    expect(cargo(s).task).toContain('地面接应');
+    expect(cargo(s).task).toContain('지상 인계');
     s = advance(s, 1.9);
     expect(cargo(s).airRescueDelivered ?? false).toBe(false);
     expect(cargo(s).airLiftDeployment).toBe(1);

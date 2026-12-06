@@ -133,7 +133,7 @@ export function RooftopResponse({
         </group>
       ))}
       <Tag p={[1.8, 32, 5.8]} tone="warning">
-        {`楼顶受困 · ${roofCount} 人${delivered > 0 ? " · 物资已到达" : ""}`}
+        {`옥상 고립 · ${roofCount}명${delivered > 0 ? " · 물자 도착" : ""}`}
       </Tag>
       <group name="ground-receiving-area" position={[44.15, SURFACE_Y + 0.02, -23.6]}>
         {[-1, 1].map(side => (
@@ -145,7 +145,7 @@ export function RooftopResponse({
       </group>
       {(detailedLabels || unit?.airRescuePassenger) && (
         <Tag p={[GROUND_BASKET_POSITION[0], 3.1, GROUND_BASKET_POSITION[2]]} tone="warning">
-          {unit?.airRescueDelivered ? "地面接应 · 概念转移 1 人" : "地面接应区"}
+          {unit?.airRescueDelivered ? "지상 인계 · 컨셉트 이동 1명" : "지상 인계 구역"}
         </Tag>
       )}
     </group>

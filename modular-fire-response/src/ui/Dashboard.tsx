@@ -85,11 +85,11 @@ function IconButton({
   );
 }
 const flagLabels: Record<Exclude<keyof SimulationState["flags"], "liftConcept">, string> = {
-  blockedRoad: "道路阻断",
-  lowWater: "水源不足",
-  droneFault: "无人机故障",
-  powerFault: "能源故障",
-  airConcept: "系留空中灭火 · 研究概念",
+  blockedRoad: "도로 차단",
+  lowWater: "수원 부족",
+  droneFault: "드론 고장",
+  powerFault: "에너지 고장",
+  airConcept: "계류식 공중 소화 · 연구 컨셉트",
 };
 export function Dashboard(p: DashboardProps) {
   const { state: s, command: c } = p;
@@ -127,27 +127,27 @@ export function Dashboard(p: DashboardProps) {
       <header className="topbar">
         <button
           className="brand"
-          aria-label="FIRELINK 分布式智能消防"
+          aria-label="FIRELINK 분산형 스마트 소방"
           onClick={() => {
             p.select("incident");
             restoreOverview();
           }}
-          title="返回火场全景"
+          title="화재 현장 전경으로 돌아가기"
         >
           <span className="brand-mark">
             <ShieldCheck size={27} aria-hidden="true" />
           </span>
           <span>
-            <b>分布式智能消防系统</b>
-            <small>FIRELINK / 联合响应指挥</small>
+            <b>분산형 스마트 소방 시스템</b>
+            <small>FIRELINK / 연합 대응 지휘</small>
           </span>
         </button>
-        <div className="view-tabs" role="tablist" aria-label="场景视图">
+        <div className="view-tabs" role="tablist" aria-label="장면 뷰">
           {(
             [
-              ["overview", "任务沙盘"],
-              ["follow", "现场跟随"],
-              ["command", "指挥总览"],
+              ["overview", "임무 샌드박스"],
+              ["follow", "현장 따라가기"],
+              ["command", "지휘 개요"],
             ] as const
           ).map(([id, label]) => (
             <button
@@ -164,8 +164,8 @@ export function Dashboard(p: DashboardProps) {
           <Search size={15} />
           <input
             type="search"
-            aria-label="搜索装备"
-            placeholder="搜索装备"
+            aria-label="장비 검색"
+            placeholder="장비 검색"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -189,7 +189,7 @@ export function Dashboard(p: DashboardProps) {
                   </button>
                 ))
               ) : (
-                <span>未找到装备</span>
+                <span>장비를 찾을 수 없음</span>
               )}
             </div>
           )}
@@ -197,34 +197,34 @@ export function Dashboard(p: DashboardProps) {
         <SystemIntroduction state={s} command={c} />
         <select
           className="mode-select"
-          aria-label="演示模式"
+          aria-label="시연 모드"
           value={s.mode}
           onChange={(e) =>
             c({ type: "mode", value: e.target.value as "guided" | "command" })
           }
         >
-          <option value="guided">引导演示</option>
-          <option value="command">人工指挥</option>
+          <option value="guided">안내 시연</option>
+          <option value="command">수동 지휘</option>
         </select>
       </header>
       <section className="mission-heading">
         <div className="eyebrow">
           <span className="live-dot" />
-          夜间行动 / INCIDENT 001
+          야간 작전 / INCIDENT 001
         </div>
-        <h1>高层建筑协同救援</h1>
+        <h1>고층 건물 협동 구조</h1>
         <p>
-          滨河街区 <span>·</span> {STATIONS.length} 个分布式站点 <span>·</span> {new Set(s.units.map(u => u.kind)).size} 类装备
+          빈허 블록 <span>·</span> {STATIONS.length}개 분산 관할 <span>·</span> {new Set(s.units.map(u => u.kind)).size}종 장비
         </p>
       </section>
-      <section className="metrics" aria-label="响应指标">
+      <section className="metrics" aria-label="대응 지표">
         <div>
           <Radio size={16} />
           <span>
-            首轮侦察
+            1차 정찰
             <strong>
               {s.metrics.firstRecon === null
-                ? "待到场"
+                ? "도착 대기"
                 : `${s.metrics.firstRecon.toFixed(0)}s`}
             </strong>
           </span>
@@ -232,7 +232,7 @@ export function Dashboard(p: DashboardProps) {
         <div>
           <Truck size={16} />
           <span>
-            现场就绪
+            현장 준비 완료
             <strong>
               {
                 s.units.filter((u) =>
@@ -246,7 +246,7 @@ export function Dashboard(p: DashboardProps) {
         <div>
           <Users size={16} />
           <span>
-            安全转移
+            안전 이동
             <strong>
               {s.life.rescued}
               <small> / 2</small>
@@ -256,7 +256,7 @@ export function Dashboard(p: DashboardProps) {
       </section>
       {p.contextLost && (
         <div role="alert" className="graphic-alert">
-          图形渲染暂不可用，请检查硬件加速后刷新。调度面板仍可使用。
+          지금은 그래픽 렌더링을 사용할 수 없어요. 하드웨어 가속을 확인한 뒤 새로 고쳐 주세요. 조달 패널은 계속 사용할 수 있습니다.
         </div>
       )}
       <button
@@ -266,27 +266,27 @@ export function Dashboard(p: DashboardProps) {
         onClick={() => setMobileDetails(!mobileDetails)}
       >
         <Layers size={15} />
-        {mobileDetails ? "收起详情" : "任务详情"}
+        {mobileDetails ? "세부 정보 접기" : "임무 세부 정보"}
         {mobileDetails ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
       </button>
       <aside id="inspector" aria-labelledby="inspector-title" className={`inspector ${mobileDetails ? "mobile-open" : ""}`}>
         <div className="command-rail-title">
-          <b>指挥中心</b>
+          <b>지휘 센터</b>
           <time>{clock(s.time)}</time>
         </div>
         <div className="inspector-heading">
           <span className="eyebrow">
             {selected
-              ? "装备档案"
+              ? "장비 정보"
               : station
-                ? "分布式站点"
+                ? "분산 관할"
                 : p.selectedId === "water-node"
-                  ? "供水网络"
-                  : "现场态势"}
+                  ? "급수 네트워크"
+                  : "현장 상황"}
           </span>
           <button
             className="icon-button close-details"
-            aria-label="关闭详情"
+            aria-label="세부 정보 닫기"
             onClick={() => setMobileDetails(false)}
           >
             <X size={16} />
@@ -299,24 +299,24 @@ export function Dashboard(p: DashboardProps) {
             {selected
               ? STATUS_LABELS[selected.status]
               : s.complete
-                ? "演示结束"
-                : "响应中"}
+                ? "시연 종료"
+                : "대응 중"}
           </span>
         </div>
         <h2 id="inspector-title">
           {selected && <UnitIcon kind={selected.kind} size={21} />}
           <span>{selected?.name ??
             station?.name ??
-            (p.selectedId === "water-node" ? "移动供水枢纽" : "滨河 01 号楼")}</span>
+            (p.selectedId === "water-node" ? "이동 급수 허브" : "빈허 01호 건물")}</span>
         </h2>
         <p className="inspector-sub">
           {selected
             ? `${selected.id.toUpperCase()} / ${KIND_LABELS[selected.kind]}`
             : station
-              ? "模块化设备集结与整备"
+              ? "모듈식 장비 집결과 정비"
               : p.selectedId === "water-node"
-                ? "移动增压车 + 车载缓冲水箱"
-                : "住宅建筑 / 8 层 / 东侧立面"}
+                ? "이동 증압차 + 차량 완충 수조"
+                : "주거 건물 / 8층 / 동쪽 입면"}
         </p>
         {selected ? (
           <>
@@ -324,10 +324,10 @@ export function Dashboard(p: DashboardProps) {
               <Activity size={16} />
               {selected.task}
             </div>
-            <Meter label="电池余量" value={selected.battery} />
+            <Meter label="배터리 잔량" value={selected.battery} />
             {selected.kind === "water" && (
               <Meter
-                label="车载水量"
+                label="차량 수량"
                 value={selected.water}
                 max={selected.capacity}
                 unit=" L"
@@ -336,36 +336,36 @@ export function Dashboard(p: DashboardProps) {
             )}
             {selected.kind === "booster" && (
               <>
-                <Meter label="缓冲水箱" value={s.water.buffer} max={s.water.capacity} unit=" L" water />
+                <Meter label="완충 수조" value={s.water.buffer} max={s.water.capacity} unit=" L" water />
                 <div className="water-grid">
-                  <div><small>管网状态</small><b className="network-state">{s.water.connected ? "已并网" : "已断开"}</b></div>
-                  <div><small>输出流量</small><b>{s.water.outflow.toFixed(0)} <span>L/s</span></b></div>
+                  <div><small>배관망 상태</small><b className="network-state">{s.water.connected ? "연결됨" : "연결 해제됨"}</b></div>
+                  <div><small>출력 유량</small><b>{s.water.outflow.toFixed(0)} <span>L/s</span></b></div>
                 </div>
               </>
             )}
             {selected.kind === "cargo" && (
               <>
-                <div className="cargo-delivery"><Package size={15} />物资交付<strong>{s.metrics.delivered}<small> / 4 组</small></strong></div>
+                <div className="cargo-delivery"><Package size={15} />물자 전달<strong>{s.metrics.delivered}<small> / 4세트</small></strong></div>
                 <CargoRescueIntervention {...p} select={select} />
               </>
             )}
             <dl className="fact-list">
               <div>
-                <dt>所属站点</dt>
+                <dt>소속 관할</dt>
                 <dd>
                   {STATIONS.find((st) => st.id === selected.station)?.name ??
                     selected.station}
                 </dd>
               </div>
               <div>
-                <dt>当前状态</dt>
+                <dt>현재 상태</dt>
                 <dd>{STATUS_LABELS[selected.status]}</dd>
               </div>
             </dl>
             <div className="action-row">
               <button onClick={() => p.camera("focus")}>
                 <Focus size={14} />
-                定位装备
+                장비 위치 찾기
               </button>
               {["standby", "recalled", "returning"].includes(
                 selected.status,
@@ -374,11 +374,11 @@ export function Dashboard(p: DashboardProps) {
                   onClick={() => c({ type: "dispatch", id: selected.id })}
                 >
                   <ArrowUpRight size={14} />
-                  出动
+                  출동
                 </button>
               ) : (
                 <button onClick={() => c({ type: "recall", id: selected.id })}>
-                  撤回
+                  철수
                 </button>
               )}
             </div>
@@ -403,9 +403,9 @@ export function Dashboard(p: DashboardProps) {
             <div className="inspector-tabs">
               {(
                 [
-                  ["mission", "任务"],
-                  ["events", "事件"],
-                  ["conditions", "干预"],
+                  ["mission", "임무"],
+                  ["events", "이벤트"],
+                  ["conditions", "개입"],
                 ] as const
               ).map(([key, label]) => (
                 <button
@@ -429,30 +429,30 @@ export function Dashboard(p: DashboardProps) {
                   <div>
                     <b>
                       {s.life.rescued
-                        ? "人员已转移"
+                        ? "인원 이동 완료"
                         : s.life.confirmed
-                          ? "受困人员已复核"
+                          ? "고립자 검토 완료"
                           : s.life.detected
-                            ? "疑似生命信号"
-                            : "正在建立侦察链路"}
+                            ? "생명 신호 의심"
+                            : "정찰 링크 구축 중"}
                     </b>
                     <small>
                       {s.life.detected
                         ? s.life.source
-                        : "侦察与首批地面出动并行"}
+                        : "정찰과 1차 지상 출동 병행"}
                     </small>
                   </div>
                 </div>
                 <ForceSummary units={s.units} />
                 <div className="section-label">
                   <Droplets size={15} />
-                  供水保障<span>{s.water.connected ? "已并网" : "待连接"}</span>
+                  급수 보장<span>{s.water.connected ? "연결됨" : "연결 대기"}</span>
                 </div>
                 <div className="supply-overview">
                   <SupplyGauge buffer={s.water.buffer} capacity={s.water.capacity} />
                   <div className="supply-readings">
                     <Meter
-                      label="增压车缓冲水箱"
+                      label="증압차 완충 수조"
                       value={s.water.buffer}
                       max={s.water.capacity}
                       unit=" L"
@@ -460,11 +460,11 @@ export function Dashboard(p: DashboardProps) {
                     />
                     <div className="water-grid">
                       <div>
-                        <small>补给流量</small>
+                        <small>보급 유량</small>
                         <b>{s.water.inflow.toFixed(0)} <span>L/s</span></b>
                       </div>
                       <div>
-                        <small>喷射流量</small>
+                        <small>분사 유량</small>
                         <b>{s.water.outflow.toFixed(0)} <span>L/s</span></b>
                       </div>
                     </div>
@@ -474,30 +474,30 @@ export function Dashboard(p: DashboardProps) {
                   <span
                     className={`live-dot ${s.water.sourceAvailable ? "" : "warning"}`}
                   />
-                  {s.water.sourceAvailable ? "水源可用" : "水源不足"}
-                  <span>补水 {s.water.refillCycles} 次</span>
+                  {s.water.sourceAvailable ? "수원 사용 가능" : "수원 부족"}
+                  <span>급수 {s.water.refillCycles}회</span>
                 </div>
                 <TaskMap state={s} selectedId={p.selectedId} select={select} />
                 <div className="section-label">
                   <ShieldCheck size={15} />
-                  人机协同
+                  인간-로봇 협동
                 </div>
                 <ol className="checklist">
                   <li className={s.approvals.dispatch ? "done" : ""}>
-                    地面车组出动
-                    <span>{s.approvals.dispatch ? "已授权" : "待授权"}</span>
+                    지상 차조 출동
+                    <span>{s.approvals.dispatch ? "승인됨" : "승인 대기"}</span>
                   </li>
                   <li className={s.approvals.connection ? "done" : ""}>
-                    现场管路连接
-                    <span>{s.approvals.connection ? "已授权" : "待授权"}</span>
+                    현장 배관 연결
+                    <span>{s.approvals.connection ? "승인됨" : "승인 대기"}</span>
                   </li>
                   <li className={s.life.confirmed ? "done" : ""}>
-                    生命信号复核
-                    <span>{s.life.confirmed ? "已确认" : "待复核"}</span>
+                    생명 신호 검토
+                    <span>{s.life.confirmed ? "확인됨" : "검토 대기"}</span>
                   </li>
                   <li className={s.approvals.rescue ? "done" : ""}>
-                    云梯人员救援
-                    <span>{s.approvals.rescue ? "已授权" : "待授权"}</span>
+                    사다리 인명 구조
+                    <span>{s.approvals.rescue ? "승인됨" : "승인 대기"}</span>
                   </li>
                 </ol>
                 {s.mode === "command" && (
@@ -506,7 +506,7 @@ export function Dashboard(p: DashboardProps) {
                       <button
                         onClick={() => c({ type: "approve", key: "dispatch" })}
                       >
-                        授权车组出动
+                        차조 출동 승인
                       </button>
                     )}
                     {!s.approvals.connection && (
@@ -515,7 +515,7 @@ export function Dashboard(p: DashboardProps) {
                           c({ type: "approve", key: "connection" })
                         }
                       >
-                        确认供水连接
+                        급수 연결 확인
                       </button>
                     )}
                     {!s.life.confirmed && (
@@ -523,7 +523,7 @@ export function Dashboard(p: DashboardProps) {
                         disabled={!s.life.detected}
                         onClick={() => c({ type: "confirm-life" })}
                       >
-                        人工复核生命信号
+                        생명 신호 수동 검토
                       </button>
                     )}
                     {!s.approvals.rescue && (
@@ -531,7 +531,7 @@ export function Dashboard(p: DashboardProps) {
                         disabled={!s.life.confirmed}
                         onClick={() => c({ type: "approve", key: "rescue" })}
                       >
-                        授权云梯救援
+                        사다리 구조 승인
                       </button>
                     )}
                   </div>
@@ -568,7 +568,7 @@ export function Dashboard(p: DashboardProps) {
                   </label>
                 ))}
                 <p className="concept-note">
-                  系留水带协同为研究概念，未作工程验证。
+                  계류 호스 협동은 연구 컨셉트로, 공학적 검증을 거치지 않았습니다.
                 </p>
               </div>
             )}
@@ -576,24 +576,24 @@ export function Dashboard(p: DashboardProps) {
         )}
         <div className="inspector-footer">
           <span className="live-dot" />
-          前端概念模拟<span>非实战指挥系统</span>
+          프런트엔드 컨셉트 시뮬레이션<span>비실전 지휘 시스템</span>
         </div>
       </aside>
       <div className="scene-controls">
-        <IconButton label="聚焦选中对象" onClick={() => p.camera("focus")}>
+        <IconButton label="선택한 대상에 초점" onClick={() => p.camera("focus")}>
           <Focus size={17} />
         </IconButton>
-        <IconButton label="恢复全景" onClick={restoreOverview}>
+        <IconButton label="전경 복원" onClick={restoreOverview}>
           <RotateCcw size={17} />
         </IconButton>
-        <IconButton label="放大" onClick={() => p.camera("zoomIn")}>
+        <IconButton label="확대" onClick={() => p.camera("zoomIn")}>
           <Plus size={18} />
         </IconButton>
-        <IconButton label="缩小" onClick={() => p.camera("zoomOut")}>
+        <IconButton label="축소" onClick={() => p.camera("zoomOut")}>
           <Minus size={18} />
         </IconButton>
         <IconButton
-          label="环绕巡览"
+          label="궤도 순찰"
           active={p.touring}
           onClick={() => p.setTouring(!p.touring)}
         >
@@ -603,15 +603,15 @@ export function Dashboard(p: DashboardProps) {
       <div className="scene-legend">
         <span>
           <i className="red" />
-          消防装备
+          소방 장비
         </span>
         <span>
           <i className="cyan" />
-          供水链路
+          급수 연결
         </span>
         <span>
           <i className="amber" />
-          研究概念
+          연구 컨셉트
         </span>
       </div>
       {s.complete && (
@@ -620,11 +620,11 @@ export function Dashboard(p: DashboardProps) {
           <div>
             <b>
               {s.life.rescued
-                ? "本轮协同救援完成"
-                : "本轮演示结束 · 救援未完成"}
+                ? "이번 회차 협동 구조 완료"
+                : "이번 회차 시연 종료 · 구조 미완료"}
             </b>
             <p>
-              转移 {s.life.rescued} 人 · 物资 {s.metrics.delivered} 组 · 用水{" "}
+              이동 {s.life.rescued}명 · 물자 {s.metrics.delivered}세트 · 용수{" "}
               {Math.round(s.water.totalUsed)} L
             </p>
           </div>
@@ -633,7 +633,7 @@ export function Dashboard(p: DashboardProps) {
       <footer className={`bottom-panel ${expanded ? "expanded" : ""}`}>
         <div className="timeline-row">
           <IconButton
-            label={s.complete ? "再演示一轮" : s.playing ? "暂停演示" : "继续演示"}
+            label={s.complete ? "한 회차 다시 시연" : s.playing ? "시연 일시 정지" : "시연 계속"}
             onClick={s.complete ? replay : () => c({ type: "toggle-play" })}
           >
             {s.playing ? <Pause size={19} /> : <Play size={19} />}
@@ -646,7 +646,7 @@ export function Dashboard(p: DashboardProps) {
             <div
               className="timeline-track"
               role="progressbar"
-              aria-label="演示进度"
+              aria-label="시연 진행"
               aria-valuemin={0}
               aria-valuemax={180}
               aria-valuenow={s.time}
@@ -663,7 +663,7 @@ export function Dashboard(p: DashboardProps) {
             </div>
           </div>
           <select
-            aria-label="播放速度"
+            aria-label="재생 속도"
             value={s.speed}
             onChange={(e) =>
               c({ type: "speed", value: Number(e.target.value) })
@@ -675,23 +675,23 @@ export function Dashboard(p: DashboardProps) {
               </option>
             ))}
           </select>
-          <IconButton label="重新演示" onClick={replay}>
+          <IconButton label="시연 다시 시작" onClick={replay}>
             <RotateCcw size={17} />
           </IconButton>
-          <span className="demo-clock">演示时间</span>
+          <span className="demo-clock">시연 시간</span>
         </div>
         <div className="fleet-heading">
           <b>
             <Truck size={16} />
-            联动装备<span>{s.units.length}</span>
+            연동 장비<span>{s.units.length}</span>
           </b>
           <div className="fleet-filters">
             <select
-              aria-label="装备类型"
+              aria-label="장비 유형"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
             >
-              <option value="all">全部模块</option>
+              <option value="all">전체 모듈</option>
               {(Object.keys(KIND_LABELS) as UnitKind[]).map((k) => (
                 <option key={k} value={k}>
                   {KIND_LABELS[k]}
@@ -699,14 +699,14 @@ export function Dashboard(p: DashboardProps) {
               ))}
             </select>
             <IconButton
-              label={expanded ? "收起装备列表" : "展开装备列表"}
+              label={expanded ? "장비 목록 접기" : "장비 목록 펼치기"}
               onClick={() => setExpanded(!expanded)}
             >
               {expanded ? <ChevronDown size={17} /> : <ChevronUp size={17} />}
             </IconButton>
           </div>
         </div>
-        <div className="fleet-list" role="group" aria-label="联动装备列表">
+        <div className="fleet-list" role="group" aria-label="연동 장비 목록">
           {orderEquipmentUnits(s.units)
             .filter((u) => filter === "all" || u.kind === filter)
             .map((u) => (

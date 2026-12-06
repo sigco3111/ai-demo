@@ -204,7 +204,7 @@ export const City = memo(function City({
         <Box p={[0,SURFACE_Y-.015,8]} s={[3.2,.03,3.2]} color="#99aaae" roughness={.94} metalness={0} depthLayer={GROUND_LAYERS.entrance}/>
         <Box p={[0,2.8,8.12]} s={[3.5,.12,.1]} color={C.white} emissive="#d4e3e9" emissiveIntensity={1.2}/>
         <Tag p={[0, 33, 0]} tone="incident">
-          滨河 01 号楼 · 8F
+          빈허 01호 건물 · 8F
         </Tag>
       </group>
       {STATION_LAYOUT.map(({id, position:p, name:label, rotation}) => (
@@ -261,7 +261,7 @@ export const City = memo(function City({
           <Cylinder p={[0, 1.5, 0]} r={0.42} h={1.5} color={C.blue} />
           <Box p={[0, 2, 0]} s={[1.5, 0.35, 0.4]} color={C.blue} />
           <Tag p={[0, 4, 0]} tone="water">
-            市政补水点
+            시 급수 지점
           </Tag>
         </group>
         </group>

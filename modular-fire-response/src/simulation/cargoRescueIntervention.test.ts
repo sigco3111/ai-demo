@@ -9,7 +9,7 @@ const pending = (s: SimulationState) => cargo(s).airRescueRequested ?? false;
 function mission(airTime = 0, status: UnitStatus = 'working') {
   const s = createInitialState();
   s.mode = 'command'; s.time = 60;
-  s.life = { detected: true, confirmed: true, rescued: 0, source: '屋顶人员复核' };
+  s.life = { detected: true, confirmed: true, rescued: 0, source: '옥상 인원 검토' };
   s.flags.liftConcept = true;
   s.metrics.delivered = airTime >= 34 ? 4 : 0;
   Object.assign(cargo(s), { airTime, status });
@@ -29,7 +29,7 @@ describe('explicit cargo rescue intervention', () => {
     expect(s.flags).toEqual(original.flags);
     expect(cargo(s).position).toEqual(cargo(original).position);
     expect(pending(original)).toBe(false);
-    expect(s.events.at(-1)?.text).toContain('本轮');
+    expect(s.events.at(-1)?.text).toContain('이번 회차');
   });
 
   it.each(['standby', 'enroute', 'deploying', 'recalled'] as const)(
@@ -85,7 +85,7 @@ describe('explicit cargo rescue intervention', () => {
     expect(s.approvals.lift).toBe(false);
     expect(cargo(s).airTime).toBe(airTime);
     expect(s.events.at(-1)?.level).toBe('warning');
-    expect(s.events.at(-1)?.text).toContain('窗口');
+    expect(s.events.at(-1)?.text).toContain('시간');
   });
 
   it.each([

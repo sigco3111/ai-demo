@@ -62,23 +62,23 @@ describe('command interface visual semantics', () => {
 
   it('names the inspection rail and connects its mobile disclosure to the panel', () => {
     render(<Dashboard {...props()} />);
-    const inspector = screen.getByRole('complementary', { name: '滨河 01 号楼' });
-    const toggle = screen.getByRole('button', { name: '任务详情' });
+    const inspector = screen.getByRole('complementary', { name: '빈허 01호 건물' });
+    const toggle = screen.getByRole('button', { name: '임무 세부 정보' });
     expect(toggle.getAttribute('aria-controls')).toBe(inspector.id);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(toggle);
-    expect(screen.getByRole('button', { name: '收起详情' }).getAttribute('aria-expanded')).toBe('true');
-    fireEvent.click(screen.getByRole('button', { name: '关闭详情' }));
-    expect(screen.getByRole('button', { name: '任务详情' }).getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByRole('button', { name: '세부 정보 접기' }).getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: '세부 정보 닫기' }));
+    expect(screen.getByRole('button', { name: '임무 세부 정보' }).getAttribute('aria-expanded')).toBe('false');
   });
 
   it('collapses equipment details when the brand returns to overview', () => {
     const p = props();
     render(<Dashboard {...p} />);
-    const toggle = screen.getByRole('button', { name: '任务详情' });
-    fireEvent.click(screen.getByRole('button', { name: /载重无人机 C01/ }));
+    const toggle = screen.getByRole('button', { name: '임무 세부 정보' });
+    fireEvent.click(screen.getByRole('button', { name: /중량 드론 C01/ }));
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.click(screen.getByRole('button', { name: 'FIRELINK 分布式智能消防' }));
+    fireEvent.click(screen.getByRole('button', { name: 'FIRELINK 분산형 스마트 소방' }));
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(screen.getByRole('complementary').classList.contains('mobile-open')).toBe(false);
     expect(p.select).toHaveBeenLastCalledWith('incident');
@@ -90,10 +90,10 @@ describe('command interface visual semantics', () => {
     p.state.time = 75;
     p.state.phase = 3;
     render(<Dashboard {...p} />);
-    const progress = screen.getByRole('progressbar', { name: '演示进度' });
+    const progress = screen.getByRole('progressbar', { name: '시연 진행' });
     expect(progress.getAttribute('aria-valuenow')).toBe('75');
     expect(progress.getAttribute('aria-valuemax')).toBe('180');
     expect(progress.getAttribute('aria-valuetext')).toContain(PHASES[3]);
-    expect(screen.getByRole('progressbar', { name: '增压车缓冲水箱' }).getAttribute('value')).toBe(String(p.state.water.buffer));
+    expect(screen.getByRole('progressbar', { name: '증압차 완충 수조' }).getAttribute('value')).toBe(String(p.state.water.buffer));
   });
 });

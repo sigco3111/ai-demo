@@ -27,12 +27,12 @@ import { crewReady } from "../spatial/crew";
 
 const fireTarget: Vec3 = [TOWER_POSITION[0], 18, 7.9];
 const stages: Record<FlightStage, string> = {
-  docked: "待命",
-  takeoff: "起飞",
-  transit: "航渡",
-  working: "作业",
-  delivering: "投送",
-  returning: "返航",
+  docked: "대기",
+  takeoff: "이륙",
+  transit: "항해",
+  working: "작업",
+  delivering: "투하",
+  returning: "복귀",
 };
 
 export function Flame({ time, intensity }: { time: number; intensity: number }) {
@@ -67,18 +67,18 @@ export function FireFlights({
     chainReady = fireHoseChainReady(unit),
     spraying = spray && chainReady && terminal.workReady;
   const chainStage = unit.airReturning
-    ? "收管返航"
+    ? "호스 걷고 복귀"
     : chainReady
-      ? spraying ? "末端喷射" : "等待供水"
-      : "依次起飞";
+      ? spraying ? "말단 분사" : "급수 대기"
+      : "차례로 이륙";
   const roleStage = (index: number) => {
     const pose = aircraft[index];
-    if (unit.airReturning) return pose.airborne ? "收管返航" : "已回收";
-    if (pose.stage === "docked") return "待起飞";
-    if (pose.stage === "takeoff") return "提管起飞";
-    if (pose.stage === "transit") return "携管上升";
-    if (index < 2) return index === 0 ? "下段承托" : "中段承托";
-    return spraying ? "末端喷射" : "等待供水";
+    if (unit.airReturning) return pose.airborne ? "호스 걷고 복귀" : "회수됨";
+    if (pose.stage === "docked") return "이륙 대기";
+    if (pose.stage === "takeoff") return "호스 들고 이륙";
+    if (pose.stage === "transit") return "호스 휴대 상승";
+    if (index < 2) return index === 0 ? "하단 지지" : "중단 지지";
+    return spraying ? "말단 분사" : "급수 대기";
   };
   return (
     <group>
@@ -95,8 +95,8 @@ export function FireFlights({
           {(detailedLabels ? hoseDeployed || pose.airborne : pose.airborne && index === lastAirborne) && (
             <Tag p={[0, index === 2 ? 4 : 2.5, 0]} tone="water">
               {detailedLabels
-                ? `${index === 2 ? "喷射机" : "托管机"} 0${index + 1} · ${roleStage(index)}`
-                : `分段托管 · ${airborneCount}/3 · ${chainStage}`}
+                ? `${index === 2 ? "분사기" : "지지기"} 0${index + 1} · ${roleStage(index)}`
+                : `구간 지지 · ${airborneCount}/3 · ${chainStage}`}
             </Tag>
           )}
         </group>
@@ -154,19 +154,19 @@ export function CargoFlight({
   const flightTime = cargoFlightTime(unit), rescueTiming = AIRCRAFT_TIMING.roofRescue;
   let cargoStage = stages[pose.stage];
   if (unit.airRescuePassenger && !unit.airRescueDelivered) {
-    cargoStage = flightTime < AIRCRAFT_TIMING.cargo.retract ? "楼顶人员起吊"
-      : flightTime < rescueTiming.groundApproach ? "人员转运"
-        : flightTime < rescueTiming.groundLower ? "下放吊篮" : "地面交接";
+    cargoStage = flightTime < AIRCRAFT_TIMING.cargo.retract ? "옥상 인원 인양"
+      : flightTime < rescueTiming.groundApproach ? "인원 이송"
+        : flightTime < rescueTiming.groundLower ? "바스켓 내리기" : "지상 인계";
   } else if (unit.airRescueDelivered && flightTime < rescueTiming.groundRetract) {
-    cargoStage = "回收空篮";
+    cargoStage = "빈 바스켓 회수";
   } else if (unit.airReturning && (unit.airRescueBoarding ?? 0) > 0) {
-    cargoStage = "接应撤销";
+    cargoStage = "인계 취소";
   } else if (!unit.airReturning && (unit.airRescueBoarding ?? 0) > 0) {
-    cargoStage = "楼顶人员登篮";
+    cargoStage = "옥상 인원 바스켓 탑승";
   } else if (basket.extension > 0) {
-    cargoStage = unit.airReturning ? "回收吊篮" : "屋顶接应";
+    cargoStage = unit.airReturning ? "바스켓 회수" : "옥상 인계";
   } else if (pose.stage === "delivering") {
-    cargoStage = flightTime < AIRCRAFT_TIMING.cargo.delivery ? "楼顶物资投送" : "楼顶物资接应";
+    cargoStage = flightTime < AIRCRAFT_TIMING.cargo.delivery ? "옥상 물자 투하" : "옥상 물자 인계";
   }
   return (
     <group>
@@ -180,7 +180,7 @@ export function CargoFlight({
         </group>
         {pose.airborne && (
           <Tag p={[0, 3.6, 0]} tone="warning">
-            载重无人机 · {cargoStage}
+            중량 드론 · {cargoStage}
           </Tag>
         )}
       </group>
@@ -217,7 +217,7 @@ export function CargoFlight({
           )}
         {detailedLabels && !load.attached && (
           <Tag p={[0, 1.7, 0]} tone="warning">
-            补给物资 · 4 组
+            보급 물자 · 4세트
           </Tag>
         )}
       </group>
@@ -262,7 +262,7 @@ export function CargoFlight({
         </group>
         {(basket.extension > 0.05 || (unit.airRescuePassenger && !unit.airRescueDelivered)) && (
           <Tag p={[0, 2, 0]} tone="warning">
-            {unit.airRescuePassenger ? "人员转运 · 概念演示" : "屋顶接人 · 概念演示"}
+            {unit.airRescuePassenger ? "인원 이송 · 컨셉트 시연" : "옥상 탑승 · 컨셉트 시연"}
           </Tag>
         )}
       </group>
@@ -322,7 +322,7 @@ export function Effects({
       <Firefighters state={state} dogPositions={dogActive ? dogPositions : []} selectedId={selectedId} onSelect={onSelect} />
       {state.life.detected && !state.life.confirmed && (
         <Tag p={[7, 21, 8]} tone="warning">
-          疑似热目标 · 待复核
+          의심 열원 · 검토 대기
         </Tag>
       )}
       {time > 0 &&
@@ -342,7 +342,7 @@ export function Effects({
             ]}
           >
             <Rotorcraft size={0.65} time={time} />
-            <Tag p={[0, 3, 0]}>无人机侦察</Tag>
+            <Tag p={[0, 3, 0]}>드론 정찰</Tag>
           </group>
         )}
       {fire && (
@@ -432,7 +432,7 @@ export function Effects({
           )}
           {dogEntered > 0 && (
             <Tag p={[7, 4.5, 8]} tone="water">
-              机器犬入内 · {dogEntered}/3
+              로봇견 진입 · {dogEntered}/3
             </Tag>
           )}
         </group>
@@ -444,7 +444,7 @@ export function Effects({
             <Box key={x} p={[x, 0.6, 0]} s={[0.2, 1.2, 0.6]} color={C.white} />
           ))}
           <Tag p={[0, 4, 0]} tone="warning">
-            道路封闭
+            도로 폐쇄
           </Tag>
         </group>
       )}

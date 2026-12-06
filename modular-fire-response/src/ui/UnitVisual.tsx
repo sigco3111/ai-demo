@@ -63,7 +63,7 @@ export function EquipmentIllustration({ kind }: { kind: UnitKind }) {
       {image ? (
         <img
           src={`${import.meta.env.BASE_URL}reference-equipment/${image}`}
-          alt={`${KIND_LABELS[kind]}参考外观`}
+          alt={`${KIND_LABELS[kind]} 참고 외형`}
           width={112}
           height={55}
           draggable={false}

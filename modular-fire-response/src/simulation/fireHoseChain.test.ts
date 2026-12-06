@@ -64,19 +64,19 @@ describe('single-nozzle hose supply', () => {
     let s = hoseMission();
     unit(s, 'B01').status = 'working';
     s = advance(s, 0.1);
-    expect(unit(s).task).toContain('依次起飞');
+    expect(unit(s).task).toContain('차례로 이륙');
     s = advance(s, 15.9);
     expect(s.water.outflow).toBeCloseTo(24, 8);
-    expect(unit(s).task).toContain('托举');
+    expect(unit(s).task).toContain('지지');
     expect(unit(s).task).toContain('1/2');
-    expect(unit(s).task).not.toContain('辅助喷射');
+    expect(unit(s).task).not.toContain('보조 분사');
     s = advance(s, 7);
     expect(s.water.outflow).toBeCloseTo(24, 8);
     expect(unit(s).task).toContain('2/2');
     s = advance(s, 7);
     expect(s.water.outflow).toBeCloseTo(30, 8);
-    expect(unit(s).task).toContain('2架');
-    expect(unit(s).task).toContain('末端喷射');
+    expect(unit(s).task).toContain('2대');
+    expect(unit(s).task).toContain('말단 분사');
     s = applyCommand(s, { type: 'recall', id: 'B01' });
     expect(s.water.outflow).toBe(6);
   });
@@ -88,8 +88,8 @@ describe('single-nozzle hose supply', () => {
     const s = advance(initial, 30);
     expect(s.water.connected).toBe(false);
     expect(s.water.outflow).toBe(0);
-    expect(unit(s).task).toContain('等待');
-    expect(unit(s).task).toContain('供水');
+    expect(unit(s).task).toContain('대기');
+    expect(unit(s).task).toContain('급수');
   });
 
   it('updates the waiting state immediately when the booster is recalled while paused', () => {
@@ -98,8 +98,8 @@ describe('single-nozzle hose supply', () => {
     s = applyCommand(s, { type: 'recall', id: 'M01' });
     expect(s.water.connected).toBe(false);
     expect(s.water.outflow).toBe(0);
-    expect(unit(s).task).toContain('等待');
-    expect(unit(s).task).toContain('供水');
+    expect(unit(s).task).toContain('대기');
+    expect(unit(s).task).toContain('급수');
     expect(advance(s, 5)).toEqual(s);
   });
 
@@ -114,8 +114,8 @@ describe('single-nozzle hose supply', () => {
     expect(s.water.buffer).toBeCloseTo(0);
     s = advance(s, 0.1);
     expect(s.water.outflow).toBeCloseTo(0);
-    expect(unit(s).task).toContain('等待');
-    expect(unit(s).task).toContain('供水');
+    expect(unit(s).task).toContain('대기');
+    expect(unit(s).task).toContain('급수');
   });
 
   it.each(['airConcept', 'droneFault'] as const)('stops its nozzle immediately when %s becomes unavailable', key => {
@@ -158,9 +158,9 @@ describe('ordered hose aircraft mission events', () => {
     ]);
     const times = [60.1, 67, 74, 76, 83, 90];
     events.forEach((event, index) => expect(event.time).toBeCloseTo(times[index]));
-    expect(events[3].text).toContain('托举');
-    expect(events[4].text).toContain('托举');
-    expect(events[5].text).toContain('末端');
+    expect(events[3].text).toContain('지지');
+    expect(events[4].text).toContain('지지');
+    expect(events[5].text).toContain('말단');
     s = advance(s, 10);
     expect(hoseEvents(s)).toEqual(events);
   });

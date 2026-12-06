@@ -25,7 +25,7 @@ class GraphicsBoundary extends Component<
   }
   render() {
     return this.state.failed ? (
-      <div className="loading">图形模块加载失败，请刷新重试。</div>
+      <div className="loading">그래픽 모듈 로드에 실패했어요. 새로 고침 후 다시 시도해 주세요.</div>
     ) : (
       this.props.children
     );
@@ -103,7 +103,7 @@ export default function App() {
   return (
     <main className="app">
       <GraphicsBoundary onError={() => setContextLost(true)}>
-        <Suspense fallback={<div className="loading">正在载入消防街区…</div>}>
+        <Suspense fallback={<div className="loading">소방 블록을 불러오는 중…</div>}>
           <FireScene
             state={state}
             selectedId={selectedId}

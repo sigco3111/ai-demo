@@ -80,7 +80,7 @@ describe("visible flight effects", () => {
     const unit = staged("F01");
     unit.airTime = 30;
     expect(labels(FireFlights({ unit, time: 30, spray: true }))).toEqual([
-      { parent: "fire-aircraft-2", text: "分段托管 · 3/3 · 末端喷射" },
+      { parent: "fire-aircraft-2", text: "구간 지지 · 3/3 · 말단 분사" },
     ]);
   });
   it("updates the compact label count and anchor during launch and return", () => {
@@ -88,14 +88,14 @@ describe("visible flight effects", () => {
     expect(labels(FireFlights({ unit, time: 0, spray: false }))).toEqual([]);
     unit.airTime = 8;
     expect(labels(FireFlights({ unit, time: 8, spray: false }))).toEqual([
-      { parent: "fire-aircraft-1", text: "分段托管 · 2/3 · 依次起飞" },
+      { parent: "fire-aircraft-1", text: "구간 지지 · 2/3 · 차례로 이륙" },
     ]);
     unit.airTime = 30;
     unit.airReturning = true;
     unit.airReturnFrom = 30;
     unit.airReturnTime = 17;
     expect(labels(FireFlights({ unit, time: 47, spray: false }))).toEqual([
-      { parent: "fire-aircraft-1", text: "分段托管 · 2/3 · 收管返航" },
+      { parent: "fire-aircraft-1", text: "구간 지지 · 2/3 · 호스 걷고 복귀" },
     ]);
   });
   it("retains individual airborne labels when detail is selected", () => {
@@ -106,27 +106,27 @@ describe("visible flight effects", () => {
         FireFlights({ unit, time: 30, spray: true, detailedLabels: true }),
       ),
     ).toEqual([
-      { parent: "fire-aircraft-0", text: "托管机 01 · 下段承托" },
-      { parent: "fire-aircraft-1", text: "托管机 02 · 中段承托" },
-      { parent: "fire-aircraft-2", text: "喷射机 03 · 末端喷射" },
+      { parent: "fire-aircraft-0", text: "지지기 01 · 하단 지지" },
+      { parent: "fire-aircraft-1", text: "지지기 02 · 중단 지지" },
+      { parent: "fire-aircraft-2", text: "분사기 03 · 말단 분사" },
     ]);
   });
   it("shows the terminal waiting for water when the supports are already in position", () => {
     const unit = { ...staged("F01"), airTime: 30 };
     expect(labels(FireFlights({ unit, time: 30, spray: false }))).toEqual([
-      { parent: "fire-aircraft-2", text: "分段托管 · 3/3 · 等待供水" },
+      { parent: "fire-aircraft-2", text: "구간 지지 · 3/3 · 급수 대기" },
     ]);
     expect(labels(FireFlights({ unit, time: 30, spray: false, detailedLabels: true })).at(-1)).toEqual({
-      parent: "fire-aircraft-2", text: "喷射机 03 · 等待供水",
+      parent: "fire-aircraft-2", text: "분사기 03 · 급수 대기",
     });
   });
   it("identifies the waiting aircraft during a selected sequential launch", () => {
     const unit = staged("F01");
     unit.airTime = 2;
     expect(labels(FireFlights({ unit, time: 2, spray: false, detailedLabels: true }))).toEqual([
-      { parent: "fire-aircraft-0", text: "托管机 01 · 提管起飞" },
-      { parent: "fire-aircraft-1", text: "托管机 02 · 待起飞" },
-      { parent: "fire-aircraft-2", text: "喷射机 03 · 待起飞" },
+      { parent: "fire-aircraft-0", text: "지지기 01 · 호스 들고 이륙" },
+      { parent: "fire-aircraft-1", text: "지지기 02 · 이륙 대기" },
+      { parent: "fire-aircraft-2", text: "분사기 03 · 이륙 대기" },
     ]);
   });
   it("shows the preconnected hose at the deployed carrier, not while driving or stowed", () => {
@@ -183,7 +183,7 @@ describe("visible flight effects", () => {
       detailedLabels: true,
     });
     expect(labels(overview)).toEqual([]);
-    expect(labels(selected)).toEqual([{ parent: "", text: "补给物资 · 4 组" }]);
+    expect(labels(selected)).toEqual([{ parent: "", text: "보급 물자 · 4세트" }]);
     for (const view of [overview, selected]) {
       expect(
         names(view).filter((name) => name.startsWith("supply-group-")),
@@ -191,13 +191,13 @@ describe("visible flight effects", () => {
     }
   });
   it.each([
-    [30, false, "楼顶物资投送"],
-    [50, true, "人员转运"],
-    [63, true, "地面交接"],
+    [30, false, "옥상 물자 투하"],
+    [50, true, "인원 이송"],
+    [63, true, "지상 인계"],
   ] as const)("identifies the actual rooftop mission at aircraft time %s", (airTime, passenger, stage) => {
     const unit = { ...staged("C01"), airTime, airRescuePassenger: passenger, airRescueBoarding: passenger ? 1 : 0 };
     const aircraftLabel = labels(CargoFlight({ unit, time: 80, delivered: airTime >= 34 ? 4 : 0 }))
       .find(label => label.parent === "cargo-aircraft");
-    expect(aircraftLabel?.text).toBe(`载重无人机 · ${stage}`);
+    expect(aircraftLabel?.text).toBe(`중량 드론 · ${stage}`);
   });
 });

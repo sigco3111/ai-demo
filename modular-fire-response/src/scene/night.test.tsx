@@ -30,6 +30,6 @@ describe('night response environment', () => {
   it('removes the fixed booster from the city geometry', () => {
     const geometry = City as unknown as {type: (props: {onSelect: (id: string) => void}) => ReactNode};
     const tree = elements(geometry.type({onSelect:vi.fn()}));
-    expect(tree.some(e => e.props.children === '固定增压泵')).toBe(false);
+    expect(tree.some(e => e.props.children === '고정 증압 펌프')).toBe(false);
   });
 });

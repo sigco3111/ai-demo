@@ -39,25 +39,25 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('application playback and reset policy', () => {
-  it.each(['恢复全景', '重新演示'])('synchronizes the overview navigation and stops touring through %s', async button => {
+  it.each(['전경 복원', '시연 다시 시작'])('synchronizes the overview navigation and stops touring through %s', async button => {
     await mount();
-    fireEvent.click(screen.getByRole('tab', { name: '现场跟随' }));
-    fireEvent.click(screen.getByRole('button', { name: '环绕巡览' }));
+    fireEvent.click(screen.getByRole('tab', { name: '현장 따라가기' }));
+    fireEvent.click(screen.getByRole('button', { name: '궤도 순찰' }));
     expect(cameraState().view).toBe('follow');
     expect(cameraState().touring).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: button }));
     expect(cameraState().view).toBe('overview');
     expect(cameraState().touring).toBe(false);
     expect(cameraState().cameraCommand).toEqual({ type: 'reset', sequence: 1 });
-    expect(screen.getByRole('tab', { name: '任务沙盘' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('tab', { name: '임무 샌드박스' }).getAttribute('aria-selected')).toBe('true');
   });
 
   it('does not reset mission state when only restoring the camera overview', async () => {
     await mount();
-    fireEvent.change(screen.getByRole('combobox', { name: '演示模式' }), { target: { value: 'command' } });
-    fireEvent.click(screen.getByRole('button', { name: '授权车组出动' }));
+    fireEvent.change(screen.getByRole('combobox', { name: '시연 모드' }), { target: { value: 'command' } });
+    fireEvent.click(screen.getByRole('button', { name: '차조 출동 승인' }));
     const state = sceneState();
-    fireEvent.click(screen.getByRole('button', { name: '恢复全景' }));
+    fireEvent.click(screen.getByRole('button', { name: '전경 복원' }));
     expect(sceneState()).toEqual(state);
   });
 
@@ -66,15 +66,15 @@ describe('application playback and reset policy', () => {
     await mount();
     expect(sceneState().playing).toBe(false);
     expect(sceneState().time).toBe(0);
-    expect(screen.getByRole('button', { name: '继续演示' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '시연 계속' })).toBeTruthy();
   });
 
   it('resets to paused under reduced motion even after an explicit play', async () => {
     media(true);
     await mount();
-    fireEvent.click(screen.getByRole('button', { name: '继续演示' }));
+    fireEvent.click(screen.getByRole('button', { name: '시연 계속' }));
     expect(sceneState().playing).toBe(true);
-    fireEvent.click(screen.getByRole('button', { name: '重新演示' }));
+    fireEvent.click(screen.getByRole('button', { name: '시연 다시 시작' }));
     expect(sceneState().playing).toBe(false);
     expect(sceneState().time).toBe(0);
   });
@@ -83,20 +83,20 @@ describe('application playback and reset policy', () => {
     await mount();
     expect(sceneState().playing).toBe(true);
     expect(sceneState().mode).toBe('guided');
-    expect(screen.getByRole('button', { name: '暂停演示' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '시연 일시 정지' })).toBeTruthy();
   });
 
   it('preserves command mode while resetting all dispatch authorization', async () => {
     await mount();
-    fireEvent.change(screen.getByRole('combobox', { name: '演示模式' }), { target: { value: 'command' } });
-    fireEvent.click(screen.getByRole('button', { name: '授权车组出动' }));
+    fireEvent.change(screen.getByRole('combobox', { name: '시연 모드' }), { target: { value: 'command' } });
+    fireEvent.click(screen.getByRole('button', { name: '차조 출동 승인' }));
     expect(sceneState().approvals.dispatch).toBe(true);
-    fireEvent.click(screen.getByRole('button', { name: '重新演示' }));
+    fireEvent.click(screen.getByRole('button', { name: '시연 다시 시작' }));
     const reset = sceneState();
     expect(reset.mode).toBe('command');
     expect(reset.approvals).toEqual({ dispatch: false, connection: false, rescue: false, lift: false });
     expect(reset.units.every(unit => unit.status === 'standby')).toBe(true);
     expect(reset.time).toBe(0);
-    expect(screen.getByRole('button', { name: '授权车组出动' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '차조 출동 승인' })).toBeTruthy();
   });
 });

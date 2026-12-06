@@ -44,7 +44,7 @@ class SceneBoundary extends Component<
   render() {
     return this.state.failed ? (
       <div className="scene-fallback">
-        三维场景暂不可用，请检查浏览器硬件加速后刷新。
+        지금은 3D 장면을 사용할 수 없어요. 브라우저 하드웨어 가속을 확인한 뒤 새로 고쳐 주세요.
       </div>
     ) : (
       this.props.children
@@ -72,7 +72,7 @@ export default function FireScene(props: SceneProps) {
           onPointerMissed={() => props.onSelect("incident")}
           fallback={
             <div className="scene-fallback">
-              当前浏览器不支持 WebGL 三维渲染。
+              현재 브라우저는 WebGL 3D 렌더링을 지원하지 않습니다.
             </div>
           }
         >

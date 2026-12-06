@@ -31,16 +31,16 @@ function eligibleState() {
 }
 
 function intervention() {
-  return within(screen.getByRole('region', { name: '载重无人机吊人' }));
+  return within(screen.getByRole('region', { name: '중량 드론 인양' }));
 }
 
 function authorization() {
-  return intervention().getByRole('button', { name: '授权本轮吊人' }) as HTMLButtonElement;
+  return intervention().getByRole('button', { name: '이번 회차 인양 승인' }) as HTMLButtonElement;
 }
 
 function renderSurface(p: DashboardProps) {
   render(<Dashboard {...p} />);
-  if (p.selectedId === 'incident') fireEvent.click(screen.getByRole('button', { name: '干预' }));
+  if (p.selectedId === 'incident') fireEvent.click(screen.getByRole('button', { name: '개입' }));
 }
 
 function renderHost(initial: SimulationState, initialSelection = 'incident') {
@@ -62,7 +62,7 @@ function renderHost(initial: SimulationState, initialSelection = 'incident') {
     />;
   }
   render(<Host />);
-  if (initialSelection === 'incident') fireEvent.click(screen.getByRole('button', { name: '干预' }));
+  if (initialSelection === 'incident') fireEvent.click(screen.getByRole('button', { name: '개입' }));
   const advanceBy = (seconds: number) => act(() => update(seconds));
   return {
     commands, camera, advanceBy,
@@ -79,17 +79,17 @@ describe('cargo rescue intervention discovery and deliberate commands', () => {
   it.each(['incident', 'C01'])('exposes a single dedicated intervention in %s', selectedId => {
     const p = props(createInitialState(), selectedId);
     renderSurface(p);
-    expect(intervention().getByRole('heading', { name: '载重无人机吊人' })).toBeTruthy();
-    expect(screen.getAllByRole('checkbox', { name: '载人吊运 · 高风险概念' })).toHaveLength(1);
+    expect(intervention().getByRole('heading', { name: '중량 드론 인양' })).toBeTruthy();
+    expect(screen.getAllByRole('checkbox', { name: '인원 운반 · 고위험 컨셉트' })).toHaveLength(1);
     expect(authorization().disabled).toBe(true);
-    expect(intervention().getByText('等待开启载人吊运概念')).toBeTruthy();
+    expect(intervention().getByText('인원 운반 컨셉트 활성화 대기 중')).toBeTruthy();
     expect(p.command).not.toHaveBeenCalled();
   });
 
   it('makes opting in a flag change only, without confirming, dispatching, or authorizing', () => {
     const p = props(discoveredLife());
     renderSurface(p);
-    fireEvent.click(intervention().getByRole('checkbox', { name: '载人吊运 · 高风险概念' }));
+    fireEvent.click(intervention().getByRole('checkbox', { name: '인원 운반 · 고위험 컨셉트' }));
     expect(p.command).toHaveBeenCalledExactlyOnceWith({ type: 'flag', key: 'liftConcept', value: true });
     expect(p.camera).not.toHaveBeenCalled();
     expect(p.setView).not.toHaveBeenCalled();
@@ -101,19 +101,19 @@ describe('cargo rescue intervention discovery and deliberate commands', () => {
     expect(authorization().disabled).toBe(false);
     fireEvent.click(authorization());
     expect(p.command).toHaveBeenCalledExactlyOnceWith({ type: 'request-cargo-rescue' });
-    expect(screen.getByRole('button', { name: '继续演示' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '시연 계속' })).toBeTruthy();
     expect(p.select).not.toHaveBeenCalled();
     expect(p.setView).not.toHaveBeenCalled();
   });
 
-  it.each(['定位载重无人机', '跟随载重无人机'])('provides a named %s control without simulation commands', label => {
+  it.each(['중량 드론 위치 찾기', '중량 드론 따라가기'])('provides a named %s control without simulation commands', label => {
     const p = props();
     renderSurface(p);
     const button = intervention().getByRole('button', { name: label });
     expect(button.getAttribute('title')).toBe(label);
     fireEvent.click(button);
     expect(p.select).toHaveBeenCalledWith('C01');
-    if (label.startsWith('定位')) expect(p.camera).toHaveBeenCalledWith('focus');
+    if (label.startsWith('중량 드론 위치 찾기')) expect(p.camera).toHaveBeenCalledWith('focus');
     else {
       expect(p.setView).toHaveBeenCalledWith('follow');
       expect(p.setTouring).toHaveBeenCalledWith(false);
@@ -125,7 +125,7 @@ describe('cargo rescue intervention discovery and deliberate commands', () => {
     const p = props(createInitialState(), 'C01');
     p.view = 'follow';
     renderSurface(p);
-    const button = intervention().getByRole('button', { name: '跟随载重无人机' });
+    const button = intervention().getByRole('button', { name: '중량 드론 따라가기' });
     fireEvent.click(button);
     fireEvent.click(button);
     expect(p.camera).toHaveBeenCalledTimes(2);
@@ -136,24 +136,24 @@ describe('cargo rescue intervention discovery and deliberate commands', () => {
 
   it('shows a confirmation action only after a real life detection and keeps authorization disabled until then', () => {
     const host = renderHost(applyCommand(discoveredLife(), { type: 'toggle-play' }));
-    fireEvent.click(intervention().getByRole('checkbox', { name: '载人吊运 · 高风险概念' }));
+    fireEvent.click(intervention().getByRole('checkbox', { name: '인원 운반 · 고위험 컨셉트' }));
     expect(authorization().disabled).toBe(true);
-    expect(intervention().getByText('等待人工复核生命信号')).toBeTruthy();
-    fireEvent.click(intervention().getByRole('button', { name: '人工复核生命信号' }));
+    expect(intervention().getByText('생명 신호 수동 검토 대기 중')).toBeTruthy();
+    fireEvent.click(intervention().getByRole('button', { name: '생명 신호 수동 검토' }));
     expect(authorization().disabled).toBe(false);
-    expect(intervention().queryByRole('button', { name: '人工复核生命信号' })).toBeNull();
+    expect(intervention().queryByRole('button', { name: '생명 신호 수동 검토' })).toBeNull();
     expect(host.commands).toEqual([
       { type: 'flag', key: 'liftConcept', value: true }, { type: 'confirm-life' },
     ]);
-    expect(screen.getByRole('button', { name: '继续演示' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '시연 계속' })).toBeTruthy();
   });
 
   it('does not offer confirmation before reconnaissance has found a signal', () => {
     const state = applyCommand(createInitialState(), { type: 'flag', key: 'liftConcept', value: true });
     renderSurface(props(state));
     expect(authorization().disabled).toBe(true);
-    expect(intervention().getByText('等待侦察发现人员线索')).toBeTruthy();
-    expect(intervention().queryByRole('button', { name: '人工复核生命信号' })).toBeNull();
+    expect(intervention().getByText('정찰의 인원 단서 발견 대기 중')).toBeTruthy();
+    expect(intervention().queryByRole('button', { name: '생명 신호 수동 검토' })).toBeNull();
   });
 });
 
@@ -162,38 +162,38 @@ describe('simulation-backed cargo rescue UI', () => {
     const host = renderHost(applyCommand(eligibleState(), { type: 'toggle-play' }));
     fireEvent.click(authorization());
     expect(authorization().disabled).toBe(true);
-    expect(intervention().getByText('本轮已授权，等待载车出动')).toBeTruthy();
-    expect(intervention().getByRole('button', { name: '取消本轮授权' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '继续演示' })).toBeTruthy();
-    fireEvent.click(intervention().getByRole('button', { name: '定位载重无人机' }));
-    expect(screen.getByRole('heading', { name: '载重无人机 C01', level: 2 })).toBeTruthy();
-    expect(intervention().getByText('本轮已授权，等待载车出动')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: '出动' }));
-    expect(intervention().getByText('本轮已授权，等待载车抵达')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: '继续演示' }));
+    expect(intervention().getByText('이번 회차 승인됨, 운반차 출동 대기')).toBeTruthy();
+    expect(intervention().getByRole('button', { name: '이번 회차 승인 취소' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '시연 계속' })).toBeTruthy();
+    fireEvent.click(intervention().getByRole('button', { name: '중량 드론 위치 찾기' }));
+    expect(screen.getByRole('heading', { name: '중량 드론 C01', level: 2 })).toBeTruthy();
+    expect(intervention().getByText('이번 회차 승인됨, 운반차 출동 대기')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '출동' }));
+    expect(intervention().getByText('이번 회차 승인됨, 운반차 도착 대기')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '시연 계속' }));
     host.advanceToCargoTime(10);
-    expect(intervention().getByText('本轮已授权，等待屋顶物资交付')).toBeTruthy();
+    expect(intervention().getByText('이번 회차 승인됨, 옥상 물자 전달 대기')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
     host.advanceToCargoTime(34);
-    expect(screen.getByText('物资交付').textContent).toContain('4');
+    expect(screen.getByText('물자 전달').textContent).toContain('4');
     host.advanceToCargoTime(35);
-    expect(intervention().getByText('下放空篮 · 屋顶接应')).toBeTruthy();
+    expect(intervention().getByText('빈 바스켓 내리기 · 옥상 인계')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
     host.advanceToCargoTime(37.5);
-    expect(intervention().getByText('屋顶人员登篮')).toBeTruthy();
+    expect(intervention().getByText('옥상 인원 바스켓 탑승')).toBeTruthy();
     host.advanceToCargoTime(39);
-    expect(intervention().getByText('人员在篮 · 吊运至地面接应区')).toBeTruthy();
+    expect(intervention().getByText('바스켓에 인원 탑승 · 지상 인계 구역으로 운반')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
     host.advanceToCargoTime(59.5);
-    expect(intervention().getByText('地面接应 · 下放载人吊篮')).toBeTruthy();
+    expect(intervention().getByText('지상 인계 · 인원 탑승 바스켓 내리기')).toBeTruthy();
     host.advanceToCargoTime(62.5);
-    expect(intervention().getByText('地面接应 · 人员离篮')).toBeTruthy();
+    expect(intervention().getByText('지상 인계 · 인원이 바스켓에서 내림')).toBeTruthy();
     host.advanceToCargoTime(64);
-    expect(intervention().getByText('地面交接完成 · 回收空篮')).toBeTruthy();
+    expect(intervention().getByText('지상 인계 완료 · 빈 바스켓 회수')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
-    expect(screen.getByText('安全转移').textContent).toContain('0');
+    expect(screen.getByText('안전 이동').textContent).toContain('0');
     host.advanceToCargoTime(72);
-    expect(intervention().getByText('本轮吊人完成 · 飞行器已回收')).toBeTruthy();
+    expect(intervention().getByText('이번 회차 인양 완료 · 비행체 회수됨')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
     expect(host.commands.filter(command => command.type === 'request-cargo-rescue')).toHaveLength(1);
   });
@@ -201,20 +201,20 @@ describe('simulation-backed cargo rescue UI', () => {
   it('cancels pending authorization without recalling supplies or reviving authorization on recheck', () => {
     const host = renderHost(eligibleState(), 'C01');
     fireEvent.click(authorization());
-    fireEvent.click(screen.getByRole('button', { name: '出动' }));
+    fireEvent.click(screen.getByRole('button', { name: '출동' }));
     host.advanceToCargoTime(10);
-    fireEvent.click(intervention().getByRole('button', { name: '取消本轮授权' }));
+    fireEvent.click(intervention().getByRole('button', { name: '이번 회차 승인 취소' }));
     expect(host.commands.at(-1)).toEqual({ type: 'flag', key: 'liftConcept', value: false });
     expect(host.commands.some(command => command.type === 'recall')).toBe(false);
     expect((intervention().getByRole('checkbox') as HTMLInputElement).checked).toBe(false);
     fireEvent.click(intervention().getByRole('checkbox'));
     expect(authorization().disabled).toBe(false);
-    expect(intervention().queryByRole('button', { name: '取消本轮授权' })).toBeNull();
+    expect(intervention().queryByRole('button', { name: '이번 회차 승인 취소' })).toBeNull();
     host.advanceToCargoTime(36);
-    expect(intervention().getByText('物资已交付 · 屋顶待接应')).toBeTruthy();
+    expect(intervention().getByText('물자 전달 완료 · 옥상 인계 대기')).toBeTruthy();
     host.advanceToCargoTime(64);
-    expect(intervention().getByText('本轮物资飞行已结束')).toBeTruthy();
-    expect(screen.getByText('物资交付').textContent).toContain('4');
+    expect(intervention().getByText('이번 회차 물자 비행 종료')).toBeTruthy();
+    expect(screen.getByText('물자 전달').textContent).toContain('4');
     expect(authorization().disabled).toBe(true);
     expect(host.commands.filter(command => command.type === 'request-cargo-rescue')).toHaveLength(1);
   });
@@ -222,23 +222,23 @@ describe('simulation-backed cargo rescue UI', () => {
   it('keeps the occupied recovery visible and finishes the ground handoff after cancellation', () => {
     const host = renderHost(eligibleState(), 'C01');
     fireEvent.click(authorization());
-    fireEvent.click(screen.getByRole('button', { name: '出动' }));
+    fireEvent.click(screen.getByRole('button', { name: '출동' }));
     host.advanceToCargoTime(39);
-    fireEvent.click(intervention().getByRole('button', { name: '取消接应并回收' }));
+    fireEvent.click(intervention().getByRole('button', { name: '인계 취소 후 회수' }));
     expect(host.commands.at(-1)).toEqual({ type: 'flag', key: 'liftConcept', value: false });
-    expect(intervention().getByText('载人回收中，继续完成地面交接')).toBeTruthy();
-    expect(intervention().getByText('人员在篮 · 吊运至地面接应区')).toBeTruthy();
+    expect(intervention().getByText('인원 회수 중, 지상 인계를 계속 완료')).toBeTruthy();
+    expect(intervention().getByText('바스켓에 인원 탑승 · 지상 인계 구역으로 운반')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
     host.advanceToCargoTime(64);
-    expect(intervention().getByText('地面交接完成 · 回收空篮')).toBeTruthy();
-    expect(intervention().getByText('本轮屋顶吊人已完成')).toBeTruthy();
-    expect(intervention().queryByText('接应已取消，正在安全回收')).toBeNull();
-    expect(screen.getByText('安全转移').textContent).toContain('0');
+    expect(intervention().getByText('지상 인계 완료 · 빈 바스켓 회수')).toBeTruthy();
+    expect(intervention().getByText('이번 회차 옥상 인양이 완료되었습니다')).toBeTruthy();
+    expect(intervention().queryByText('인계 취소됨, 안전 회수 진행 중')).toBeNull();
+    expect(screen.getByText('안전 이동').textContent).toContain('0');
     host.advanceToCargoTime(67);
-    expect(intervention().getByText('地面交接完成 · 返航回收')).toBeTruthy();
-    expect(intervention().getByText('本轮屋顶吊人已完成')).toBeTruthy();
+    expect(intervention().getByText('지상 인계 완료 · 복귀 회수')).toBeTruthy();
+    expect(intervention().getByText('이번 회차 옥상 인양이 완료되었습니다')).toBeTruthy();
     host.advanceToCargoTime(72);
-    expect(intervention().getByText('本轮吊人完成 · 飞行器已回收')).toBeTruthy();
+    expect(intervention().getByText('이번 회차 인양 완료 · 비행체 회수됨')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
   });
 
@@ -254,11 +254,11 @@ describe('simulation-backed cargo rescue UI', () => {
     state = applyCommand(state, { type: 'dispatch', id: 'C01' });
     const host = renderHost(state, 'C01');
     host.advanceToCargoTime(37.5);
-    expect(intervention().getByText('屋顶人员登篮')).toBeTruthy();
+    expect(intervention().getByText('옥상 인원 바스켓 탑승')).toBeTruthy();
     host.advanceBy(1);
-    expect(intervention().getByText('取消接应 · 人员退回屋顶')).toBeTruthy();
-    expect(intervention().queryByText('屋顶人员登篮')).toBeNull();
-    expect(intervention().getByText('本轮云梯救援已完成，不能新增吊人任务')).toBeTruthy();
+    expect(intervention().getByText('인계 취소 · 인원이 옥상으로 복귀')).toBeTruthy();
+    expect(intervention().queryByText('옥상 인원 바스켓 탑승')).toBeNull();
+    expect(intervention().getByText('이번 회차 사다리 구조가 완료되어 인양 임무를 추가할 수 없습니다')).toBeTruthy();
     expect(authorization().disabled).toBe(true);
   });
 
@@ -268,8 +268,8 @@ describe('simulation-backed cargo rescue UI', () => {
     state = applyCommand(state, { type: 'flag', key: 'droneFault', value: true });
     const host = renderHost(state);
     expect(authorization().disabled).toBe(true);
-    expect(intervention().getByText('无人机故障，禁止新增吊人任务')).toBeTruthy();
-    expect(intervention().queryByRole('button', { name: '取消本轮授权' })).toBeNull();
+    expect(intervention().getByText('드론 고장, 인양 임무 추가 금지')).toBeTruthy();
+    expect(intervention().queryByRole('button', { name: '이번 회차 승인 취소' })).toBeNull();
     fireEvent.click(authorization());
     expect(host.commands).toHaveLength(0);
   });
@@ -280,7 +280,7 @@ describe('simulation-backed cargo rescue UI', () => {
     const p = props(state);
     renderSurface(p);
     expect(authorization().disabled).toBe(true);
-    expect(intervention().getByText('已错过本轮屋顶接应窗口')).toBeTruthy();
+    expect(intervention().getByText('이번 회차 옥상 인계 시간을 놓쳤습니다')).toBeTruthy();
     fireEvent.click(authorization());
     expect(p.command).not.toHaveBeenCalled();
   });
@@ -289,7 +289,7 @@ describe('simulation-backed cargo rescue UI', () => {
     const p = props(advance(eligibleState(), 180));
     renderSurface(p);
     expect(authorization().disabled).toBe(true);
-    expect(intervention().getByText('本轮演示已结束')).toBeTruthy();
+    expect(intervention().getByText('이번 회차 시연이 종료되었습니다')).toBeTruthy();
     fireEvent.click(authorization());
     expect(p.command).not.toHaveBeenCalled();
   });

@@ -271,7 +271,7 @@ export function BoosterModule({ label = true }: { label?: boolean } = {}) {
       />
       {label && (
         <Tag p={[-1, 4.8, 0]} tone="water">
-          M01 移动增压泵车
+          M01 이동 증압 펌프차
         </Tag>
       )}
     </group>
@@ -807,7 +807,7 @@ export const Vehicle = memo(function Vehicle({
             <meshBasicMaterial color="#db463f" transparent opacity={0.8} />
           </mesh>
           <Tag p={[0, 6, 0]} tone="selected">
-            {unit.name}{assignedCrew.length > 0 ? ` · 随车 ${seatedCrew.length}/${assignedCrew.length} 人` : ""}
+            {unit.name}{assignedCrew.length > 0 ? ` · 동승 ${seatedCrew.length}/${assignedCrew.length}명` : ""}
           </Tag>
         </>
       )}
