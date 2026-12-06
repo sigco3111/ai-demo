@@ -87,10 +87,10 @@ const deviceIcons: Record<DeviceType, LucideIcon> = {
 };
 const presets: { id: PresetId; name: string; sub: string; icon: LucideIcon }[] =
   [
-    { id: "home", name: "舒适归家", sub: "灯火，为你而留", icon: House },
-    { id: "movie", name: "沉浸观影", sub: "把客厅交给电影", icon: Tv },
-    { id: "night", name: "一夜好眠", sub: "让一天温柔落幕", icon: Moon },
-    { id: "away", name: "安心离家", sub: "暂别，也从容", icon: DoorOpen },
+    { id: "home", name: "편안한 귀가", sub: "불빛은 당신을 위해 남겨 두었어요", icon: House },
+    { id: "movie", name: "몰입 시청", sub: "거실은 영화에게", icon: Tv },
+    { id: "night", name: "숙면의 밤", sub: "하루를 부드럽게 마무리", icon: Moon },
+    { id: "away", name: "안심 외출", sub: "잠시 떠나도 여유롭게", icon: DoorOpen },
   ];
 
 function Toggle({
@@ -151,37 +151,37 @@ function DeviceControl({
   const Icon = deviceIcons[device.type];
   const light = device.type === "light";
   const range = light
-    ? { min: 0, max: 100, unit: "%", name: "亮度" }
+    ? { min: 0, max: 100, unit: "%", name: "밝기" }
     : device.type === "curtain"
-      ? { min: 0, max: 100, unit: "%", name: "打开比例" }
+      ? { min: 0, max: 100, unit: "%", name: "열림 비율" }
       : device.type === "ac"
-        ? { min: 16, max: 30, unit: "°C", name: "设定温度" }
+        ? { min: 16, max: 30, unit: "°C", name: "설정 온도" }
         : device.type === "fridge"
-          ? { min: 2, max: 8, unit: "°C", name: "冷藏温度" }
+          ? { min: 2, max: 8, unit: "°C", name: "냉장 온도" }
           : device.type === "heater"
-            ? { min: 35, max: 65, unit: "°C", name: "水温" }
+            ? { min: 35, max: 65, unit: "°C", name: "수온" }
             : device.type === "oven"
-              ? { min: 80, max: 250, unit: "°C", name: "烘烤温度" }
+              ? { min: 80, max: 250, unit: "°C", name: "굽기 온도" }
               : device.type === "washer"
-                ? { min: 20, max: 60, unit: "°C", name: "洗涤水温" }
+                ? { min: 20, max: 60, unit: "°C", name: "세탁 수온" }
                 : device.type === "hood"
-                  ? { min: 1, max: 3, unit: "档", name: "风量" }
+                  ? { min: 1, max: 3, unit: "단", name: "풍량" }
                   : {
                       min: 0,
                       max: 100,
                       unit: "%",
-                      name: device.type === "robot" ? "电量" : "音量",
+                      name: device.type === "robot" ? "배터리" : "음량",
                     };
   const modes: Partial<Record<DeviceType, string[]>> = {
-    ac: ["制冷", "制热", "送风", "睡眠"],
-    tv: ["艺术画廊", "电影", "音乐"],
-    washer: ["日常洗", "轻柔洗", "快速洗"],
-    oven: ["上下烘烤", "热风", "烧烤"],
-    robot: ["全屋清扫", "沿边清扫", "定点清扫"],
-    speaker: ["轻柔爵士", "自然白噪音", "钢琴"],
-    hood: ["自动", "手动"],
-    heater: ["节能", "速热"],
-    fridge: ["智能保鲜", "假日", "速冷"],
+    ac: ["냉방", "난방", "송풍", "수면"],
+    tv: ["아트 갤러리", "영화", "음악"],
+    washer: ["표준 세탁", "섬세 세탁", "빠른 세탁"],
+    oven: ["상하 가열", "열풍", "그릴"],
+    robot: ["전체 집 청소", "가장자리 청소", "스폿 청소"],
+    speaker: ["잔잔한 재즈", "자연 백색소음", "피아노"],
+    hood: ["자동", "수동"],
+    heater: ["절약", "급속 가열"],
+    fridge: ["스마트 신선 보관", "홀리데이", "급속 냉각"],
   };
   const valueUpdate = (value: number) =>
     update({
@@ -191,42 +191,42 @@ function DeviceControl({
   return (
     <section
       className={`device-control ${device.on ? "powered" : ""}`}
-      aria-label={`${device.name}控制`}
+      aria-label={`${device.name} 제어`}
     >
       <div className="device-art">
         <div className="device-art-orbit" />
         <Icon size={46} strokeWidth={1.1} />
         <span className={`device-state ${device.on ? "online" : ""}`}>
           <i />
-          {device.on ? "已开启" : "已关闭"}
+          {device.on ? "켜짐" : "꺼짐"}
         </span>
       </div>
       <div className="device-heading">
         <div>
           <span className="eyebrow">
             {rooms.find((r) => r.id === device.room)?.name} ·{" "}
-            {light ? "智能照明" : "智能家电"}
+            {light ? "스마트 조명" : "스마트 가전"}
           </span>
           <h3>{device.name}</h3>
         </div>
         <Toggle
           on={device.on}
-          label={`${device.on ? "关闭" : "开启"}${device.name}`}
+          label={`${device.on ? "끄기" : "켜기"} ${device.name}`}
           onClick={toggle}
         />
       </div>
       <div className="control-divider" />
       {device.type === "robot" ? (
         <div className="robot-status">
-          <span>电池电量</span>
+          <span>배터리 잔량</span>
           <strong>{device.value}%</strong>
           <div className="battery-track">
             <span style={{ width: `${device.value}%` }} />
           </div>
           <p>
             {device.on
-              ? "正在模拟清扫，点击开关可返回待机。"
-              : "已停靠，随时准备打扫。"}
+              ? "청소를 시뮬레이션하는 중이에요. 스위치를 누르면 대기로 돌아갑니다."
+              : "도킹 완료. 언제든 청소할 준비가 되어 있어요."}
           </p>
         </div>
       ) : (
@@ -264,13 +264,13 @@ function DeviceControl({
       {light && (
         <>
           <div className="temperature-heading">
-            <span>色温</span>
+            <span>색온도</span>
             <span>
               {device.temperature} <small>K</small>
             </span>
           </div>
           <input
-            aria-label={`${device.name}色温`}
+            aria-label={`${device.name} 색온도`}
             className="temperature-slider"
             type="range"
             min={2700}
@@ -281,9 +281,9 @@ function DeviceControl({
           />
           <div className="temp-options">
             {[
-              { name: "暖光", value: 2700 },
-              { name: "自然光", value: 4000 },
-              { name: "冷白光", value: 6500 },
+              { name: "따뜻한 빛", value: 2700 },
+              { name: "자연광", value: 4000 },
+              { name: "차가운 백색", value: 6500 },
             ].map((t) => (
               <button
                 key={t.name}
@@ -299,9 +299,9 @@ function DeviceControl({
       {device.type === "curtain" && (
         <div className="temp-options">
           {[
-            { name: "合帘", value: 0 },
-            { name: "半开", value: 50 },
-            { name: "全开", value: 100 },
+            { name: "닫힘", value: 0 },
+            { name: "반쯤 열림", value: 50 },
+            { name: "완전히 열림", value: 100 },
           ].map((t) => (
             <button
               key={t.name}
@@ -316,13 +316,13 @@ function DeviceControl({
       {modes[device.type] && (
         <label className="mode-label">
           {device.type === "tv"
-            ? "显示内容"
+            ? "표시 내용"
             : device.type === "speaker"
-              ? "播放内容"
-              : "运行模式"}
+              ? "재생 내용"
+              : "작동 모드"}
           <span className="select-wrap">
             <select
-              aria-label={`${device.name}模式`}
+              aria-label={`${device.name} 모드`}
               value={device.mode}
               onChange={(e) => update({ mode: e.target.value })}
             >
@@ -337,11 +337,11 @@ function DeviceControl({
       <div className="device-footnote">
         <span className="tiny-dot" />
         {light
-          ? "光照实时映射至房间"
+          ? "조명이 방에 실시간으로 반영됩니다"
           : device.type === "curtain"
-            ? "窗帘开合实时同步至模型"
-            : "设备状态实时同步至模型"}
-        <span>模拟</span>
+            ? "커튼 열림이 모델에 실시간 동기화됩니다"
+            : "기기 상태가 모델에 실시간 동기화됩니다"}
+        <span>시뮬레이션</span>
       </div>
     </section>
   );
@@ -423,7 +423,7 @@ export default function App() {
       ...(d.type === "light" && d.value === 0 && !d.on ? { value: 65 } : {}),
       ...(d.type === "curtain" ? { value: d.on ? 0 : 100 } : {}),
     });
-    setToast(`${d.name}已${d.on ? "关闭" : "开启"}`);
+    setToast(`${d.name} ${d.on ? "꺼짐" : "켜짐"}`);
   }
   function selectDevice(id: string | null) {
     setSelectedId(id);
@@ -453,7 +453,7 @@ export default function App() {
     setDevices((current) => applyPreset(current, id));
     setActivePreset(id);
     setTime(id === "night" ? "night" : id === "movie" ? "dusk" : "day");
-    setToast(`已切换至「${presets.find((p) => p.id === id)?.name}」场景`);
+    setToast(`${presets.find((p) => p.id === id)?.name} 장면으로 전환했습니다`);
   }
   function allLights() {
     const hasOn = lights.some((d) => d.on);
@@ -463,14 +463,14 @@ export default function App() {
       ),
     );
     setActivePreset(null);
-    setToast(hasOn ? "全屋灯光已关闭" : "全屋灯光已开启");
+    setToast(hasOn ? "전체 집 조명을 껐습니다" : "전체 집 조명을 켰습니다");
   }
   async function fullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      setToast("当前浏览器暂不支持全屏模式");
+      setToast("현재 브라우저는 전체 화면 모드를 지원하지 않습니다");
     }
   }
   function capture() {
@@ -479,17 +479,17 @@ export default function App() {
       if (!url) return;
       const link = document.createElement("a");
       link.href = url;
-      link.download = `栖居-${new Date().toISOString().slice(0, 10)}.png`;
+      link.download = `둥지-${new Date().toISOString().slice(0, 10)}.png`;
       link.click();
-      setToast("空间快照已保存");
+      setToast("공간 스냅샷을 저장했습니다");
     } catch {
-      setToast("快照生成失败，请重试");
+      setToast("스냅샷 생성에 실패했어요. 다시 시도해 주세요");
     }
   }
   const wallNames: Record<WallMode, string> = {
-    auto: "智能隐墙",
-    show: "完整墙体",
-    hide: "隐藏墙体",
+    auto: "스마트 히든 월",
+    show: "벽 전체 보기",
+    hide: "벽 숨기기",
   };
 
   return (
@@ -503,29 +503,29 @@ export default function App() {
             selectRoom("all");
             sceneRef.current?.reset();
           }}
-          aria-label="栖居，返回全屋总览"
+          aria-label="둥지, 전체 집 개요로 돌아가기"
         >
           <div className="brand-mark">
             <House size={22} strokeWidth={1.6} />
             <span />
           </div>
-          <strong>栖居</strong>
+          <strong>둥지</strong>
           <span className="brand-en">HABITAT</span>
         </a>
         <div className="header-path">
-          <span>我的空间</span>
+          <span>나의 공간</span>
           <ChevronRight size={13} />
-          <strong>林间寓所</strong>
-          <span className="demo-tag">示例住宅</span>
+          <strong>숲속 레지던스</strong>
+          <span className="demo-tag">예시 주택</span>
         </div>
         <div className="header-actions">
           <span className="local-status">
             <i />
-            本地空间已就绪
+            로컬 공간 준비 완료
           </span>
           <IconButton
             icon={CircleHelp}
-            label="操作指南"
+            label="사용 안내"
             onClick={() => setModal("help")}
           />
           <span className="header-rule" />
@@ -535,18 +535,18 @@ export default function App() {
         </div>
       </header>
       <main className="workspace">
-        <aside className="room-sidebar" aria-label="房间导航">
+        <aside className="room-sidebar" aria-label="방 이동">
           <div className="home-heading">
             <span className="eyebrow">A PLACE TO CALL HOME</span>
             <h1>
-              林间寓所<span>·</span>
+              숲속 레지던스<span>·</span>
             </h1>
             <p>
-              108 m² <span>/</span> 自然现代 <span>/</span> 示例户型
+              108 m² <span>/</span> 자연 모던 <span>/</span> 예시 평형
             </p>
           </div>
           <div className="sidebar-section-title">
-            <span>空间</span>
+            <span>공간</span>
             <span>{String(rooms.length - 1).padStart(2, "0")} ROOMS</span>
           </div>
           <nav className="room-nav">
@@ -574,7 +574,7 @@ export default function App() {
                   ) : (
                     <span
                       className={`room-presence ${on ? "on" : ""}`}
-                      title={`${on} 台设备运行中`}
+                      title={`${on}대의 기기 작동 중`}
                     />
                   )}
                 </button>
@@ -589,21 +589,21 @@ export default function App() {
                 <i />
                 <span>NATURAL LIVING</span>
               </div>
-              <h3>把日常，住成喜欢的样子。</h3>
-              <p>温润木色 · 柔和织物 · 自然光线</p>
+              <h3>일상을, 좋아하는 모습으로 살아가요.</h3>
+              <p>따뜻한 우드톤 · 부드러운 패브릭 · 자연광</p>
               <button onClick={() => setModal("plan")}>
-                查看户型图
+                평면도 보기
                 <ArrowUpRight size={16} />
               </button>
             </div>
             <div className="sidebar-note">
               <ShieldCheck size={14} />
-              <span>设备状态保存在此浏览器</span>
+              <span>기기 상태가 이 브라우저에 저장됩니다</span>
             </div>
           </div>
         </aside>
 
-        <section className="central-space" aria-label="交互式家庭三维模型">
+        <section className="central-space" aria-label="인터랙티브 홈 3D 모델">
           <div className="space-heading">
             <div>
               <div className="eyebrow">
@@ -611,19 +611,19 @@ export default function App() {
               </div>
               <h2>
                 {room === "all"
-                  ? "家的每一面，都在眼前。"
-                  : `${activeRoom.name}，自在这一刻。`}
+                  ? "집의 모든 면이 눈앞에."
+                  : `${activeRoom.name}, 지금 이 순간 편안하게.`}
               </h2>
               <p>
                 {room === "all"
-                  ? "从一盏灯开始，感受家的回应。"
-                  : `${activeRoom.english} · ${activeRoom.area} m² · 点击模型中的设备进行控制`}
+                  ? "조명 하나로 집의 반응을 느껴 보세요."
+                  : `${activeRoom.english} · ${activeRoom.area}m² · 모델 속 기기를 클릭해 제어하세요`}
               </p>
             </div>
             <button
               className="space-menu"
               onClick={() => setModal("plan")}
-              title="查看户型图"
+              title="평면도 보기"
             >
               <Layers2 size={18} />
               <span>
@@ -633,20 +633,20 @@ export default function App() {
           </div>
           <div className="scene-stage">
             <div className="scene-topbar">
-              <div className="view-switch" role="group" aria-label="视角">
+              <div className="view-switch" role="group" aria-label="시점">
                 <button
                   className={view === "perspective" ? "selected" : ""}
                   onClick={() => setView("perspective")}
                 >
                   <Maximize2 size={14} />
-                  立体视图
+                  입체 뷰
                 </button>
                 <button
                   className={view === "top" ? "selected" : ""}
                   onClick={() => setView("top")}
                 >
                   <Layers2 size={14} />
-                  俯视平面
+                  평면 뷰
                 </button>
               </div>
               <button
@@ -656,7 +656,7 @@ export default function App() {
                     m === "auto" ? "show" : m === "show" ? "hide" : "auto",
                   )
                 }
-                title="切换智能隐墙、完整墙体、隐藏墙体"
+                title="스마트 히든 월·벽 전체 보기·벽 숨기기 전환"
               >
                 {wallMode === "show" ? <Eye size={14} /> : <EyeOff size={14} />}
                 <span>{wallNames[wallMode]}</span>
@@ -682,8 +682,8 @@ export default function App() {
                 <div className="loader-house">
                   <House size={34} />
                 </div>
-                <strong>正在布置你的家</strong>
-                <span>构建空间与光影…</span>
+                <strong>집을 준비하는 중이에요</strong>
+                <span>공간과 빛을 만드는 중…</span>
               </div>
             )}
             <div className="compass" aria-hidden="true">
@@ -705,20 +705,20 @@ export default function App() {
                 <path d="M8 21H11M31 21H34M21 31V34" stroke="currentColor" />
               </svg>
             </div>
-            <div className="time-selector" role="group" aria-label="环境时段">
+            <div className="time-selector" role="group" aria-label="시간대">
               {(
                 [
-                  { id: "day", name: "日光", icon: Sun },
-                  { id: "dusk", name: "暮色", icon: Sunset },
-                  { id: "night", name: "夜晚", icon: Moon },
+                  { id: "day", name: "낮", icon: Sun },
+                  { id: "dusk", name: "노을", icon: Sunset },
+                  { id: "night", name: "밤", icon: Moon },
                 ] as const
               ).map((t) => (
                 <button
                   key={t.id}
                   className={time === t.id ? "selected" : ""}
                   onClick={() => setTime(t.id)}
-                  title={`${t.name}环境`}
-                  aria-label={`${t.name}环境`}
+                  title={`${t.name} 분위기`}
+                  aria-label={`${t.name} 분위기`}
                   aria-pressed={time === t.id}
                 >
                   <t.icon size={16} />
@@ -729,18 +729,18 @@ export default function App() {
             <div className="scene-tools">
               <IconButton
                 icon={Plus}
-                label="放大模型"
+                label="모델 확대"
                 onClick={() => sceneRef.current?.zoom(1.2)}
               />
               <IconButton
                 icon={Minus}
-                label="缩小模型"
+                label="모델 축소"
                 onClick={() => sceneRef.current?.zoom(1 / 1.2)}
               />
               <span />
               <IconButton
                 icon={RotateCcw}
-                label="重置视角"
+                label="시점 초기화"
                 onClick={() => {
                   setRoom("all");
                   setView("perspective");
@@ -749,43 +749,43 @@ export default function App() {
               />
               <IconButton
                 icon={MousePointer2}
-                label={showLabels ? "隐藏设备标签" : "显示设备标签"}
+                label={showLabels ? "기기 라벨 숨기기" : "기기 라벨 표시"}
                 active={showLabels}
                 onClick={() => setShowLabels((v) => !v)}
               />
-              <IconButton icon={Expand} label="全屏查看" onClick={fullscreen} />
+              <IconButton icon={Expand} label="전체 화면으로 보기" onClick={fullscreen} />
               <IconButton
                 icon={ArrowDownToLine}
-                label="保存空间快照"
+                label="공간 스냅샷 저장"
                 onClick={capture}
               />
             </div>
             <div className="scene-instructions">
               <MousePointer2 size={13} />
               <span className="desktop-hint">
-                拖动旋转<span>·</span>滚轮缩放<span>·</span>右键平移
+                드래그로 회전<span>·</span>휠로 확대·축소<span>·</span>오른쪽 버튼으로 평행 이동
               </span>
               <span className="touch-hint">
-                单指旋转<span>·</span>双指缩放与平移
+                한 손가락으로 회전<span>·</span>두 손가락으로 확대·축소와 평행 이동
               </span>
             </div>
             <div className="scene-caption">
               <span>INTERACTIVE RESIDENCE</span>
               <i />
-              <span>01 / 林间寓所</span>
+              <span>01 / 숲속 레지던스</span>
             </div>
           </div>
-          <section className="presets-section" aria-label="一键场景">
+          <section className="presets-section" aria-label="원클릭 장면">
             <div className="presets-heading">
               <div>
                 <h3>
-                  此刻，想怎样生活<span>？</span>
+                  지금, 어떻게 살고 싶으세요<span>？</span>
                 </h3>
-                <span>一键场景</span>
+                <span>원클릭 장면</span>
               </div>
               <button onClick={allLights}>
                 <Lightbulb size={14} />
-                {activeLights.length ? "全屋关灯" : "全屋开灯"}
+                {activeLights.length ? "전체 집 소등" : "전체 집 점등"}
               </button>
             </div>
             <div className="preset-grid">
@@ -814,27 +814,27 @@ export default function App() {
           </section>
           <footer className="space-footer">
             <span>
-              <i /> {activeDevices.length} 台设备开启 <b>/</b> {devices.length}{" "}
-              台可交互
+              <i /> {activeDevices.length} 대 기기 작동 중 <b>/</b> {devices.length}{" "}
+              대 조작 가능
             </span>
-            <span>每一个小细节，都是家的温度。</span>
+            <span>작은 디테일 하나하나가 집의 온기예요.</span>
           </footer>
         </section>
 
         <aside
           id="device-panel"
           className={`control-sidebar ${mobilePanel ? "mobile-open" : ""}`}
-          aria-label="设备控制面板"
+          aria-label="기기 제어 패널"
         >
           <div className="panel-title">
             <div>
               <SlidersHorizontal size={17} />
-              <h2>空间控制</h2>
+              <h2>공간 제어</h2>
             </div>
             <span>SMART HOME</span>
             <button
               className="mobile-close icon-button"
-              aria-label="收起设备面板"
+              aria-label="기기 패널 접기"
               onClick={() => setMobilePanel(false)}
             >
               <X size={20} />
@@ -844,7 +844,7 @@ export default function App() {
             <div>
               <span>
                 <Sun size={13} />
-                亮灯
+                켜진 조명
               </span>
               <strong>
                 {String(activeLights.length).padStart(2, "0")}
@@ -855,7 +855,7 @@ export default function App() {
             <div>
               <span>
                 <Zap size={13} />
-                模拟功率
+                시뮬레이션 소비 전력
               </span>
               <strong>
                 {(power / 1000).toFixed(2)}
@@ -877,34 +877,34 @@ export default function App() {
             ) : (
               <div className="select-prompt">
                 <MousePointer2 size={30} />
-                <h3>让家回应你</h3>
+                <h3>집이 당신에게 반응하게</h3>
                 <p>
-                  点选模型中的灯光或家电，
+                  모델 속 조명이나 가전을 선택하고,
                   <br />
-                  在这里调整它的状态。
+                  여기에서 상태를 조절하세요.
                 </p>
               </div>
             )}
             <section className="device-directory">
               <div className="directory-heading">
                 <h3>
-                  {room === "all" ? "全屋设备" : `${activeRoom.name}设备`}
+                  {room === "all" ? "전체 집 기기" : `${activeRoom.name} 기기`}
                 </h3>
                 <span>
                   {
                     devices.filter((d) => room === "all" || d.room === room)
                       .length
                   }{" "}
-                  台
+                  대
                 </span>
               </div>
-              <div className="device-tabs" role="group" aria-label="设备类型">
+              <div className="device-tabs" role="group" aria-label="기기 유형">
                 <button
                   className={category === "light" ? "selected" : ""}
                   onClick={() => setCategory("light")}
                 >
                   <Lightbulb size={14} />
-                  灯光
+                  조명
                   <span>
                     {
                       devices.filter(
@@ -920,7 +920,7 @@ export default function App() {
                   onClick={() => setCategory("appliance")}
                 >
                   <Settings2 size={14} />
-                  家电
+                  가전
                   <span>
                     {
                       devices.filter(
@@ -943,7 +943,7 @@ export default function App() {
                       <button
                         className="device-row-main"
                         onClick={() => selectDevice(d.id)}
-                        aria-label={`控制${d.name}`}
+                        aria-label={`${d.name} 제어`}
                       >
                         <span className={`device-row-icon ${d.on ? "on" : ""}`}>
                           <Icon size={18} strokeWidth={1.65} />
@@ -953,9 +953,9 @@ export default function App() {
                           <small>
                             {d.on
                               ? d.type === "light"
-                                ? `亮度 ${d.value}%`
-                                : "已开启"
-                              : "已关闭"}
+                                ? `밝기 ${d.value}%`
+                                : "켜짐"
+                              : "꺼짐"}
                             <i>·</i>
                             {rooms.find((r) => r.id === d.room)?.name}
                           </small>
@@ -963,9 +963,9 @@ export default function App() {
                       </button>
                       <button
                         className={`device-power ${d.on ? "on" : ""}`}
-                        aria-label={`${d.on ? "关闭" : "开启"}${d.name}`}
+                        aria-label={`${d.on ? "끄기" : "켜기"} ${d.name}`}
                         onClick={() => toggleDevice(d.id)}
-                        title={d.on ? "关闭" : "开启"}
+                        title={d.on ? "끄기" : "켜기"}
                       >
                         <Power size={14} />
                       </button>
@@ -974,7 +974,7 @@ export default function App() {
                 })}
                 {filtered.length === 0 && (
                   <p className="empty-devices">
-                    此空间暂无{category === "light" ? "灯光" : "家电"}设备
+                    이 공간에는 아직 {category === "light" ? "조명" : "가전"} 기기가 없어요
                   </p>
                 )}
               </div>
@@ -982,7 +982,7 @@ export default function App() {
           </div>
           <div className="panel-footer">
             <span className="tiny-dot" />
-            本地交互演示<span>状态自动保存</span>
+            로컬 인터랙티브 데모<span>상태 자동 저장</span>
           </div>
         </aside>
       </main>
@@ -993,7 +993,7 @@ export default function App() {
         onClick={() => setMobilePanel((v) => !v)}
       >
         <SlidersHorizontal size={18} />
-        设备控制<span>{activeDevices.length}</span>
+        기기 제어<span>{activeDevices.length}</span>
       </button>
       {toast && (
         <div className="toast" role="status">
@@ -1018,12 +1018,12 @@ export default function App() {
               HABITAT / {modal === "plan" ? "FLOOR PLAN" : "A LITTLE GUIDANCE"}
             </span>
             <h2 id="dialog-title">
-              {modal === "plan" ? "林间寓所 · 户型图" : "探索家的另一种方式"}
+              {modal === "plan" ? "숲속 레지던스 · 평면도" : "집을 탐험하는 또 다른 방법"}
             </h2>
           </div>
           <IconButton
             icon={X}
-            label="关闭弹窗"
+            label="팝업 닫기"
             onClick={() => setModal(null)}
           />
         </div>
@@ -1032,11 +1032,11 @@ export default function App() {
             <img
               className="floor-plan"
               src="./floorplan.svg"
-              alt="108平方米原创示例户型图：主卧、书房、餐厨、卫浴、客厅与阳台的位置和尺寸"
+              alt="108제곱미터 오리지널 예시 평면도: 안방, 서재, 주방·다이닝, 욕실, 거실과 발코니의 위치와 크기"
             />
             <p className="dialog-note">
-              原创示例户型 · 12 × 9 m ·
-              非实际测绘。可根据真实户型与照片定制模型。
+              오리지널 예시 평형 · 12 × 9m ·
+              실제 측량 결과가 아니에요. 실제 평형과 사진으로 모델을 맞춤 제작할 수 있습니다.
             </p>
           </>
         ) : (
@@ -1045,23 +1045,23 @@ export default function App() {
               {[
                 {
                   icon: MousePointer2,
-                  title: "自由探索",
-                  text: "鼠标左键拖动旋转，滚轮缩放，右键拖动平移。触屏可单指旋转、双指缩放或平移。",
+                  title: "자유 탐험",
+                  text: "마우스 왼쪽 버튼으로 드래그해 회전하고, 휠로 확대·축소, 오른쪽 버튼으로 드래그해 평행 이동하세요. 터치 화면에서는 한 손가락으로 회전하고 두 손가락으로 확대·축소 또는 평행 이동할 수 있어요.",
                 },
                 {
                   icon: Lightbulb,
-                  title: "点选与控制",
-                  text: "点击三维模型里的家电、灯具或设备标签，即可调节开关、亮度、色温和运行模式。也可使用设备列表。",
+                  title: "선택과 제어",
+                  text: "3D 모델 속 가전, 조명 또는 기기 라벨을 클릭하면 전원, 밝기, 색온도, 작동 모드를 조절할 수 있어요. 기기 목록을 사용해도 됩니다.",
                 },
                 {
                   icon: EyeOff,
-                  title: "让视野更开阔",
-                  text: "智能隐墙随观察方向隐藏前景墙壁。点击按钮可切换完整墙体或隐藏全部墙体。",
+                  title: "시야가 더 넓어져요",
+                  text: "스마트 히든 월이 보는 방향에 따라 앞쪽 벽을 숨깁니다. 버튼을 눌러 벽 전체 보기 또는 전체 벽 숨기기로 전환하세요.",
                 },
                 {
                   icon: Sunset,
-                  title: "感受不同氛围",
-                  text: "选择日光、暮色或夜晚观察灯光。每个房间的多盏灯可独立控制，也可以一键应用生活场景。",
+                  title: "다양한 분위기를 느껴 보세요",
+                  text: "낮, 노을, 밤 중에서 골라 조명을 살펴보세요. 각 방의 여러 조명을 개별로 제어할 수도, 원클릭으로 생활 장면을 적용할 수도 있어요.",
                 },
               ].map((h) => (
                 <div key={h.title}>
@@ -1072,7 +1072,7 @@ export default function App() {
               ))}
             </div>
             <p className="dialog-note">
-              此项目为本地模拟体验，不连接真实家电。设置仅保存在当前浏览器；清除浏览器数据会恢复默认状态。
+              이 프로젝트는 로컬 시뮬레이션 체험으로, 실제 가전과 연결되지 않습니다. 설정은 현재 브라우저에만 저장되며, 브라우저 데이터를 지우면 기본 상태로 돌아갑니다.
             </p>
             <button
               className="reset-demo"
@@ -1080,12 +1080,12 @@ export default function App() {
                 setDevices(initialDevices.map((d) => ({ ...d })));
                 setActivePreset(null);
                 setTime("day");
-                setToast("已恢复默认设备状态");
+                setToast("기본 기기 상태로 복원했습니다");
                 setModal(null);
               }}
             >
               <RotateCcw size={15} />
-              恢复演示初始状态
+              데모 초기 상태로 복원
             </button>
           </>
         )}

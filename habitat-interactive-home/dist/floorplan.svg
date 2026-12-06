@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="940" viewBox="0 0 1120 940" role="img" aria-labelledby="title desc">
-  <title id="title">栖居 Habitat · 108 平方米示例户型</title>
-  <desc id="desc">12 米乘 9 米的原创示例户型，包含主卧、书房、客厅、餐厨、卫浴和阳台。分区和交互三维模型的平面坐标一致。</desc>
+  <title id="title">둥지 Habitat · 108제곱미터 예시 평형</title>
+  <desc id="desc">가로 12미터, 세로 9미터의 오리지널 예시 평형으로 안방, 서재, 거실, 주방·다이닝, 욕실, 발코니를 담았습니다. 구역은 인터랙티브 3D 모델의 평면 좌표와 일치합니다.</desc>
   <defs>
     <pattern id="wood" width="72" height="18" patternUnits="userSpaceOnUse"><rect width="72" height="18" fill="#e9ddcd"/><path d="M0 18H72M36 0V18" stroke="#d9c9b6" stroke-width=".7"/></pattern>
     <pattern id="tile" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#e3e6df"/><path d="M0 30V0H30" fill="none" stroke="#cbd1c7" stroke-width=".7"/></pattern>
     <style>text{font-family:Inter,'Segoe UI','Microsoft YaHei',sans-serif}.room{font-size:19px;fill:#35463c;font-weight:600;letter-spacing:2px}.sub{font-size:12px;fill:#7b847c}.dim{font-size:13px;fill:#6a756e}.furniture{stroke:#a99e90;stroke-width:1.2}.rule{stroke:#a1aba3;stroke-width:1;fill:none}</style>
   </defs>
   <rect width="1120" height="940" fill="#f6f5ee"/>
-  <text x="90" y="75" font-size="15" font-weight="600" fill="#668173" letter-spacing="6">HABITAT / 栖居</text>
-  <text x="90" y="124" font-size="34" font-weight="600" fill="#273e31">家的另一种视角</text>
+  <text x="90" y="75" font-size="15" font-weight="600" fill="#668173" letter-spacing="6">HABITAT / 둥지</text>
+  <text x="90" y="124" font-size="34" font-weight="600" fill="#273e31">집을 보는 또 다른 시선</text>
   <text x="90" y="153" font-size="13" fill="#879087">ORIGINAL CONCEPT FLOOR PLAN · 108 m²</text>
-  <text x="1030" y="112" text-anchor="end" font-size="14" fill="#6d8172">示例户型 / 01</text>
+  <text x="1030" y="112" text-anchor="end" font-size="14" fill="#6d8172">예시 평형 / 01</text>
   <path d="M90 177H1030" stroke="#dedfd5"/>
   <!-- Model coordinates: x = -6…6 m, z = -4.5…4.5 m; scale 60 px/m. -->
   <g transform="translate(180 265)">
@@ -86,12 +86,12 @@
     <g stroke="#afc5c0" stroke-width="8"><path d="M0 87V222M306 0H431M570 540H635"/></g>
     <g stroke="#f3f5ef" stroke-width="2"><path d="M0 87V222M306 0H431M570 540H635"/></g>
     <g text-anchor="middle">
-      <text class="room" x="120" y="230">主卧</text><text class="sub" x="120" y="250">4.0 × 5.1 m</text>
-      <text class="room" x="369" y="137">书房</text><text class="sub" x="369" y="159">4.3 × 3.7 m</text>
-      <text class="room" x="369" y="297">客厅</text><text class="sub" x="369" y="319">4.3 × 5.3 m</text>
-      <text class="room" x="597" y="189">餐厨</text><text class="sub" x="597" y="211">3.7 × 7.0 m</text>
-      <text class="room" x="146" y="375">卫浴</text><text class="sub" x="146" y="397">4.0 × 3.9 m</text>
-      <text class="room" x="591" y="475">阳台</text><text class="sub" x="591" y="496">3.7 × 2.0 m</text>
+      <text class="room" x="120" y="230">안방</text><text class="sub" x="120" y="250">4.0 × 5.1 m</text>
+      <text class="room" x="369" y="137">서재</text><text class="sub" x="369" y="159">4.3 × 3.7 m</text>
+      <text class="room" x="369" y="297">거실</text><text class="sub" x="369" y="319">4.3 × 5.3 m</text>
+      <text class="room" x="597" y="189">주방·다이닝</text><text class="sub" x="597" y="211">3.7 × 7.0 m</text>
+      <text class="room" x="146" y="375">욕실</text><text class="sub" x="146" y="397">4.0 × 3.9 m</text>
+      <text class="room" x="591" y="475">발코니</text><text class="sub" x="591" y="496">3.7 × 2.0 m</text>
     </g>
     <g class="rule">
       <path d="M0 -16V-54M720 -16V-54M0 -44H720M-5 -49L5 -39M715 -49L725 -39"/>
@@ -106,6 +106,6 @@
     <g transform="translate(788 24)"><path d="M0 25V-12M-8 0L0 -17L8 0" fill="none" stroke="#728676" stroke-width="1.6"/><text x="0" y="-29" text-anchor="middle" fill="#728676" font-size="12">N</text></g>
   </g>
   <path d="M90 902H1030" stroke="#dedfd5"/>
-  <text x="90" y="926" font-size="11" fill="#879087">原创演示户型 · 分区尺寸为示意，不作为施工图 · 三维家具与设备均为程序化模型</text>
+  <text x="90" y="926" font-size="11" fill="#879087">오리지널 데모 평형 · 구역 크기는 예시이며 시공 도면이 아닙니다 · 3D 가구와 기기는 모두 프로그래밍 방식의 모델입니다</text>
   <text x="1030" y="926" text-anchor="end" font-size="11" fill="#879087">12.0 × 9.0 m / 108 m²</text>
 </svg>

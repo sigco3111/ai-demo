@@ -180,7 +180,7 @@ function topology() {
 }
 
 function showLogs() {
-  openModal('운전 기록', `<div class="log-toolbar"><p class="modal-intro">이번 세션의 매개변수 조정과 조작을 기록합니다.</p><button class="detail-button" id="export-logs">${icon('download')}CSV보내기</button></div><div class="log-list">${logEntries.map(entry => `<div><time>${entry.time}</time><span class="online-dot"></span><p>${entry.text}</p></div>`).join('')}</div>`, 'OPERATIONS / SESSION LOG');
+  openModal('운전 기록', `<div class="log-toolbar"><p class="modal-intro">이번 세션의 매개변수 조정과 조작을 기록합니다.</p><button class="detail-button" id="export-logs">${icon('download')}CSV내보내기</button></div><div class="log-list">${logEntries.map(entry => `<div><time>${entry.time}</time><span class="online-dot"></span><p>${entry.text}</p></div>`).join('')}</div>`, 'OPERATIONS / SESSION LOG');
   $('#export-logs').addEventListener('click', () => {
     const csv = '﻿시뮬레이션 시간,이벤트\n' + logEntries.map(entry => `${entry.time},"${entry.text.replaceAll('"', '""')}"`).join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
@@ -189,7 +189,7 @@ function showLogs() {
     a.download = 'H2-NEXUS-운전기록.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast('운전 기록보내기 완료');
+    toast('운전 기록내보내기 완료');
   });
 }
 

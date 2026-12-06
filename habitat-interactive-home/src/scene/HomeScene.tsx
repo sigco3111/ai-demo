@@ -99,7 +99,7 @@ function tvTexture(mode: string | undefined): THREE.CanvasTexture {
     canvas.width,
     canvas.height,
   );
-  if (mode === "电影") {
+  if (mode === "영화") {
     gradient.addColorStop(0, "#151927");
     gradient.addColorStop(0.45, "#273552");
     gradient.addColorStop(1, "#8c4c52");
@@ -246,7 +246,7 @@ const HomeScene = forwardRef<SceneHandle, HomeSceneProps>(
         });
       } catch {
         setError(
-          "当前浏览器无法启用 3D 图形。请开启浏览器硬件加速，或使用新版 Chrome / Edge 打开。",
+          "현재 브라우저에서는 3D 그래픽을 사용할 수 없습니다. 브라우저 하드웨어 가속을 켜거나 최신 Chrome / Edge로 열어 주세요.",
         );
         propsRef.current.onReady();
         return;
@@ -277,7 +277,7 @@ const HomeScene = forwardRef<SceneHandle, HomeSceneProps>(
       environmentGenerator.dispose();
       renderer.domElement.setAttribute(
         "aria-label",
-        "可交互三维家居模型，拖动旋转，滚轮缩放，点击家电进行控制",
+        "상호작용 가능한 3D 홈 모델. 드래그로 회전하고 휠로 확대·축소하며, 가전을 클릭해 제어하세요",
       );
       renderer.domElement.setAttribute("role", "img");
       Object.assign(renderer.domElement.style, {
@@ -303,7 +303,7 @@ const HomeScene = forwardRef<SceneHandle, HomeSceneProps>(
         const element = document.createElement("button");
         element.type = "button";
         element.dataset.deviceLabel = device.id;
-        element.setAttribute("aria-label", `控制${device.name}`);
+        element.setAttribute("aria-label", `${device.name} 제어`);
         Object.assign(element.style, {
           position: "absolute",
           left: "0",
@@ -729,7 +729,7 @@ const HomeScene = forwardRef<SceneHandle, HomeSceneProps>(
       function contextLost(event: Event) {
         event.preventDefault();
         renderLoop.setActive(false);
-        setError("3D 图形连接已中断，请刷新页面重新进入你的家。");
+        setError("3D 그래픽 연결이 끊어졌어요. 페이지를 새로 고쳐 집으로 다시 들어와 주세요.");
       }
       function visibilityChanged() {
         renderLoop.setActive(
@@ -949,15 +949,15 @@ const HomeScene = forwardRef<SceneHandle, HomeSceneProps>(
           const lightColor = temperatureColor(device.temperature);
           if (device.type === "tv") {
             const mode =
-              device.mode === "电影" || device.mode === "音乐"
+              device.mode === "영화" || device.mode === "음악"
                 ? device.mode
-                : "艺术画廊";
+                : "아트 갤러리";
             if (mode !== appliedTvMode) {
-              if (mode !== "艺术画廊" && !tvModeTextures.has(mode))
+              if (mode !== "아트 갤러리" && !tvModeTextures.has(mode))
                 tvModeTextures.set(mode, tvTexture(mode));
               (emissionSurfaces.get(device.id) ?? []).forEach((surface) => {
                 const texture =
-                  mode === "艺术画廊"
+                  mode === "아트 갤러리"
                     ? surface.baseMap
                     : tvModeTextures.get(mode)!;
                 surface.material.map = texture;
@@ -1209,7 +1209,7 @@ const HomeScene = forwardRef<SceneHandle, HomeSceneProps>(
             }}
           >
             <strong style={{ fontSize: 20, marginBottom: 12 }}>
-              暂时无法打开三维空间
+              지금은 3D 공간을 열 수 없어요
             </strong>
             <p style={{ maxWidth: 330, fontSize: 14, lineHeight: 1.8 }}>
               {error}
