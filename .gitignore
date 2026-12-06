@@ -3,3 +3,4 @@
 /audit-github-entry/
 /test-results/
 *.log
+/teardown/

@@ -101,7 +101,7 @@ test('opaque assembled chest armor exposes the actual spinning flywheel on both 
 test('the fixed rib frame clears the complete swept volume of both flywheel faces', () => {
   const rex = createRex();
   rex.update(poseRex(0));
-  const frame = rex.systems.core.find(m => m.group.name === '脊柱承力框架');
+  const frame = rex.systems.core.find(m => m.group.name === '척추 지지 프레임');
   const rotor = rex.modules.find(m => m.role === 'reactor-rotor');
   const center = rotor.group.getWorldPosition(new THREE.Vector3());
   const point = new THREE.Vector3();
