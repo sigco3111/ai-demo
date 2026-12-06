@@ -6,28 +6,28 @@ export const SHOTS = Object.freeze(
   [
     {
       id: "following",
-      title: "尾随",
+      title: "추적",
       subtitle: "SWALLOW · FOLLOW",
       start: 0,
       end: 6,
     },
     {
       id: "scissors",
-      title: "剪刀",
+      title: "가위",
       subtitle: "SWALLOW · SCISSORS",
       start: 6,
       end: 12,
     },
     {
       id: "turn",
-      title: "回旋",
+      title: "선회",
       subtitle: "SWALLOW · TURN",
       start: 12,
       end: 18,
     },
     {
       id: "spiral-dive",
-      title: "俯冲",
+      title: "급강하",
       subtitle: "SWALLOW · SPIRAL DIVE",
       start: 18,
       end: 24,

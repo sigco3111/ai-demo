@@ -29,7 +29,7 @@ test("reference shell has unobtrusive keyboard-accessible control reveal and dyn
   assert.match(html, /id="shot-count"/);
   assert.match(html, /just breathe\./);
   const main = readFileSync("src/main.js", "utf8");
-  assert.doesNotMatch(main, /共 1 分 12 秒/);
+  assert.doesNotMatch(main, /총 1분 12초/);
   assert.match(main, /profile\.duration/);
 });
 

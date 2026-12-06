@@ -84,7 +84,7 @@ function syncPlayback() {
   document.body.classList.toggle("is-paused", player.paused);
   $("play-toggle").setAttribute(
     "aria-label",
-    player.paused ? "播放飞行" : "暂停飞行",
+    player.paused ? "비행 재생" : "비행 일시 정지",
   );
   $("play-toggle").setAttribute("aria-pressed", String(player.paused));
   audio.setPlaying(sceneAvailable && !player.paused && !document.hidden);
@@ -105,16 +105,16 @@ function syncPilot() {
   $("pilot-help").dataset.boundary = String(boundary);
   $("pilot-help").dataset.controlMode = pilot.engaged ? "manual" : "auto";
   const needsFocus = document.activeElement?.matches?.("input,textarea,select,[contenteditable],iframe");
-  const position = `${pilot.x < 0 ? "左" : "右"} ${Math.abs(pilot.x).toFixed(1)} · ${pilot.y < 0 ? "下" : "上"} ${Math.abs(pilot.y).toFixed(1)} m`;
+  const position = `${pilot.x < 0 ? "왼쪽" : "오른쪽"} ${Math.abs(pilot.x).toFixed(1)} · ${pilot.y < 0 ? "아래" : "위"} ${Math.abs(pilot.y).toFixed(1)} m`;
   $("pilot-status").textContent = player.paused
-    ? "已暂停 · 播放后驾驶"
+    ? "일시 정지됨 · 재생 후 조종"
     : needsFocus
-      ? "点回画面，即可继续驾驶"
+      ? "화면을 다시 누르면 조종을 계속할 수 있습니다"
       : boundary
-        ? "已到移动边界 · 反向移动 / G 回航"
+        ? "이동 경계에 도달 · 반대로 이동 / G 귀항"
         : pilot.active
-          ? `${mode === "orbit" ? "自由视角" : "稳定尾随"} · ${position}`
-          : "自动巡航 · 按键接管";
+          ? `${mode === "orbit" ? "자유 시점" : "안정 추적"} · ${position}`
+          : "자동 순항 · 키를 눌러 인계";
 }
 
 function resetPilot() {
@@ -189,7 +189,7 @@ async function selectMusicSource(source) {
     await music.setVolume(volume);
     await music.setPlaying(sceneAvailable && !player.paused && !document.hidden);
   } catch {
-    toast("音源切换失败，请重新开启配乐");
+    toast("음원 전환에 실패했습니다. 음악을 다시 켜 주세요");
   } finally {
     musicBusy = false;
     syncDock();
@@ -212,14 +212,14 @@ async function toggleMusic() {
     toast(
       enabled
         ? player.paused
-          ? "配乐已开启，播放飞行时响起"
+          ? "음악이 켜졌습니다. 비행 재생 시 울립니다"
           : musicSource === "original"
-            ? "rumination · BAANDIT! · 官方播放器已开启"
-            : "视频片段 · 15.44 秒循环"
-        : "配乐已关闭",
+            ? "rumination · BAANDIT! · 공식 플레이어가 켜졌습니다"
+            : "영상 클립 · 15.44초 루프"
+        : "음악을 껐습니다",
     );
   } catch {
-    toast("配乐未能启动，请重试；原曲需联网，也可切换到视频片段");
+    toast("음악을 시작하지 못했습니다. 다시 시도해 주세요. 원곡은 네트워크가 필요하며 영상 클립으로 전환할 수도 있습니다");
   } finally {
     musicBusy = false;
     syncDock();
@@ -252,11 +252,11 @@ function setMode(nextMode) {
     lastOrbitTarget.copy(red.position);
     camera.up.set(0, 1, 0);
     controls.update();
-    $("interaction-hint").textContent = "拖动 旋转 · 滚轮 缩放 · 空格 暂停飞行";
-    toast("自由视角 · 拖动旋转，滚轮缩放");
+    $("interaction-hint").textContent = "드래그 회전 · 휠 확대·축소 · 스페이스 비행 일시 정지";
+    toast("자유 시점 · 드래그로 회전, 휠로 확대·축소");
   } else {
     $("interaction-hint").textContent =
-      "空格 暂停 · 拖动时间轴，重温每一次交错";
+      "스페이스 일시 정지 · 타임라인을 드래그해 매번의 교차를 다시 보세요";
   }
   syncDock();
 }
@@ -293,14 +293,14 @@ async function toggleSound() {
     $("sound-toggle").setAttribute("aria-pressed", String(enabled));
     $("sound-toggle").setAttribute(
       "aria-label",
-      enabled ? "关闭引擎音效" : "开启引擎音效",
+      enabled ? "엔진 음향 끄기" : "엔진 음향 켜기",
     );
     $("sound-toggle").title = enabled
-      ? "关闭引擎音效（M）"
-      : "开启引擎音效（M）";
-    toast(enabled ? "引擎与海风，已开启" : "音效已关闭");
+      ? "엔진 음향 끄기(M)"
+      : "엔진 음향 켜기(M)";
+    toast(enabled ? "엔진과 바닷바람, 켜졌습니다" : "음향을 껐습니다");
   } catch {
-    toast("当前浏览器无法启用音效，请检查声音权限");
+    toast("이 브라우저에서는 음향을 켤 수 없습니다. 소리 권한을 확인해 주세요");
   } finally {
     soundBusy = false;
   }
@@ -311,9 +311,9 @@ async function toggleFullscreen() {
     if (document.fullscreenElement) await document.exitFullscreen();
     else if (document.documentElement.requestFullscreen)
       await document.documentElement.requestFullscreen();
-    else toast("此浏览器暂不支持全屏");
+    else toast("이 브라우저는 아직 전체 화면을 지원하지 않습니다");
   } catch {
-    toast("无法进入全屏，请在浏览器中打开体验");
+    toast("전체 화면에 진입할 수 없습니다. 브라우저에서 열어 체험해 주세요");
   }
 }
 
@@ -325,10 +325,10 @@ function applyQuality() {
   referenceEffects?.setQuality(quality);
   animeRenderer?.resize(innerWidth, innerHeight, quality);
   $("quality-toggle").innerHTML =
-    `${quality === "high" ? "高画质" : "流畅"} <span>⌄</span>`;
+    `${quality === "high" ? "고화질" : "원활"} <span>⌄</span>`;
   $("quality-toggle").setAttribute(
     "aria-label",
-    quality === "high" ? "切换为流畅画质" : "切换为高画质",
+    quality === "high" ? "원활한 화질로 전환" : "고화질로 전환",
   );
 }
 
@@ -455,7 +455,7 @@ function updateScene(delta) {
   const wasEngaged = pilot?.engaged;
   pilot?.update(delta, pilotInput?.sample(delta) || { x: 0, y: 0 }, !player.paused);
   if (pilot?.engaged && !wasEngaged) {
-    toast(mode === "orbit" ? "已接管 · 自由视角驾驶 · G 回航" : "已接管 · 稳定尾随 · G 返回电影航线");
+    toast(mode === "orbit" ? "인계됨 · 자유 시점 조종 · G 귀항" : "인계됨 · 안정 추적 · G 영화 항로로 복귀");
     syncDock();
   }
   // OrbitControls may rotate/damp later in this render. Keep the aircraft and
@@ -518,7 +518,7 @@ function updateScene(delta) {
   );
   $("timeline").setAttribute(
     "aria-valuetext",
-    `${formatTime(player.time)}，共 ${formatTime(DURATION)}`,
+    `${formatTime(player.time)} / 총 ${formatTime(DURATION)}`,
   );
   const shotIndex = cameraFrame.shotIndex;
   if (lastShot !== shotIndex) {
@@ -569,7 +569,7 @@ function bindControls() {
   $("shot-count").textContent = String(SHOTS.length).padStart(2, "0");
   $("chapters").style.gridTemplateColumns = `repeat(${SHOTS.length}, 1fr)`;
   $("scene-version").href = isReference ? "?scene=classic" : "./";
-  $("scene-version").textContent = isReference ? "日间空战 ↗" : "夕空飞行 ↗";
+  $("scene-version").textContent = isReference ? "낮 공중전 ↗" : "석양 하늘 비행 ↗";
   if (isReference) {
     canvas.tabIndex = 0;
     canvas.setAttribute("aria-describedby", "pilot-help");
@@ -579,7 +579,7 @@ function bindControls() {
     const returnToRoute = () => {
       if (!sceneAvailable) return;
       resetPilot();
-      toast("已回到自动航线");
+      toast("자동 항로로 돌아왔습니다");
     };
     pilotInput = bindPilotInput(document, window, {
       canControl: () =>
@@ -588,28 +588,28 @@ function bindControls() {
       onChange: syncPilot,
     });
     $("pilot-reset").addEventListener("click", returnToRoute);
-    document.title = "夕空飞行 · Just breathe";
+    document.title = "석양 하늘 비행 · Just breathe";
     canvas.setAttribute(
       "aria-label",
-      "奶油白单翼机穿越紫色夕阳云海的三维飞行场景",
+      "크림 화이트 단엽기가 보라색 석양 구름 바다를 가로지르는 3D 비행 장면",
     );
-    $("notes-title").textContent = "跟随夕阳，穿过云海";
+    $("notes-title").textContent = "석양을 따라 구름 바다를 지나세요";
     $("notes-intro").textContent =
-      "根据你提供的视频重新设计：奶油白单翼机、紫色立体云群、橙金夕阳，以及贴近机尾的滚转跟随镜头。场景由 Web3D 实时渲染，并非视频背景。";
+      "보내 주신 영상을 바탕으로 다시 디자인했습니다. 크림 화이트 단엽기, 보라색 입체 구름 떼, 주황빛 석양, 그리고 꼬리에 바짝 붙는 롤 추적 카메라. 장면은 Web3D 실시간 렌더링이며 영상 배경이 아닙니다.";
     $("notes-details").innerHTML =
-      "<div><dt>单翼机与翼尖气流</dt><dd>低置椭圆机翼、圆形翼徽、三色尾舵和透明翼尖气流。模型和材质均本地生成。</dd></div><div><dt>夕空里的四段动作</dt><dd>尾随、剪刀、回旋、俯冲组成 24 秒连续循环；自由视角可拖动观察。</dd></div><div><dt>原版本仍然保留</dt><dd>点击上方「日间空战」可返回双机与亚得里亚海的晴天场景。</dd></div>";
+      "<div><dt>단엽기와 날개 끝 기류</dt><dd>낮게 단 타원형 주날개, 원형 날개 문장, 삼색 수직미익과 투명한 날개 끝 기류. 모델과 재질은 모두 로컬에서 생성합니다.</dd></div><div><dt>석양 하늘의 네 동작</dt><dd>추적, 가위, 선회, 급강하가 24초 연속 루프를 이룹니다. 자유 시점에서 드래그해 볼 수 있습니다.</dd></div><div><dt>원래 버전도 그대로</dt><dd>위의 「낮 공중전」을 누르면 두 비행기와 아드리아해의 맑은 장면으로 돌아갑니다.</dd></div>";
     $("notes-details").insertAdjacentHTML(
       "beforeend",
-      "<div><dt>rumination · BAANDIT!</dt><dd>视频里的原曲已识别，默认通过艺术家在 SoundCloud 发布的官方播放器在线播放，约 1 分 56 秒；不是电影《红猪》的原声。点击配乐按钮或按 P 开关，暂停飞行时配乐暂停。若浏览器限制自动播放，请点播放器播放键。可切换到本地 15.44 秒视频片段。引擎声由 M 单独控制。</dd></div>",
+      "<div><dt>rumination · BAANDIT!</dt><dd>영상 속 원곡을 식별했으며, 기본으로 아티스트가 SoundCloud에 공개한 공식 플레이어로 온라인 재생합니다. 약 1분 56초이고 영화 《붉은 돼지》 사운드트랙이 아닙니다. 음악 버튼을 누르거나 P를 눌러 켜고 끄며, 비행을 멈추면 음악도 멈춥니다. 브라우저가 자동 재생을 막으면 플레이어의 재생 버튼을 눌러 주세요. 로컬 15.44초 영상 클립으로 전환할 수 있습니다. 엔진 소리는 M으로 따로 제어합니다.</dd></div>",
     );
     $("notes-disclaimer").textContent =
-      "模型与环境由程序生成。原曲通过官方播放器流播，备用片段来自你提供的视频；未下载或再分发原曲整首音频。音乐权利归原作者所有，公开部署前请核实适用授权。";
+      "모델과 환경은 프로그램으로 생성했습니다. 원곡은 공식 플레이어로 스트리밍하고 예비 클립은 보내 주신 영상에서 가져왔으며, 원곡 전체 오디오를 다운로드하거나 재배포하지 않았습니다. 음악 권리는 원작자에게 있으니 공개 배포 전에 적용 라이선스를 확인해 주세요.";
     $("notes-details").insertAdjacentHTML(
       "beforeend",
-      "<div><dt>亲手驾驶</dt><dd>WASD 或方向键均可短按或长按。按键后平滑进入稳定尾随视角，左右侧倾移动、上下俯仰移动，松手快速停稳。范围扩大到左右 20 米、上下 12 米，到达边界会提示。G 或「回到航线」恢复电影航线；暂停、切换分镜、机位或重播时按键会释放。仍是电影航线附近的辅助驾驶，并非无限自由飞行。</dd></div>",
+      "<div><dt>직접 조종</dt><dd>WASD 또는 방향키를 짧게 또는 길게 누를 수 있습니다. 키를 누르면 부드럽게 안정 추적 시점으로 들어가 좌우 기울여 이동, 상하 피치 이동하며 손을 떼면 빠르게 안정됩니다. 범위는 좌우 20미터, 상하 12미터로 넓혔고 경계에 닿으면 알려줍니다. G 또는 「항로로 돌아가기」로 영화 항로를 복구합니다. 일시 정지, 컷·카메라 전환이나 다시 재생 때 키 입력은 해제됩니다. 영화 항로 주변의 보조 조종이며 무제한 자유 비행은 아닙니다.</dd></div>",
     );
     $("notes-shortcuts").textContent = "1–4";
-    $("loading-copy").textContent = "等一束光，穿过云海。";
+    $("loading-copy").textContent = "한 줄기 빛이 구름 바다를 지나기를.";
     sunsetDock = bindSunsetControls(document, {
       togglePlayback,
       restart: () => $("restart").click(),
@@ -630,7 +630,7 @@ function bindControls() {
   const setControls = (shown) => {
     document.body.classList.toggle("controls-open", shown);
     $("controls-toggle").setAttribute("aria-expanded", String(shown));
-    $("controls-toggle").textContent = shown ? "收起控制" : "显示控制";
+    $("controls-toggle").textContent = shown ? "컨트롤 접기" : "컨트롤 보이기";
   };
   $("controls-toggle").addEventListener("click", () =>
     setControls(!document.body.classList.contains("controls-open")),
@@ -639,7 +639,7 @@ function bindControls() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "chapter";
-    button.setAttribute("aria-label", `分镜 ${index + 1}：${shot.title}`);
+    button.setAttribute("aria-label", `컷 ${index + 1}: ${shot.title}`);
     button.innerHTML = `<span class="chapter-number">${String(index + 1).padStart(2, "0")}</span><span class="chapter-title">${shot.title}<span class="chapter-english">${shot.subtitle}</span></span>`;
     button.addEventListener("click", () => jumpToShot(index));
     $("chapters").append(button);
@@ -650,7 +650,7 @@ function bindControls() {
     seek(0);
     player.paused = false;
     syncPlayback();
-    toast(isReference ? "再次飞向夕阳" : "重返亚得里亚海上空");
+    toast(isReference ? "다시 석양을 향해" : "아드리아해 상공으로 돌아가기");
   });
   $("timeline").addEventListener("input", (event) =>
     seek(Number(event.target.value)),
@@ -665,7 +665,7 @@ function bindControls() {
   document.addEventListener("fullscreenchange", () =>
     $("fullscreen-toggle").setAttribute(
       "aria-label",
-      document.fullscreenElement ? "退出全屏" : "进入全屏",
+      document.fullscreenElement ? "전체 화면 나가기" : "전체 화면 진입",
     ),
   );
   $("quality-toggle").addEventListener("click", () => {
@@ -673,8 +673,8 @@ function bindControls() {
     applyQuality();
     toast(
       quality === "high"
-        ? "高画质 · 更细腻的海与天空"
-        : "流畅画质 · 降低渲染负载",
+        ? "고화질 · 더 섬세한 바다와 하늘"
+        : "원활한 화질 · 렌더링 부하 낮추기",
     );
   });
   $("notes-open").addEventListener("click", () => {
@@ -723,8 +723,8 @@ function bindControls() {
       document.body.classList.toggle("ui-hidden");
       toast(
         document.body.classList.contains("ui-hidden")
-          ? "按 H 重新显示界面"
-          : "界面已显示",
+          ? "H를 눌러 인터페이스 다시 보이기"
+          : "인터페이스를 보입니다",
       );
     }
   });
@@ -749,7 +749,7 @@ function bindControls() {
     syncMusicPlayback(false);
     $("error-message").hidden = false;
     $("error-message").textContent =
-      "画面暂时中断。请刷新页面恢复飞行，或关闭其他占用显卡的标签页后重试。";
+      "화면이 잠시 끊겼습니다. 페이지를 새로 고쳐 비행을 복구하거나 그래픽 카드를 쓰는 다른 탭을 닫고 다시 시도해 주세요.";
   });
   bindSceneLifecycle(window, {
     suspend() {
@@ -828,5 +828,5 @@ try {
   $("loading").classList.add("ready");
   $("error-message").hidden = false;
   $("error-message").textContent =
-    "这片天空需要支持 WebGL 2 的浏览器。请使用最新版 Chrome、Edge 或 Safari，开启硬件加速后刷新页面。";
+    "이 하늘에는 WebGL 2를 지원하는 브라우저가 필요합니다. 최신 Chrome, Edge 또는 Safari에서 하드웨어 가속을 켜고 페이지를 새로 고쳐 주세요.";
 }

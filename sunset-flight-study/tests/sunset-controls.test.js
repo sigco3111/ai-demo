@@ -113,9 +113,9 @@ test("sunset dock reflects paused playback, camera, and independent soundtrack s
     doc.elements["sunset-play"].getAttribute("aria-pressed"),
     "true",
   );
-  assert.equal(doc.elements["sunset-play-label"].textContent, "播放");
-  assert.match(doc.elements["sunset-camera-label"].textContent, /自由/);
-  assert.match(doc.elements["music-status"].textContent, /暂停/);
+  assert.equal(doc.elements["sunset-play-label"].textContent, "재생");
+  assert.match(doc.elements["sunset-camera-label"].textContent, /자유/);
+  assert.match(doc.elements["music-status"].textContent, /일시 정지/);
   assert.equal(
     doc.elements["music-toggle"].getAttribute("aria-pressed"),
     "true",
@@ -130,12 +130,12 @@ test("sunset dock reflects paused playback, camera, and independent soundtrack s
   });
   assert.equal(doc.elements["music-toggle"].disabled, true);
   assert.equal(doc.elements["music-volume"].disabled, true);
-  assert.match(doc.elements["music-status"].textContent, /准备/);
+  assert.match(doc.elements["music-status"].textContent, /준비/);
   assert.equal(doc.elements["music-volume"].value, "60");
   dock.sync({ paused: false, mode: "pilot", musicEnabled: false,
     musicPlaying: false, musicVolume: 0.35, musicBusy: false });
-  assert.equal(doc.elements["sunset-camera-label"].textContent, "机位 · 驾驶");
-  assert.match(doc.elements["sunset-camera"].title, /G.*电影/);
+  assert.equal(doc.elements["sunset-camera-label"].textContent, "카메라 · 조종");
+  assert.match(doc.elements["sunset-camera"].title, /G.*영화/);
   dock.dispose();
 });
 
@@ -186,19 +186,19 @@ test("soundtrack UI identifies the original song and explicitly labels the clip 
       musicSource: "original",
       musicStatus: enabled ? "playing" : "idle",
     });
-    assert.match(doc.elements["music-status"].textContent, /原曲/);
+    assert.match(doc.elements["music-status"].textContent, /원곡/);
     assert.doesNotMatch(
       doc.elements["music-status"].textContent,
-      /原创|夕空小夜曲/,
+      /오리지널|석양 세레나데/,
     );
   }
   dock.sync({ musicSource: "clip", musicVolume: 0.35 });
-  assert.match(doc.elements["music-status"].textContent, /视频片段/);
+  assert.match(doc.elements["music-status"].textContent, /영상 클립/);
   assert.match(doc.elements["music-hint"].textContent, /15.44/);
   assert.equal(doc.elements["music-player-mount"].hidden, true);
   const main = readFileSync("src/main.js", "utf8");
   assert.ok(main.includes('from "./video-music.js"'));
-  assert.doesNotMatch(main, /原创配乐|48 秒原创|夕空小夜曲/);
+  assert.doesNotMatch(main, /오리지널 음악|48초 오리지널|석양 세레나데/);
   dock.dispose();
 });
 
@@ -208,15 +208,15 @@ test("official ready, paused and failed states never claim audio is playing", as
   const dock = bindSunsetControls(doc, {});
   const state = { musicSource: "original", musicEnabled: true, musicVolume: 0.35, musicPlaying: false };
   dock.sync({ ...state, musicStatus: "ready", musicTime: "00:00 / 01:56" });
-  assert.match(doc.elements["music-status"].textContent, /等待播放/);
-  assert.match(doc.elements["music-hint"].textContent, /播放键/);
+  assert.match(doc.elements["music-status"].textContent, /재생 대기/);
+  assert.match(doc.elements["music-hint"].textContent, /재생 버튼/);
   assert.equal(doc.elements["music-track-time"].textContent, "00:00 / 01:56");
   assert.equal(doc.elements["music-player-mount"].hidden, false);
   dock.sync({ ...state, paused: true, musicStatus: "ready" });
-  assert.match(doc.elements["music-status"].textContent, /暂停/);
+  assert.match(doc.elements["music-status"].textContent, /일시 정지/);
   dock.sync({ ...state, musicEnabled: false, musicStatus: "error" });
-  assert.match(doc.elements["music-status"].textContent, /连接失败/);
-  assert.match(doc.elements["music-hint"].textContent, /重试|视频片段/);
+  assert.match(doc.elements["music-status"].textContent, /연결 실패/);
+  assert.match(doc.elements["music-hint"].textContent, /시도|영상 클립/);
   dock.dispose();
 });
 

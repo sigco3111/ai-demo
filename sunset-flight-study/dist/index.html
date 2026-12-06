@@ -1,51 +1,51 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#327c8b" />
     <meta
       name="description"
-      content="一封写给碧海与飞行的情书。以 Web3D 重现《红猪》中红色水上飞机的空战浪漫。"
+      content="푸른 바다와 비행에 바치는 러브레터. 《붉은 돼지》 속 빨간 수상비행기의 공중전 로맨스를 Web3D로 재현했습니다."
     />
-    <title>红猪 · 亚得里亚海上空</title>
+    <title>붉은 돼지 · 아드리아해 상공</title>
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c7392c'/%3E%3Cpath d='M19 6h2l2 12 12 5v3l-13-2-1 7 5 2v2l-6-1-6 1v-2l5-2-1-7-13 2v-3l12-5Z' fill='%23fff2d8'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-C2KSniJN.js"></script>
+    <script type="module" crossorigin src="./assets/index-B2MQi8CG.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-TDpWUeao.css">
   </head>
   <body class="reference-film">
     <main id="app">
       <canvas
         id="scene"
-        aria-label="红色水上飞机与蓝色双翼机飞越亚得里亚海的三维空战场景"
-        >你的浏览器需要支持 WebGL 才能观看这段飞行。</canvas
+        aria-label="빨간 수상비행기와 파란 복엽기가 아드리아해 상공을 날아다니는 3D 공중전 장면"
+        >이 비행을 보려면 브라우저가 WebGL을 지원해야 합니다.</canvas
       >
       <div class="vignette" aria-hidden="true"></div>
       <div class="film-grain" aria-hidden="true"></div>
 
       <div class="edition-switch">
-        <a id="scene-version" href="?scene=classic">日间空战 ↗</a>
+        <a id="scene-version" href="?scene=classic">낮 공중전 ↗</a>
         <button
           type="button"
           id="controls-toggle"
           aria-expanded="false"
           aria-controls="film-controls"
         >
-          显示控制
+          컨트롤 보이기
         </button>
       </div>
       <div class="reference-brand" aria-hidden="true">
         SWALLOW <span>／</span> A FLIGHT STUDY
       </div>
-      <div class="reference-title" aria-label="夕空飞行">
+      <div class="reference-title" aria-label="석양 하늘 비행">
         <p>just breathe.</p>
       </div>
 
       <header class="masthead">
-        <a class="wordmark" href="./" aria-label="红猪飞行手记首页">
+        <a class="wordmark" href="./" aria-label="붉은 돼지 비행 수첩 홈">
           <span class="emblem" aria-hidden="true"
             ><svg viewBox="0 0 48 48">
               <path
@@ -54,36 +54,36 @@
           ></span>
           <span
             ><strong>PORCO ROSSO</strong
-            ><small>红猪 <i>／</i> 飞行手记</small></span
+            ><small>붉은 돼지 <i>／</i> 비행 수첩</small></span
           >
         </a>
         <div
           class="camera-switch"
           id="camera-mode"
           role="group"
-          aria-label="选择观察机位"
+          aria-label="관찰 카메라 선택"
         >
           <button type="button" data-mode="cinematic" aria-pressed="true">
-            <span class="status-dot"></span>电影运镜
+            <span class="status-dot"></span>영화 카메라 무빙
           </button>
           <button type="button" data-mode="chase" aria-pressed="false">
-            追随机位
+            추적 카메라
           </button>
           <button type="button" data-mode="orbit" aria-pressed="false">
-            自由视角
+            자유 시점
           </button>
         </div>
         <div class="header-actions">
           <button type="button" class="notes-button" id="notes-open">
-            飞行笔记 <span>↗</span>
+            비행 노트 <span>↗</span>
           </button>
           <button
             type="button"
             class="icon-button"
             id="sound-toggle"
-            aria-label="开启引擎音效"
+            aria-label="엔진 음향 켜기"
             aria-pressed="false"
-            title="开启引擎音效（M）"
+            title="엔진 음향 켜기(M)"
           >
             <svg viewBox="0 0 24 24">
               <path d="M11 5 6 9H3v6h3l5 4V5Z" />
@@ -98,8 +98,8 @@
             type="button"
             class="icon-button"
             id="fullscreen-toggle"
-            aria-label="进入全屏"
-            title="全屏（F）"
+            aria-label="전체 화면 진입"
+            title="전체 화면(F)"
           >
             <svg viewBox="0 0 24 24">
               <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
@@ -115,13 +115,13 @@
       <div class="shot-indicator">
         <span id="shot-number">01</span><span class="shot-separator">/</span
         ><span id="shot-count">06</span
-        ><span class="shot-indicator-title" id="shot-label">掠海</span>
+        ><span class="shot-indicator-title" id="shot-label">해안 스치듯</span>
       </div>
 
-      <section class="scene-caption" aria-label="场景介绍">
+      <section class="scene-caption" aria-label="장면 소개">
         <p class="eyebrow"><span></span> A LOVE LETTER TO THE SKY</p>
-        <h1>亚得里亚海<span>上空</span><em>。</em></h1>
-        <p class="caption-copy">引擎划破宁静，浪漫永不降落。</p>
+        <h1>아드리아해<span>상공</span><em>。</em></h1>
+        <p class="caption-copy">엔진이 고요를 가르고, 로맨스는 결코 착륙하지 않습니다.</p>
         <div class="aircraft-key">
           <span class="red-dot"></span> SAVOIA S.21
           <span class="key-separator">×</span
@@ -129,7 +129,7 @@
         </div>
       </section>
 
-      <aside class="flight-data" aria-label="实时飞行数据">
+      <aside class="flight-data" aria-label="실시간 비행 데이터">
         <div class="compass" aria-hidden="true">
           <span class="north">N</span><span class="east">E</span
           ><span class="south">S</span><span class="west">W</span>
@@ -152,44 +152,44 @@
 
       <div class="sunset-controls-stack">
         <p class="reference-maneuver" id="reference-shot">SWALLOW · FOLLOW</p>
-        <div class="pilot-help" id="pilot-help" aria-label="键盘驾驶操作">
+        <div class="pilot-help" id="pilot-help" aria-label="키보드 조종">
           <div class="pilot-keypad" aria-hidden="true">
             <kbd id="pilot-up">↑</kbd><kbd id="pilot-left">←</kbd><kbd id="pilot-down">↓</kbd><kbd id="pilot-right">→</kbd>
           </div>
           <div class="pilot-instructions">
-            <span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> 短按 / 长按驾驶</span>
-            <span id="pilot-status">自动巡航 · 按键接管</span>
+            <span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> 짧게 누르기 / 길게 눌러 조종</span>
+            <span id="pilot-status">자동 순항 · 키를 눌러 인계</span>
           </div>
-          <button type="button" id="pilot-reset" title="回到自动航线（G）">
-            回到航线 <kbd>G</kbd>
+          <button type="button" id="pilot-reset" title="자동 항로로 돌아가기(G)">
+            항로로 돌아가기 <kbd>G</kbd>
           </button>
         </div>
-        <section id="music-card" class="soundtrack-card" aria-label="原版音乐">
+        <section id="music-card" class="soundtrack-card" aria-label="원곡 음악">
           <div class="soundtrack-heading">
             <a id="music-track-link" href="https://soundcloud.com/user-133547811/rumination" target="_blank" rel="noopener noreferrer">
-              <strong>rumination</strong><span>BAANDIT! · 视频中的原曲</span>
+              <strong>rumination</strong><span>BAANDIT! · 영상 속 원곡</span>
             </a>
             <div class="soundtrack-source">
-              <select id="music-source" aria-label="配乐音源">
-                <option value="original">原版整曲 · 在线</option>
-                <option value="clip">视频片段 · 本地</option>
+              <select id="music-source" aria-label="음악 소스">
+                <option value="original">원곡 전체 · 온라인</option>
+                <option value="clip">영상 클립 · 로컬</option>
               </select>
               <span id="music-track-time"></span>
             </div>
           </div>
-          <p id="music-hint">SoundCloud 官方流播 · 开启配乐后加载，需要联网。</p>
+          <p id="music-hint">SoundCloud 공식 스트리밍 · 음악을 켠 뒤 로드되며 네트워크가 필요합니다.</p>
           <details id="music-player-details" open hidden>
-            <summary>官方播放器 <span class="player-expand">展开</span><span class="player-collapse">收起</span></summary>
+            <summary>공식 플레이어 <span class="player-expand">펼치기</span><span class="player-collapse">접기</span></summary>
             <div id="music-player-mount" hidden></div>
           </details>
         </section>
-        <section id="sunset-dock" class="sunset-dock" aria-label="夕空飞行控制">
-          <div class="sunset-flight-actions" role="group" aria-label="飞行操作">
-            <button type="button" id="sunset-prev" title="上一段飞行">
+        <section id="sunset-dock" class="sunset-dock" aria-label="석양 하늘 비행 컨트롤">
+          <div class="sunset-flight-actions" role="group" aria-label="비행 조작">
+            <button type="button" id="sunset-prev" title="이전 비행 구간">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M5 5v10m10-10-8 5 8 5Z" />
               </svg>
-              <span>上一段</span>
+              <span>이전 구간</span>
             </button>
             <button
               type="button"
@@ -211,39 +211,39 @@
               >
                 <path d="m6 4 9 6-9 6Z" />
               </svg>
-              <span id="sunset-play-label">暂停飞行</span>
+              <span id="sunset-play-label">비행 일시 정지</span>
             </button>
             <button type="button" id="sunset-restart">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M3 8a7 7 0 1 1 1 7M3 3v5h5" />
               </svg>
-              <span>重新开始</span>
+              <span>처음부터</span>
             </button>
-            <button type="button" id="sunset-next" title="下一段飞行">
+            <button type="button" id="sunset-next" title="다음 비행 구간">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M15 5v10M5 5l8 5-8 5Z" />
               </svg>
-              <span>下一段</span>
+              <span>다음 구간</span>
             </button>
             <button
               type="button"
               id="sunset-camera"
-              title="切换电影、追随与自由机位"
+              title="영화·추적·자유 카메라 전환"
             >
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M3 6h9v9H3Zm9 3 5-3v9l-5-3M5 3h5" />
               </svg>
-              <span id="sunset-camera-label">机位：电影</span>
+              <span id="sunset-camera-label">카메라: 영화</span>
             </button>
           </div>
-          <div class="sunset-music-actions" role="group" aria-label="配乐操作">
+          <div class="sunset-music-actions" role="group" aria-label="음악 조작">
             <button type="button" id="music-toggle" aria-pressed="false">
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M8 14V5l8-2v10M8 8l8-2" />
                 <ellipse cx="5.5" cy="14.5" rx="2.5" ry="1.8" />
                 <ellipse cx="13.5" cy="13.5" rx="2.5" ry="1.8" />
               </svg>
-              <span id="music-toggle-label">开启配乐</span>
+              <span id="music-toggle-label">음악 켜기</span>
             </button>
             <div class="sunset-music-settings">
               <input
@@ -253,9 +253,9 @@
                 max="100"
                 value="35"
                 step="1"
-                aria-label="配乐音量"
+                aria-label="음악 음량"
               />
-              <span id="music-status">原曲 · 未开启</span>
+              <span id="music-status">원곡 · 꺼짐</span>
             </div>
           </div>
         </section>
@@ -267,9 +267,9 @@
                 type="button"
                 id="play-toggle"
                 class="play-button"
-                aria-label="暂停飞行"
+                aria-label="비행 일시 정지"
                 aria-pressed="false"
-                title="播放 / 暂停（空格）"
+                title="재생 / 일시 정지(스페이스)"
               >
                 <svg class="pause-icon" viewBox="0 0 20 20">
                   <path d="M6 4v12M14 4v12" /></svg
@@ -281,8 +281,8 @@
                 type="button"
                 id="restart"
                 class="icon-button restart-button"
-                aria-label="从头播放"
-                title="从头播放（R）"
+                aria-label="처음부터 재생"
+                title="처음부터 재생(R)"
               >
                 <svg viewBox="0 0 24 24">
                   <path d="M3 10a9 9 0 1 1 1 8M3 4v6h6" />
@@ -302,7 +302,7 @@
                 max="72"
                 step="0.05"
                 value="0"
-                aria-label="飞行时间轴"
+                aria-label="비행 타임라인"
               />
               <div class="timeline-ticks" aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -310,21 +310,21 @@
             </div>
             <div class="film-options">
               <span class="live-dot"></span
-              ><span class="render-label">实时 3D</span
+              ><span class="render-label">실시간 3D</span
               ><button
                 type="button"
                 id="quality-toggle"
-                aria-label="切换为流畅画质"
-                title="切换画质"
+                aria-label="원활한 화질로 전환"
+                title="화질 전환"
               >
-                高画质 <span>⌄</span>
+                고화질 <span>⌄</span>
               </button>
             </div>
           </div>
-          <nav id="chapters" class="chapters" aria-label="空战分镜"></nav>
+          <nav id="chapters" class="chapters" aria-label="공중전 컷"></nav>
           <div class="bottom-line">
             <span id="interaction-hint"
-              >空格 暂停 <i>·</i> 拖动时间轴，重温每一次交错</span
+              >스페이스 일시 정지 <i>·</i> 타임라인을 드래그해 매번의 교차를 다시 보세요</span
             ><span class="dedication"
               >AN UNOFFICIAL TRIBUTE <i>／</i> MADE FOR THE LOVE OF FLIGHT</span
             >
@@ -334,7 +334,7 @@
 
       <div id="loading" class="loading">
         <span class="loading-plane">✦</span>
-        <p id="loading-copy">海风就绪，准备起飞。</p>
+        <p id="loading-copy">바닷바람 준비 완료, 이륙 준비.</p>
         <span>PREPARING YOUR FLIGHT</span>
       </div>
       <div id="error-message" role="alert" hidden></div>
@@ -345,45 +345,45 @@
           type="button"
           class="dialog-close"
           id="notes-close"
-          aria-label="关闭飞行笔记"
+          aria-label="비행 노트 닫기"
         >
           ×
         </button>
         <p class="eyebrow">THE FLIGHT NOTES</p>
-        <h2 id="notes-title">关于这片天空</h2>
+        <h2 id="notes-title">이 하늘에 대해</h2>
         <p id="notes-intro">
-          献给《红猪》里那片自由的海与天空。这是一个以 Three.js
-          实时绘制的非官方致敬场景：从船形机身、高置机翼，到奶油色积云与青蓝海面，让三维画面靠近手绘动画的温度。
+          《붉은 돼지》 속 자유로운 바다와 하늘에 바칩니다. Three.js로
+          실시간 렌더링한 비공식 오마주 장면입니다. 배 모양 동체, 높이 단 날개에서 크림빛 적운과 쪽빛 바다까지, 3D 화면을 손으로 그린 애니메이션의 온기에 가깝게 만들었습니다.
         </p>
         <dl id="notes-details">
           <div>
-            <dt>红色飞行艇</dt>
+            <dt>빨간 비행정</dt>
             <dd>
-              参考 Savoia S.21
-              的标志性轮廓，保留独立发动机、开放座舱、翼端浮筒与三色尾舵。
+              Savoia S.21의
+              상징적인 윤곽을 참고해 독립 엔진, 개방 조종석, 날개 끝 플로트와 삼색 수직미익을 살렸습니다.
             </dd>
           </div>
           <div>
-            <dt>蓝色双翼机</dt>
+            <dt>파란 복엽기</dt>
             <dd>
-              以 Curtiss R3C 的双翼与双浮筒形成对照，沿独立航线完成追逐和交错。
+              Curtiss R3C의 복엽과 두 플로트로 대비를 이루며 독립 항로를 따라 추격과 교차를 완성합니다.
             </dd>
           </div>
           <div>
-            <dt>六段电影运镜</dt>
+            <dt>6개 영화 카메라 무빙</dt>
             <dd>
-              掠海、追逐、交错、爬升、回旋与远航。可以跳转分镜，或切换自由视角，用鼠标拖动旋转、滚轮缩放。
+              해안 스치듯, 추격, 교차, 상승, 선회, 먼 항해. 컷으로 건너뛰거나 자유 시점으로 전환해 마우스 드래그로 회전하고 휠로 확대·축소할 수 있습니다.
             </dd>
           </div>
         </dl>
         <div class="shortcut-grid">
-          <span><kbd>Space</kbd> 播放 / 暂停</span
-          ><span><kbd id="notes-shortcuts">1–6</kbd> 切换分镜</span
-          ><span><kbd>R</kbd> 重新开始</span><span><kbd>M</kbd> 音效开关</span
-          ><span><kbd>F</kbd> 全屏</span><span><kbd>H</kbd> 隐藏界面</span>
+          <span><kbd>Space</kbd> 재생 / 일시 정지</span
+          ><span><kbd id="notes-shortcuts">1–6</kbd> 컷 전환</span
+          ><span><kbd>R</kbd> 처음부터</span><span><kbd>M</kbd> 음향 켜기/끄기</span
+          ><span><kbd>F</kbd> 전체 화면</span><span><kbd>H</kbd> 인터페이스 숨기기</span>
         </div>
         <p class="notes-disclaimer" id="notes-disclaimer">
-          模型、海面与音效均由程序生成。未使用电影片段、原声或官方模型；本作为观感致敬，并非逐镜头复刻。
+          모델, 바다, 음향은 모두 프로그램으로 생성했습니다. 영화 장면, 사운드트랙, 공식 모델을 쓰지 않았습니다. 이 작품은 분위기에 대한 오마주이며 컷 단위 재현이 아닙니다.
         </p>
       </dialog>
     </main>

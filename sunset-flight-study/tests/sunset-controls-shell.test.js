@@ -19,12 +19,12 @@ function element(id, tag) {
 
 test("sunset dock exposes labeled native flight and music actions", () => {
   const actions = {
-    "sunset-prev": "上一段",
-    "sunset-play": "暂停飞行",
-    "sunset-restart": "重新开始",
-    "sunset-next": "下一段",
-    "sunset-camera": "机位：电影",
-    "music-toggle": "开启配乐",
+    "sunset-prev": "이전 구간",
+    "sunset-play": "비행 일시 정지",
+    "sunset-restart": "처음부터",
+    "sunset-next": "다음 구간",
+    "sunset-camera": "카메라: 영화",
+    "music-toggle": "음악 켜기",
   };
   for (const [id, label] of Object.entries(actions)) {
     const button = element(id, "button");
@@ -49,24 +49,24 @@ test("bootstrap shell shows no playback claim before scene startup and keeps bou
     'min="0"',
     'max="100"',
     'value="35"',
-    'aria-label="配乐音量"',
+    'aria-label="음악 음량"',
   ]) {
     assert.ok(volume.includes(attribute), `volume declares ${attribute}`);
   }
   const status = element("music-status", "span");
-  assert.match(status, /原曲 · 未开启/);
+  assert.match(status, /원곡 · 꺼짐/);
   assert.doesNotMatch(status, /aria-live/);
 });
 
 test("song card credits the original artist, offers an explicit clip, and loads no iframe eagerly", () => {
   const source = element("music-source", "select");
-  assert.match(source, /value="original"[\s\S]*原版整曲/);
-  assert.match(source, /value="clip"[\s\S]*视频片段/);
+  assert.match(source, /value="original"[\s\S]*원곡 전체/);
+  assert.match(source, /value="clip"[\s\S]*영상 클립/);
   assert.match(element("music-card", "section"), /rumination[\s\S]*BAANDIT!/);
   assert.match(element("music-track-link", "a"), /https:\/\/soundcloud.com\/user-133547811\/rumination/);
   assert.match(element("music-player-mount", "div"), /hidden/);
   assert.doesNotMatch(html, /<iframe/);
-  assert.match(element("music-player-details", "details"), /<summary>[\s\S]*官方播放器/);
+  assert.match(element("music-player-details", "details"), /<summary>[\s\S]*공식 플레이어/);
   assert.match(readFileSync("src/main.js", "utf8"), /closest\("button,a,summary"\)/);
   element("notes-disclaimer", "p");
 });
