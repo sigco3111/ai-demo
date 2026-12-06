@@ -29,14 +29,14 @@ export function createPlumbing(T, m, addPart, parts) {
   box(inlet,.19,.19,.21,blue,[0,-.05,.17],'Inlet valve solenoid');
   cylinder(inlet,.055,.15,m.aluminum,[0,-.10,.30],'Valve outlet nipple');
   for(const x of [-.09,.09])cylinder(inlet,.015,.012,m.chrome,[x,.086,.025],'Mount screw',false,6);
-  badge(inlet,'冷水进水口','COLD WATER INLET',[.22,.22,-.024]);
+  badge(inlet,'냉수 급수구','COLD WATER INLET',[.22,.22,-.024]);
 
   const outlet=addPart('outlet','Drain outlet and external hose',[.91,.60,-1.29],rear.offset.toArray());
   ring(outlet,.086,.024,m.rubber,[0,0,.02],'Rear drain grommet');
   cylinder(outlet,.066,.22,hoseMat,[0,0,-.02],'Drain bulkhead nozzle',true);
   ring(outlet,.069,.009,m.steel,[0,0,-.105],'Stainless hose clamp');
   box(outlet,.032,.035,.02,m.chrome,[.065,0,-.10],'Clamp screw');
-  badge(outlet,'排水软管出口','DRAIN HOSE OUTLET',[-.30,-.22,-.024]);
+  badge(outlet,'배수 호스 출구','DRAIN HOSE OUTLET',[-.30,-.22,-.024]);
   const hoseCurve=new T.CatmullRomCurve3([[0,0,-.12],[.02,-.02,-.32],[-.10,.15,-.57],[-.15,.76,-.63],[-.12,1.05,-.79],[.11,1.08,-.98],[.23,.86,-1.06]].map(p=>new T.Vector3(...p)));
   const externalGeo=new T.TubeGeometry(hoseCurve,192,.047,10,false);
   // Corrugation is geometry, so it remains readable when the hose is inspected closely.

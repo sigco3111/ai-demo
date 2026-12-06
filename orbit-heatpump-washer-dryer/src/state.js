@@ -1,24 +1,24 @@
 export const clampExplosion = value => Number.isFinite(Number(value)) ? Math.max(0, Math.min(100, Number(value))) : 0;
 export const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const views = {
-  assembled: { explosion: 0, shell: true, flow: false, title: '完整形态', description: '让复杂，归于简洁。' },
-  exploded: { explosion: 62, shell: true, flow: false, title: '分层爆炸', description: '循着结构，读懂每一处细节。' },
-  cutaway: { explosion: 18, shell: false, flow: false, title: '内部拆解', description: '移开外壳，走进精密的机械世界。' },
-  thermal: { explosion: 25, shell: false, flow: true, title: '热泵循环', description: '两条独立回路，让热量循环利用。' },
+  assembled: { explosion: 0, shell: true, flow: false, title: '완전한 형태', description: '복잡함을 단순함으로.' },
+  exploded: { explosion: 62, shell: true, flow: false, title: '층별 분해', description: '구조를 따라가며 모든 세부를 읽어 보세요.' },
+  cutaway: { explosion: 18, shell: false, flow: false, title: '내부 분해', description: '외장을 걷어 내고 정밀한 기계 세계로 들어가 보세요.' },
+  thermal: { explosion: 25, shell: false, flow: true, title: '히트펌프 순환', description: '두 개의 독립 회로가 열을 순환 재사용합니다.' },
 };
 export const viewState = id => ({ ...(views[id] || views.exploded) });
 export const PART_INFO = {
-  drum: { index: '03', name: '精密不锈钢内筒', en: 'STAINLESS STEEL DRUM', description: '细密穿孔让水与空气穿行。三组提升筋托起织物，在旋转间完成翻落、洗涤与均匀烘干。内外筒之间留有水流与转动空间。', specs: [['材质', '拉丝不锈钢'], ['结构', '穿孔筒壁 · 三翼提升筋']] },
-  heatpump: { index: '07', name: '闭环热泵系统', en: 'CLOSED-LOOP HEAT PUMP', description: '压缩机驱动密闭冷媒循环。蒸发器先冷却湿空气、析出水分，冷凝器再将热量交还干燥空气；热风返回滚筒，持续带走织物水分。', specs: [['冷媒回路', '压缩 → 放热 → 节流 → 吸热'], ['空气回路', '除湿 → 回热 → 循环']] },
-  motor: { index: '04', name: '直驱变频电机', en: 'DIRECT DRIVE MOTOR', description: '同轴布置在外筒后部，转子将扭矩直接传递给滚筒。铜线绕组、定子齿与转子磁环共同控制洗涤翻转及高速脱水。', specs: [['驱动方式', '同轴直驱'], ['可见结构', '铜绕组 · 定子 · 转子']] },
-  door: { index: '01', name: '复合舱门组件', en: 'MULTI-LAYER PORTHOLE', description: '金属饰圈、深色承力框与弧面观察窗叠合成完整舱门。内侧弹性门封连接静止面板与悬挂外筒，吸收振动并保持密封。', specs: [['构成', '金属 / 玻璃 / 弹性密封'], ['连接', '侧铰链 · 安全门锁']] },
-  control: { index: '08', name: '智能控制组件', en: 'CONTROL & DOSING', description: '面板背后的控制电路连接电机、温度传感与执行部件。独立的洗涤剂盒通过进水路径将洗涤剂带入外筒，与烘干空气回路分离。', specs: [['控制', '显示交互 · 传感调节'], ['投放', '独立洗涤剂通道']] },
-  cabinet: { index: '10', name: '模块化金属机身', en: 'MODULAR ENCLOSURE', description: '折边侧板、背板与加强底盘构成外部框架。顶部弹簧、底部阻尼器与配重协同约束外筒运动，把机械振动留在机身内部。', specs: [['表面', '缎面金属涂层'], ['支撑', '弹簧悬挂 · 阻尼减振']] },
-  tub: { index: '05', name: '悬挂式外筒', en: 'SUSPENDED OUTER TUB', description: '外筒容纳洗涤水，同时支撑内筒轴承。加强筋提升壳体刚度，前后壳体以紧固件连接，悬挂结构为脱水时的动态位移预留空间。', specs: [['构造', '分体壳体 · 周向加强筋'], ['功能', '储水 · 支撑 · 减振']] },
-  gasket: { index: '02', name: '柔性密封门封', en: 'FLEXIBLE BELLOWS SEAL', description: '多道柔性折叠环连接外筒与前面板。它既阻隔洗涤水外溢，又允许悬挂筒体在工作时产生有限位移。', specs: [['材质', '弹性体'], ['结构', '多褶环形密封']] },
-  suspension: { index: '06', name: '悬挂减振系统', en: 'SUSPENSION & DAMPING', description: '上部螺旋弹簧承担筒体重量，下部斜置阻尼器抑制振幅。配重块与加强底盘形成稳定的受力系统。', specs: [['上部', '双弹簧悬挂'], ['下部', '斜置阻尼支撑']] },
-  pump: { index: '09', name: '排水与过滤组件', en: 'DRAIN & FILTRATION', description: '外筒底部的集水管连接排水泵，滤芯收集较大的异物。烘干除湿得到的冷凝水通过独立支路汇入排水系统。', specs: [['流向', '集水 → 过滤 → 排出'], ['维护', '前置滤芯检修口']] },
-  inlet: { index: '11', name: '冷水进水口与进水阀', en: 'COLD WATER INLET & VALVE', description: '机背上部的蓝色螺纹接口连接外部冷水管。内置滤网拦截杂质，电磁进水阀控制供水，经蓝色进水管进入洗涤剂盒，再流入外筒；它与热泵冷媒回路相互独立。', specs: [['位置', '机背上部 · 蓝色接口'], ['水路', '进水阀 → 投放盒 → 外筒']] },
-  outlet: { index: '12', name: '排水出口与排水软管', en: 'DRAIN OUTLET & HOSE', description: '排水泵通过机内软管连接机背下部出口，外侧波纹软管将洗涤废水排出机身。卡箍与橡胶护套保护连接处；外排软管的抬升与固定仅作布置示意，不代替具体机型的安装要求。', specs: [['位置', '机背下部 · 灰色波纹管'], ['水路', '排水泵 → 出口 → 外排软管']] },
-  waterlines: { index: '13', name: '洗涤进排水管路', en: 'WASH-WATER CIRCUIT', description: '蓝色细管将进水阀与洗涤剂盒连接，较粗软管将洗涤剂盒连接至外筒；另一条软管连接排水泵和机背出口。展开时软管示意性伸展，保持端口连接关系可读，并非实际拆机操作。', specs: [['进水', '蓝色供水管'], ['排水', '灰色柔性软管']] },
+  drum: { index: '03', name: '정밀 스테인리스 내통', en: 'STAINLESS STEEL DRUM', description: '촘촘한 구멍으로 물과 공기가 지나갑니다. 세 개의 리프터가 옷감을 들어 올려 회전 속에 낙하, 세탁, 고른 건조를 완성합니다. 내통과 외통 사이에는 물 흐름과 회전 공간이 남겨져 있습니다.', specs: [['재질', '브러시드 스테인리스'], ['구조', '천공 통벽 · 삼익 리프터']] },
+  heatpump: { index: '07', name: '폐쇄 루프 히트펌프 시스템', en: 'CLOSED-LOOP HEAT PUMP', description: '압축기가 밀폐된 냉매 순환을 구동합니다. 증발기가 먼저 젖은 공기를 식혀 수분을 응결시키고, 응축기가 열을 마른 공기에 돌려줍니다. 뜨거운 바람은 드럼으로 돌아가 옷감의 수분을 계속 빼앗습니다.', specs: [['냉매 회로', '압축 → 방열 → 교축 → 흡열'], ['공기 회로', '제습 → 재가열 → 순환']] },
+  motor: { index: '04', name: '직결 인버터 모터', en: 'DIRECT DRIVE MOTOR', description: '외통 뒤쪽에 동축으로 배치되어 로터가 토크를 드럼에 직접 전달합니다. 구리 권선, 고정자 톱니, 회전자 자석 링이 세탁 반전과 고속 탈수를 함께 제어합니다.', specs: [['구동 방식', '동축 직결'], ['보이는 구조', '구리 권선 · 고정자 · 회전자']] },
+  door: { index: '01', name: '복합 도어 어셈블리', en: 'MULTI-LAYER PORTHOLE', description: '금속 트림 링, 짙은 하중 프레임, 곡면 관찰창이 겹쳐 완전한 도어를 이룹니다. 안쪽 탄성 도어 씰은 고정 패널과 서스펜션 외통을 이어 진동을 흡수하고 밀봉을 유지합니다.', specs: [['구성', '금속 / 유리 / 탄성 씰'], ['연결', '측면 힌지 · 안전 도어 잠금']] },
+  control: { index: '08', name: '스마트 제어 어셈블리', en: 'CONTROL & DOSING', description: '패널 뒤의 제어 회로가 모터, 온도 센서, 구동 부품을 잇습니다. 독립 세제함은 급수 경로를 통해 세제를 외통으로 보내며 건조 공기 회로와 분리되어 있습니다.', specs: [['제어', '디스플레이 인터랙션 · 센서 조절'], ['투입', '독립 세제 통로']] },
+  cabinet: { index: '10', name: '모듈식 금속 본체', en: 'MODULAR ENCLOSURE', description: '절곡 측판, 배판, 보강 섀시가 외부 프레임을 이룹니다. 상단 스프링, 하단 댐퍼, 카운터웨이트가 함께 외통의 움직임을 억제해 기계 진동을 본체 안에 가둡니다.', specs: [['표면', '새틴 금속 코팅'], ['지지', '스프링 서스펜션 · 댐퍼 감쇠']] },
+  tub: { index: '05', name: '서스펜션 외통', en: 'SUSPENDED OUTER TUB', description: '외통은 세탁수를 담고 내통 베어링을 지지합니다. 보강 리브가 셸 강성을 높이고, 앞뒤 셸은 체결구로 연결되며, 서스펜션 구조는 탈수 시 동적 변위를 위한 여유를 남깁니다.', specs: [['구조', '분할 셸 · 원주 보강 리브'], ['기능', '저수 · 지지 · 감쇠']] },
+  gasket: { index: '02', name: '유연한 도어 씰', en: 'FLEXIBLE BELLOWS SEAL', description: '여러 겹의 유연한 주름 링이 외통과 전면 패널을 잇습니다. 세탁수 넘침을 막으면서 서스펜션 통이 작동 중 제한된 변위를 갖도록 허용합니다.', specs: [['재질', '탄성체'], ['구조', '다주름 링 씰']] },
+  suspension: { index: '06', name: '서스펜션 감쇠 시스템', en: 'SUSPENSION & DAMPING', description: '상단 코일 스프링이 통의 무게를 받치고, 하단 경사 댐퍼가 진폭을 억제합니다. 카운터웨이트와 보강 섀시가 안정된 하중 시스템을 이룹니다.', specs: [['상부', '이중 스프링 서스펜션'], ['하부', '경사 댐퍼 지지']] },
+  pump: { index: '09', name: '배수와 필터 어셈블리', en: 'DRAIN & FILTRATION', description: '외통 바닥의 집수관이 배수 펌프로 이어지고, 필터가 큰 이물질을 모읍니다. 건조 제습으로 생긴 응축수는 독립 배관을 통해 배수 시스템으로 합류합니다.', specs: [['흐름', '집수 → 여과 → 배출'], ['유지보수', '전면 필터 점검구']] },
+  inlet: { index: '11', name: '냉수 급수구와 급수 밸브', en: 'COLD WATER INLET & VALVE', description: '등판 위쪽의 파란 나사 연결구가 외부 냉수관과 이어집니다. 내장 필터가 불순물을 걸러 내고, 전자 급수 밸브가 급수를 제어해 파란 급수관을 거쳐 세제함으로, 다시 외통으로 흘립니다. 히트펌프 냉매 회로와는 서로 독립적입니다.', specs: [['위치', '등판 위쪽 · 파란 연결구'], ['수로', '급수 밸브 → 투입함 → 외통']] },
+  outlet: { index: '12', name: '배수 출구와 배수 호스', en: 'DRAIN OUTLET & HOSE', description: '배수 펌프가 기내 호스로 등판 아래쪽 출구에 연결되고, 바깥 주름 호스가 세탁 폐수를 기체 밖으로 배출합니다. 클램프와 고무 커버가 연결부를 보호합니다. 외부 배출 호스의 들어 올림과 고정은 배치 예시일 뿐 실제 기종의 설치 요건을 대신하지 않습니다.', specs: [['위치', '등판 아래쪽 · 회색 주름관'], ['수로', '배수 펌프 → 출구 → 외부 배출 호스']] },
+  waterlines: { index: '13', name: '세탁 급배수 배관', en: 'WASH-WATER CIRCUIT', description: '파란 가는 관이 급수 밸브와 세제함을 잇고, 더 굵은 호스가 세제함을 외통에 연결합니다. 또 다른 호스가 배수 펌프와 등판 출구를 잇습니다. 펼칠 때 호스는 예시로 늘어나며 포트 연결 관계를 읽기 좋게 유지할 뿐 실제 분해 작업이 아닙니다.', specs: [['급수', '파란 급수관'], ['배수', '회색 유연 호스']] },
 };

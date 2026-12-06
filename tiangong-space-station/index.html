@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天宫空间站 · 高精度模块化 3D 数字孪生与爆炸拆解系统</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport-container">
+        <canvas id="webgl-canvas"></canvas>
+        <div id="callout-layer" aria-hidden="true"></div>
+      </div>
+
+      <!-- 顶部主控条 -->
+      <header class="hud-topbar">
+        <div class="brand-block">
+          <span class="mission-dot" aria-hidden="true"></span>
+          <div class="brand-titles">
+            <h1>天宫空间站 <span class="brand-en">CSS TIANGONG</span></h1>
+            <p class="brand-sub">1:1 米制程序化分件 3D 孪生 · 33 独立组件</p>
+          </div>
+        </div>
+
+        <div class="topbar-divider"></div>
+
+        <div class="control-group" role="group" aria-label="构型模式">
+          <span class="group-label">在轨构型</span>
+          <div class="segmented" id="config-switch">
+            <button class="seg-btn active" data-config="3+2" title="三舱两船：天和+问天+梦天+径向神舟+后向天舟">三舱两船</button>
+            <button class="seg-btn" data-config="3+3" title="三舱三船轮换态：新增前向对接神舟飞船">三舱三船</button>
+          </div>
+        </div>
+
+        <div class="control-group" role="group" aria-label="快捷视角">
+          <span class="group-label">观测视角</span>
+          <div class="btn-row" id="camera-presets">
+            <button class="hud-btn active" data-preset="hero">全貌</button>
+            <button class="hud-btn" data-preset="top">俯视 T 型</button>
+            <button class="hud-btn" data-preset="tianhe">天和</button>
+            <button class="hud-btn" data-preset="wentian">问天</button>
+            <button class="hud-btn" data-preset="mengtian">梦天</button>
+            <button class="hud-btn" data-preset="spacecraft">飞船</button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="hud-btn icon-btn" id="btn-lighting" title="切换轨道实景光照与工程棚光">
+            <span class="btn-dot cyan"></span>
+            <span id="lighting-label">轨道实景</span>
+          </button>
+          <button class="hud-btn icon-btn" id="btn-labels" title="显示或隐藏 3D 空间中文标注">
+            <span class="btn-dot amber"></span>
+            <span>3D 标注</span>
+          </button>
+          <button class="hud-btn icon-btn active" id="btn-solar-track" title="开启或暂停太阳翼对日微动">
+            <span class="btn-dot cyan"></span>
+            <span>追日微动</span>
+          </button>
+          <button class="hud-btn primary-btn" id="btn-export-glb" title="导出完整空间站标准 GLB 模型">
+            导出 .GLB
+          </button>
+        </div>
+      </header>
+
+      <!-- 左侧分件目录树 -->
+      <aside class="hud-sidebar" id="outliner-panel">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2>分件目录</h2>
+            <span class="badge" id="visible-count-badge">29 / 29</span>
+          </div>
+          <div class="panel-header-actions">
+            <button class="mini-btn" id="btn-show-all" title="显示所有组件并退出隔离">全部显示</button>
+            <button class="mini-btn" id="btn-toggle-sidebar" title="折叠目录">收起</button>
+          </div>
+        </div>
+
+        <div class="outliner-search-wrap">
+          <input type="search" id="part-search" placeholder="搜索分件（气闸舱、机械臂、霍尔...）" autocomplete="off" />
+        </div>
+
+        <div class="outliner-tree" id="outliner-tree"></div>
+      </aside>
+
+      <!-- 目录收起时的浮动展开按钮 -->
+      <button class="floating-restore-btn hidden" id="btn-restore-sidebar">分件目录</button>
+
+      <!-- 右侧分件技术档案与科普讲解面板 -->
+      <aside class="hud-inspector" id="inspector-panel">
+        <div class="inspector-empty" id="inspector-empty">
+          <div class="empty-kicker">交互式结构检视</div>
+          <h3>点击任意舱段或分件</h3>
+          <p>支持 3D 视口直接拾取或从左侧目录树选中，查看官方尺寸、功能讲解，并可进行独立隔离拆解与单件导出。</p>
+          <div class="quick-stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">基本构型</span>
+              <span class="stat-value">T 字三舱</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">组合体质量</span>
+              <span class="stat-value mono">~100 t</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">横向总翼展</span>
+              <span class="stat-value mono">~55.6 m</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">加压容积</span>
+              <span class="stat-value mono">~340 m³</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="inspector-content hidden" id="inspector-content">
+          <div class="inspector-top">
+            <span class="module-pill" id="insp-module-badge">天和核心舱</span>
+            <button class="close-btn" id="btn-close-inspector" title="关闭详情并取消选中">×</button>
+          </div>
+          <h2 class="insp-title" id="insp-name">节点舱</h2>
+          <div class="insp-en mono" id="insp-en">Tianhe Node Hub</div>
+
+          <div class="insp-metrics" id="insp-metrics"></div>
+
+          <div class="insp-section">
+            <h4>核心功能与结构解析</h4>
+            <p class="insp-desc" id="insp-summary"></p>
+          </div>
+
+          <div class="insp-section">
+            <h4>工程技术亮点</h4>
+            <ul class="insp-highlights" id="insp-highlights"></ul>
+          </div>
+
+          <div class="insp-actions">
+            <button class="hud-btn active-amber" id="btn-isolate-part">独立隔离查看</button>
+            <button class="hud-btn" id="btn-focus-part">拉近聚焦</button>
+            <button class="hud-btn span-full" id="btn-explode-module">局部展开所属舱段</button>
+            <button class="hud-btn" id="btn-toggle-part-vis">隐藏此件</button>
+            <button class="hud-btn" id="btn-export-part">导出此件 .GLB</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 底部爆炸视图精密控制台 -->
+      <section class="hud-explode-dock" aria-label="爆炸视图控制">
+        <div class="explode-header">
+          <div class="explode-title-row">
+            <span class="explode-label">爆炸视图展开</span>
+            <span class="explode-stage-badge" id="explode-stage-label">组合态 · 0%</span>
+          </div>
+          <div class="explode-presets">
+            <button class="mini-btn active" data-explode="0">组装 0%</button>
+            <button class="mini-btn" data-explode="0.45">舱段分离 45%</button>
+            <button class="mini-btn" data-explode="1">精密拆解 100%</button>
+            <button class="mini-btn" id="btn-explode-guides" title="显示/隐藏爆炸轴向引导线">引导线: 开</button>
+          </div>
+        </div>
+
+        <div class="explode-slider-row">
+          <input
+            type="range"
+            id="explode-slider"
+            min="0"
+            max="100"
+            step="0.5"
+            value="0"
+            aria-label="爆炸展开百分比"
+          />
+          <div class="slider-ticks mono">
+            <span>0% 组合</span>
+            <span>45% 舱段分离</span>
+            <span>100% 全分件拆解</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 隔离态顶部提示条 -->
+      <div class="isolation-banner hidden" id="isolation-banner">
+        <span>当前处于独立隔离模式：<strong id="isolation-part-name"></strong></span>
+        <button class="mini-btn amber-outline" id="btn-exit-isolation">退出隔离 (Esc)</button>
+      </div>
+
+      <!-- 悬浮拾取提示 -->
+      <div class="hover-tooltip hidden" id="hover-tooltip"></div>
+
+      <!-- 导出/状态轻提示 -->
+      <div class="toast hidden" id="toast"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

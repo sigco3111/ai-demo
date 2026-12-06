@@ -13,13 +13,13 @@ AI가 만든 인터랙티브 3D 프런트엔드 데모 49개를 모은 갤러리
 
 | 구분 | 상태 |
 | --- | --- |
-| 갤러리 첫 화면 (`index.html`): 제목, 검색, 정렬, 필터, 프로젝트 49개의 이름과 설명, 버튼, 안내 문구 | 한국어로 번역 |
+| 갤러리 첫 화면 (`index.html`): 제목, 검색, 정렬, 필터, 프로젝트 이름과 설명, 버튼, 안내 문구 | 한국어로 번역 |
 | 이 README | 한국어로 새로 작성 (원본은 `README.zh.md`) |
-| 개별 데모 화면 안의 문구 (프로젝트 폴더 안의 HTML/JS) | **원문(중국어) 그대로**. 대부분 3D 장면이라 글자가 적지만, 안내 패널과 설명은 중국어로 나옵니다. |
+| 개별 데모 화면 안의 문구 (프로젝트 폴더 안의 HTML/JS) | **한국어 번역 진행 중**. 완료: mochi-foundry, theropod-skeleton-hall, molten-salt-tower, data-center-dashboard, offshore-marine-ranch, largo-piano, iphone-duo, hydrogen-energy-system, sanfang-qixiang-atlas, atelier-104, habitat-interactive-home, modular-fire-response, agras-t50-teardown, orbit-heatpump-washer-dryer (14개) |
 | 프로젝트별 README와 생성 프롬프트 | 원문(중국어) 그대로 |
 | 전체 프로젝트 이름 중 영문 고유 명칭 | 원문 유지 |
 
-개별 데모는 절차 없이 바로 열리는 정적 페이지가 대부분이라, 갤러리에서 카드를 눌러 들어가면 그대로 실행됩니다. 데모 내부까지 한국어로 바꾸는 작업은 아직 하지 않았습니다.
+개별 데모는 절차 없이 바로 열리는 정적 페이지가 대부분이라, 갤러리에서 카드를 눌러 들어가면 그대로 실행됩니다. 데모 내부 한국어화는 데모 단위로 순차 진행 중입니다.
 
 ## 로컬 실행
 

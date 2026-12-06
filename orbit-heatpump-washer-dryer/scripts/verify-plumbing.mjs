@@ -27,8 +27,8 @@ try{
   if(failures.length)console.log(failures.join('\n'));
   assert.deepEqual(failures,[]);
   await page.locator('#view-connections').click();
-  await page.locator('[data-part="inlet"]').click();assert.equal(await page.locator('#part-name').innerText(),'冷水进水口与进水阀');
-  await page.locator('[data-part="outlet"]').click();assert.equal(await page.locator('#part-name').innerText(),'排水出口与排水软管');
+  await page.locator('[data-part="inlet"]').click();assert.equal(await page.locator('#part-name').innerText(),'냉수 급수구와 급수 밸브');
+  await page.locator('[data-part="outlet"]').click();assert.equal(await page.locator('#part-name').innerText(),'배수 출구와 배수 호스');
   await page.screenshot({path:'output/ORBIT-rear-connections.png'});
   console.log('PASS: parallel panels, coaxial motor/drum/tub, water ports and hose continuity at 0/18/62/100%; rear controls.');
 }finally{await browser.close();}
