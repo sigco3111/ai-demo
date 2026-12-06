@@ -4,7 +4,7 @@ import {makeDrone} from './model.js';
 import {makeStage} from './stage.js';
 import {makeUI} from './ui.js';
 
-const TITLE = 'DJI AGRAS T50 · 农业无人机 3D 拆解与飞行';
+const TITLE = 'DJI AGRAS T50 · 농업 드론 3D 분해와 비행';
 const query = new URLSearchParams(location.search);
 
 runSim({
@@ -22,7 +22,7 @@ runSim({
     flightTime: 0, flightPlaying: !capture && !preference.matches, flightPhase: 'ready',
   };
   if (matchMedia('(pointer: coarse)').matches) {
-    app.querySelector('.gesture-hint').innerHTML = '拖动旋转 <i></i> 双指缩放';
+    app.querySelector('.gesture-hint').innerHTML = '드래그로 회전 <i></i> 두 손가락으로 확대·축소';
   }
   let dirty = true, tourClock, flightClock, lastClock, beforeFocus, press;
   let lastPose = {};
@@ -280,5 +280,5 @@ runSim({
 }).catch(error => {
   console.error(error);
   const info = document.querySelector('.loading p');
-  if (info) info.textContent = '无法加载 3D 模型。请重新打开页面。';
+  if (info) info.textContent = '3D 모델을 불러올 수 없습니다. 페이지를 다시 열어 주세요.';
 });
