@@ -154,7 +154,7 @@ export class StateStore {
       this.storageAvailable = false;
       return {
         prefs: { ...DEFAULT_PREFS },
-        notice: '当前浏览器环境限制本地存储，偏好仅在本次会话有效。'
+        notice: '현재 브라우저 환경에서 로컬 저장소가 제한되어 기본 설정은 이번 세션에서만 유효합니다.'
       };
     }
   }
@@ -187,14 +187,14 @@ export class StateStore {
             customWallpaperDataUrl: null
           };
           window.localStorage.setItem(STORAGE_KEY, JSON.stringify(fallbackPayload));
-          this.state.storageNotice = '本地壁纸体积超出存储配额，其他配置已保存，自定义壁纸仅本次会话有效。';
+          this.state.storageNotice = '로컬 배경화면 용량이 저장소 할당량을 초과했습니다. 다른 설정은 저장되었고 사용자 지정 배경화면은 이번 세션에서만 유효합니다.';
           return;
         } catch {
           // fall through
         }
       }
       this.storageAvailable = false;
-      this.state.storageNotice = '本地存储不可用或已满，本次配置更改无法持久化保存。';
+      this.state.storageNotice = '로컬 저장소를 사용할 수 없거나 가득 차서 이번 설정 변경을 저장할 수 없습니다.';
     }
   }
 
@@ -289,7 +289,7 @@ export class StateStore {
       activePhotoIndex: 0,
       demoCardExpanded: false,
       activeCameraPreset: 'hero',
-      storageNotice: this.storageAvailable ? null : '本地存储受限，已重置当前页面状态。'
+      storageNotice: this.storageAvailable ? null : '로컬 저장소가 제한되어 현재 페이지 상태를 초기화했습니다.'
     });
   }
 }

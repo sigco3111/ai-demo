@@ -14,12 +14,12 @@ import { AnimationPhase, StateStore } from '../state/store';
 import { ViewportController } from '../interaction/viewportController';
 
 const PHASE_LABELS: Record<AnimationPhase, string> = {
-  idle: '就绪',
-  folding: '折合过渡中',
-  exploding: '分层展开中',
-  assembling: '重新组装中',
-  unfolding_for_explode: '先平展至 180° → 再拆解',
-  assembling_for_fold: '先组装归位 → 再折叠'
+  idle: '준비 완료',
+  folding: '접기 전환 중',
+  exploding: '분해 전개 중',
+  assembling: '재조립 중',
+  unfolding_for_explode: '먼저 180°로 펼친 후 → 분해',
+  assembling_for_fold: '먼저 조립해 원위치 → 접기'
 };
 
 export class AppUI {
@@ -99,7 +99,7 @@ export class AppUI {
       (p) => `
         <button type="button" class="part-row" data-select-part="${p.id}">
           <span class="part-row-name">${p.nameZh}</span>
-          <span class="ev-tag ev-${p.evidenceLevel === '官方确认' ? 'official' : p.evidenceLevel === '图片可见' ? 'visual' : 'approx'}">${p.evidenceLevel}</span>
+          <span class="ev-tag ev-${p.evidenceLevel === '공식 확인' ? 'official' : p.evidenceLevel === '사진 확인' ? 'visual' : 'approx'}">${p.evidenceLevel}</span>
         </button>`
     ).join('');
 
@@ -111,13 +111,13 @@ export class AppUI {
         <div class="brand-row">
           <span class="brand-code">DUO//CORE</span>
           <span class="brand-sep" aria-hidden="true">·</span>
-          <span class="brand-project">DUO · 折叠之境</span>
+          <span class="brand-project">DUO · 접힘의 세계</span>
         </div>
         <h1 class="product-title">iPhone Duo</h1>
-        <p class="product-lead">5 级抛光钛金属 · 7.6" 纳米纹理内屏 / 5.4" 外屏 · A20 Pro 双电芯</p>
+        <p class="product-lead">5등급 폴리시 티타늄 · 7.6" 나노 텍스처 내부 화면 / 5.4" 외부 화면 · A20 Pro 듀얼 셀</p>
         <div class="status-pills">
-          <span class="status-pill" id="duo-phase-badge">就绪 · 122°</span>
-          <span class="status-pill is-warning" id="duo-explode-banner" hidden>结构示意，非维修指导</span>
+          <span class="status-pill" id="duo-phase-badge">준비 완료 · 122°</span>
+          <span class="status-pill is-warning" id="duo-explode-banner" hidden>구조 도식이며 수리 안내가 아닙니다</span>
         </div>
       </header>
 
@@ -128,53 +128,53 @@ export class AppUI {
       <div class="hud-toast" id="duo-toast" role="status" aria-live="polite"></div>
 
       <!-- Bottom-Center Camera & Quick Pose Dock -->
-      <nav class="stage-dock" data-ui-isolated aria-label="快捷视角与折叠姿态">
+      <nav class="stage-dock" data-ui-isolated aria-label="바로 가기 시점과 폴딩 자세">
         <div class="dock-group dock-views">
           ${cameraButtons}
-          <button type="button" class="dock-btn dock-reset" id="btn-reset-view" title="复位视角">复位</button>
+          <button type="button" class="dock-btn dock-reset" id="btn-reset-view" title="시점 리셋">리셋</button>
         </div>
         <div class="dock-divider" aria-hidden="true"></div>
         <div class="dock-group dock-poses">
-          <button type="button" class="dock-btn" data-pose="0">闭合 0°</button>
-          <button type="button" class="dock-btn" data-pose="120">半展开</button>
-          <button type="button" class="dock-btn" data-pose="180">展开 180°</button>
-          <button type="button" class="dock-btn dock-accent" id="btn-auto-fold">自动演示</button>
+          <button type="button" class="dock-btn" data-pose="0">닫힘 0°</button>
+          <button type="button" class="dock-btn" data-pose="120">반쯤 펼침</button>
+          <button type="button" class="dock-btn" data-pose="180">펼침 180°</button>
+          <button type="button" class="dock-btn dock-accent" id="btn-auto-fold">자동 시연</button>
         </div>
       </nav>
 
       <!-- Mobile Compact Drawer Trigger Bar -->
       <div class="mobile-bar" data-ui-isolated>
-        <button type="button" class="mobile-quick-btn" data-pose="0">闭合</button>
-        <button type="button" class="mobile-quick-btn" data-pose="120">半展</button>
-        <button type="button" class="mobile-quick-btn" data-pose="180">展开</button>
-        <button type="button" class="mobile-quick-btn" id="btn-mobile-explode">拆解</button>
-        <button type="button" class="mobile-sheet-toggle" id="btn-mobile-drawer">配置与设置 ▲</button>
+        <button type="button" class="mobile-quick-btn" data-pose="0">닫힘</button>
+        <button type="button" class="mobile-quick-btn" data-pose="120">반펼침</button>
+        <button type="button" class="mobile-quick-btn" data-pose="180">펼침</button>
+        <button type="button" class="mobile-quick-btn" id="btn-mobile-explode">분해</button>
+        <button type="button" class="mobile-sheet-toggle" id="btn-mobile-drawer">구성 및 설정 ▲</button>
       </div>
 
       <!-- Right-Side Studio Configurator Rail (Desktop) / Bottom Sheet (Mobile) -->
-      <aside class="config-rail" id="duo-config-rail" data-ui-isolated aria-label="iPhone Duo 产品配置面板">
+      <aside class="config-rail" id="duo-config-rail" data-ui-isolated aria-label="iPhone Duo 제품 구성 패널">
         <div class="mobile-sheet-head">
           <div class="mobile-tabs">
-            <button type="button" class="mob-tab is-active" data-mob-tab="config">外观/折叠</button>
-            <button type="button" class="mob-tab" data-mob-tab="teardown">拆解/部件</button>
-            <button type="button" class="mob-tab" data-mob-tab="display">屏幕/光影</button>
+            <button type="button" class="mob-tab is-active" data-mob-tab="config">외형/폴딩</button>
+            <button type="button" class="mob-tab" data-mob-tab="teardown">분해/부품</button>
+            <button type="button" class="mob-tab" data-mob-tab="display">화면/조명</button>
           </div>
-          <button type="button" class="mob-close-btn" id="btn-mobile-close" aria-label="收起配置面板">✕</button>
+          <button type="button" class="mob-close-btn" id="btn-mobile-close" aria-label="구성 패널 접기">✕</button>
         </div>
 
         <div class="rail-scroll">
           <!-- PRIMARY SECTION 1: Finish & Storage -->
           <section class="panel-card" data-mob-section="config">
             <div class="card-head">
-              <h2>官方外观配色</h2>
-              <span class="card-hint">Apple 中国大陆官网</span>
+              <h2>공식 외장 컬러</h2>
+              <span class="card-hint">Apple 중국 공식 사이트</span>
             </div>
             <div class="swatch-grid">${finishButtons}</div>
 
             <div class="sub-block">
               <div class="card-head">
-                <h3>存储容量</h3>
-                <span class="card-hint">不改变机身外形</span>
+                <h3>저장 용량</h3>
+                <span class="card-hint">본체 외형은 바뀌지 않습니다</span>
               </div>
               <div class="seg-row">${storageButtons}</div>
             </div>
@@ -183,44 +183,44 @@ export class AppUI {
           <!-- PRIMARY SECTION 2: Folding Posture -->
           <section class="panel-card" data-mob-section="config">
             <div class="card-head">
-              <h2>折叠姿态</h2>
+              <h2>폴딩 자세</h2>
               <span class="mono-val" id="val-fold">122°</span>
             </div>
             <div class="pose-btn-row">
-              <button type="button" class="pill-btn" data-pose="0">闭合 0°</button>
-              <button type="button" class="pill-btn" data-pose="120">半展开</button>
-              <button type="button" class="pill-btn" data-pose="180">完全展开</button>
+              <button type="button" class="pill-btn" data-pose="0">닫힘 0°</button>
+              <button type="button" class="pill-btn" data-pose="120">반쯤 펼침</button>
+              <button type="button" class="pill-btn" data-pose="180">완전 펼침</button>
             </div>
             <div class="slider-row">
               <span class="slider-end">0°</span>
-              <input type="range" id="slider-fold" min="0" max="180" step="1" value="122" aria-label="折叠角度滑块" />
+              <input type="range" id="slider-fold" min="0" max="180" step="1" value="122" aria-label="접힘 각도 슬라이더" />
               <span class="slider-end">180°</span>
             </div>
             <div class="card-foot-row">
-              <span class="micro-note">0° 闭合 / 180° 平展；中间角为展示姿态</span>
-              <button type="button" class="text-btn" id="btn-auto-fold-rail">自动开合</button>
+              <span class="micro-note">0° 닫힘 / 180° 펼침, 중간 각도는 전시 자세</span>
+              <button type="button" class="text-btn" id="btn-auto-fold-rail">자동 열림/닫힘</button>
             </div>
           </section>
 
           <!-- PRIMARY SECTION 3: Layered Exploded View -->
           <section class="panel-card" data-mob-section="teardown">
             <div class="card-head">
-              <h2>分层拆解</h2>
+              <h2>분해 단계</h2>
               <span class="mono-val" id="val-explode">0%</span>
             </div>
             <div class="pose-btn-row two-col">
-              <button type="button" class="pill-btn" id="btn-assemble">重新组装 0%</button>
-              <button type="button" class="pill-btn" id="btn-explode">完全拆解 100%</button>
+              <button type="button" class="pill-btn" id="btn-assemble">재조립 0%</button>
+              <button type="button" class="pill-btn" id="btn-explode">완전 분해 100%</button>
             </div>
             <div class="slider-row">
               <span class="slider-end">0%</span>
-              <input type="range" id="slider-explode" min="0" max="100" step="1" value="0" aria-label="拆解进度滑块" />
+              <input type="range" id="slider-explode" min="0" max="100" step="1" value="0" aria-label="분해 진행 슬라이더" />
               <span class="slider-end">100%</span>
             </div>
             <div class="card-foot-row">
               <label class="inline-check">
                 <input type="checkbox" id="chk-labels" checked />
-                <span>显示 3D 部件标签与引导线</span>
+                <span>3D 부품 라벨과 안내선 표시</span>
               </label>
             </div>
           </section>
@@ -228,8 +228,8 @@ export class AppUI {
           <!-- PRIMARY SECTION 4: Live Configuration Summary -->
           <section class="panel-card summary-card" data-mob-section="config">
             <div class="card-head">
-              <h2>当前配置摘要</h2>
-              <span class="mono-tag">A3721 · 双 eSIM</span>
+              <h2>현재 구성 요약</h2>
+              <span class="mono-tag">A3721 · 듀얼 eSIM</span>
             </div>
             <dl class="summary-grid" id="duo-summary-body"></dl>
           </section>
@@ -237,38 +237,38 @@ export class AppUI {
           <!-- SECONDARY ACCORDION 1: Screen Simulation & Wallpapers -->
           <details class="panel-accordion" data-mob-section="display">
             <summary>
-              <span>屏幕模拟与壁纸同步</span>
-              <span class="acc-meta">网页模拟</span>
+              <span>화면 시뮬레이션과 배경화면 동기화</span>
+              <span class="acc-meta">웹 시뮬레이션</span>
             </summary>
             <div class="acc-body">
-              <p class="micro-note">点按 3D 机身右侧按钮可息屏/唤醒；点按亮起屏面可直接解锁、浏览相册或切换卡片。</p>
+              <p class="micro-note">3D 본체 오른쪽 버튼을 누르면 화면 끄기/깨우기, 켜진 화면을 누르면 바로 잠금 해제, 사진첩 보기나 카드 전환 가능.</p>
               <div class="pose-btn-row two-col">
-                <button type="button" class="pill-btn" id="btn-screen-power">息屏 / 唤醒</button>
-                <button type="button" class="pill-btn" data-screen-mode="lock">锁屏</button>
+                <button type="button" class="pill-btn" id="btn-screen-power">화면 끄기 / 깨우기</button>
+                <button type="button" class="pill-btn" data-screen-mode="lock">잠금 화면</button>
               </div>
               <div class="pose-btn-row two-col">
-                <button type="button" class="pill-btn" data-screen-mode="home">相册演示</button>
-                <button type="button" class="pill-btn" data-screen-mode="camera">双屏取景</button>
+                <button type="button" class="pill-btn" data-screen-mode="home">사진첩 시연</button>
+                <button type="button" class="pill-btn" data-screen-mode="camera">듀얼 화면 촬영</button>
               </div>
               <div class="slider-label-row">
-                <span>模拟屏幕亮度（视觉模拟）</span>
+                <span>화면 밝기 시뮬레이션(시각 시뮬레이션)</span>
                 <span class="mono-val" id="val-brightness">100%</span>
               </div>
-              <input type="range" id="slider-brightness" min="35" max="125" step="1" value="100" aria-label="模拟屏幕亮度" />
+              <input type="range" id="slider-brightness" min="35" max="125" step="1" value="100" aria-label="화면 밝기 시뮬레이션" />
 
               <label class="inline-check">
                 <input type="checkbox" id="chk-dual-preview" />
-                <span>同时点亮内外双屏（演示模式）</span>
+                <span>내외부 두 화면 동시 점등(시연 모드)</span>
               </label>
 
               <div class="sub-block">
                 <div class="card-head">
-                  <h3>内置壁纸（内外屏同步）</h3>
+                  <h3>내장 배경화면(내외부 화면 동기화)</h3>
                 </div>
                 <div class="wall-grid">${wallpaperButtons}</div>
                 <label class="upload-wall-btn">
                   <input type="file" id="input-local-wallpaper" accept="image/*" hidden />
-                  <span>＋ 选择本地图片作为内外屏壁纸</span>
+                  <span>＋ 로컬 이미지를 내외부 화면 배경화면으로 선택</span>
                 </label>
               </div>
             </div>
@@ -277,28 +277,28 @@ export class AppUI {
           <!-- SECONDARY ACCORDION 2: Studio Lighting & Turntable -->
           <details class="panel-accordion" data-mob-section="display">
             <summary>
-              <span>摄影棚光影与转台</span>
-              <span class="acc-meta">3 套布光</span>
+              <span>스튜디오 조명과 턴테이블</span>
+              <span class="acc-meta">조명 3종</span>
             </summary>
             <div class="acc-body">
               <div class="pose-btn-row">
-                <button type="button" class="pill-btn" data-lighting="soft-studio">柔光棚</button>
-                <button type="button" class="pill-btn" data-lighting="dark-monolith">深色展台</button>
-                <button type="button" class="pill-btn" data-lighting="raking-key">侧光塑形</button>
+                <button type="button" class="pill-btn" data-lighting="soft-studio">소프트 스튜디오</button>
+                <button type="button" class="pill-btn" data-lighting="dark-monolith">다크 스탠드</button>
+                <button type="button" class="pill-btn" data-lighting="raking-key">사이드 라이트 조형</button>
               </div>
-              <button type="button" class="pill-btn full-w" id="btn-turntable">自动转台旋转：关</button>
-              <p class="micro-note">布光仅为外部摄影棚照明模拟，非机身自带发光特效；拖动模型将自动暂停转台。</p>
+              <button type="button" class="pill-btn full-w" id="btn-turntable">자동 턴테이블 회전: 꺼짐</button>
+              <p class="micro-note">조명은 외부 스튜디오 조명 시뮬레이션일 뿐 본체 자체 발광 효과가 아니며, 모델을 드래그하면 턴테이블이 자동으로 일시 정지됩니다.</p>
             </div>
           </details>
 
           <!-- SECONDARY ACCORDION 3: Clickable Parts Directory -->
           <details class="panel-accordion" data-mob-section="teardown">
             <summary>
-              <span>整机与内部部件清单</span>
-              <span class="acc-meta">${PART_CATALOG.length} 项</span>
+              <span>전체 본체와 내부 부품 목록</span>
+              <span class="acc-meta">${PART_CATALOG.length}개 항목</span>
             </summary>
             <div class="acc-body parts-list">
-              <p class="micro-note">点选任意部件即可在 3D 模型上高亮并查看依据说明（手机端选择细小零件更方便）。</p>
+              <p class="micro-note">부품을 탭하면 3D 모델에서 하이라이트되고 근거 설명을 볼 수 있습니다(모바일에서는 작은 부품 선택이 더 편리).</p>
               ${partsListHtml}
             </div>
           </details>
@@ -306,7 +306,7 @@ export class AppUI {
           <!-- SECONDARY FOOTER: Persistence & Reset -->
           <div class="rail-footer" data-mob-section="display">
             <p class="storage-notice" id="duo-storage-notice" hidden></p>
-            <button type="button" class="reset-default-btn" id="btn-reset-defaults">恢复本页默认设置</button>
+            <button type="button" class="reset-default-btn" id="btn-reset-defaults">이 페이지의 기본 설정 복원</button>
           </div>
         </div>
       </aside>
@@ -416,7 +416,7 @@ export class AppUI {
     this.screenPowerBtn.addEventListener('click', () => {
       const on = !this.store.get().screenOn;
       this.store.update({ screenOn: on }, true);
-      this.showToast(on ? '屏幕已唤醒（网页模拟）' : '屏幕已息屏');
+      this.showToast(on ? '화면이 깨어났습니다(웹 시뮬레이션)' : '화면이 꺼졌습니다');
     });
 
     this.root.querySelectorAll<HTMLButtonElement>('[data-screen-mode]').forEach((btn) => {
@@ -440,7 +440,7 @@ export class AppUI {
     this.root.querySelectorAll<HTMLButtonElement>('[data-wallpaper]').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.store.update({ wallpaper: btn.dataset.wallpaper as WallpaperId, screenOn: true }, true);
-        this.showToast('已同步内外屏壁纸');
+        this.showToast('내외부 화면 배경화면이 동기화되었습니다');
       });
     });
 
@@ -450,7 +450,7 @@ export class AppUI {
       const file = fileInput.files?.[0];
       if (!file) return;
       if (!file.type.startsWith('image/')) {
-        this.showToast('请选择图片文件（PNG / JPG / WebP）');
+        this.showToast('이미지 파일을 선택하세요(PNG / JPG / WebP)');
         return;
       }
       const reader = new FileReader();
@@ -465,7 +465,7 @@ export class AppUI {
             },
             true
           );
-          this.showToast('本地壁纸已同步至内外双屏');
+          this.showToast('로컬 배경화면이 내외부 두 화면에 동기화되었습니다');
         });
       };
       reader.readAsDataURL(file);
@@ -494,7 +494,7 @@ export class AppUI {
         // Keep user in control — show a subtle tip if internal & assembled!
         const meta = PART_CATALOG.find((p) => p.id === partId);
         if (meta && meta.category !== 'exterior' && meta.category !== 'display' && this.store.get().currentExplode < 0.1) {
-          this.showToast(`已选中「${meta.nameZh}」，可点击「完全拆解」清晰查看内部位置`);
+          this.showToast(`「${meta.nameZh}」이(가) 선택되었습니다. 「완전 분해」를 누르면 내부 위치를 선명하게 볼 수 있습니다`);
         }
       });
     });
@@ -503,7 +503,7 @@ export class AppUI {
     this.root.querySelector('#btn-reset-defaults')!.addEventListener('click', () => {
       this.store.resetDefaults();
       this.viewport.resetView();
-      this.showToast('已恢复本页默认配置（未清除其他站点数据）');
+      this.showToast('이 페이지의 기본 설정을 복원했습니다(다른 사이트 데이터는 지워지지 않음)');
     });
 
     // Mobile drawer controls
@@ -585,12 +585,12 @@ export class AppUI {
     // Status pill & mandatory exploded disclaimer banner
     const postureLabel =
       exPct > 0
-        ? `拆解 ${exPct}%`
+        ? `분해 ${exPct}%`
         : foldDeg <= 2
-          ? '闭合 0°'
+          ? '닫힘 0°'
           : foldDeg >= 178
-            ? '完全展开 180°'
-            : `展示折角 ${foldDeg}°`;
+            ? '완전 펼침 180°'
+            : `접힘 각도 ${foldDeg}° 보기`;
     const phaseText = st.phase === 'idle' ? postureLabel : `${PHASE_LABELS[st.phase]} · ${postureLabel}`;
     this.phaseBadgeEl.textContent = phaseText;
     this.explodeBannerEl.hidden = st.currentExplode <= 0.005;
@@ -626,12 +626,12 @@ export class AppUI {
     });
 
     this.autoFoldBtn.classList.toggle('is-active', st.autoFoldDemo);
-    this.autoFoldBtn.textContent = st.autoFoldDemo ? '暂停演示' : '自动演示';
-    this.autoFoldRailBtn.textContent = st.autoFoldDemo ? '暂停自动开合' : '自动开合';
+    this.autoFoldBtn.textContent = st.autoFoldDemo ? '시연 일시 정지' : '자동 시연';
+    this.autoFoldRailBtn.textContent = st.autoFoldDemo ? '자동 열림/닫힘 일시 정지' : '자동 열림/닫힘';
     this.turntableBtn.classList.toggle('is-active', st.autoTurntable);
-    this.turntableBtn.textContent = st.autoTurntable ? '自动转台旋转：开' : '自动转台旋转：关';
+    this.turntableBtn.textContent = st.autoTurntable ? '자동 턴테이블 회전: 켜짐' : '자동 턴테이블 회전: 꺼짐';
     this.labelsToggle.checked = st.showLabels;
-    this.screenPowerBtn.textContent = st.screenOn ? '屏幕已亮 · 点击息屏' : '屏幕已息 · 点击唤醒';
+    this.screenPowerBtn.textContent = st.screenOn ? '화면 켜짐 · 탭하면 화면 끄기' : '화면 꺼짐 · 탭하면 깨우기';
     this.dualPreviewToggle.checked = st.dualScreenPreview;
     this.brightnessSlider.value = String(Math.round(st.screenBrightness * 100));
     this.brightnessValEl.textContent = `${Math.round(st.screenBrightness * 100)}%`;
@@ -639,16 +639,16 @@ export class AppUI {
     // Live configuration summary (zero fake pricing or inventory!)
     const dimText =
       foldDeg <= 5
-        ? `${DIMS.closedWidth.toFixed(1)} × ${DIMS.closedHeight.toFixed(1)} × ${DIMS.closedDepth.toFixed(1)} mm（闭合）`
+        ? `${DIMS.closedWidth.toFixed(1)} × ${DIMS.closedHeight.toFixed(1)} × ${DIMS.closedDepth.toFixed(1)} mm(닫힘)`
         : foldDeg >= 175
-          ? `${DIMS.unfoldedWidth.toFixed(1)} × ${DIMS.unfoldedHeight.toFixed(1)} × ${DIMS.unfoldedBodyDepth.toFixed(1)} mm（展开）`
-          : `闭合 11.3 mm / 展开 5.2 mm（当前 ${foldDeg}°）`;
+          ? `${DIMS.unfoldedWidth.toFixed(1)} × ${DIMS.unfoldedHeight.toFixed(1)} × ${DIMS.unfoldedBodyDepth.toFixed(1)} mm(펼침)`
+          : `닫힘 11.3 mm / 펼침 5.2 mm(현재 ${foldDeg}°)`;
 
     this.summaryBodyEl.innerHTML = `
-      <div><dt>外观</dt><dd>${finishSpec.nameZh} (${finishSpec.nameEn})</dd></div>
-      <div><dt>容量</dt><dd>${st.storage}</dd></div>
-      <div><dt>尺寸</dt><dd>${dimText}</dd></div>
-      <div><dt>芯片/重量</dt><dd>A20 Pro · ${DIMS.weightGrams} g · IP68</dd></div>
+      <div><dt>외형</dt><dd>${finishSpec.nameZh} (${finishSpec.nameEn})</dd></div>
+      <div><dt>용량</dt><dd>${st.storage}</dd></div>
+      <div><dt>크기</dt><dd>${dimText}</dd></div>
+      <div><dt>칩/무게</dt><dd>A20 Pro · ${DIMS.weightGrams} g · IP68</dd></div>
     `;
 
     // Storage warning notice if restricted
@@ -664,9 +664,9 @@ export class AppUI {
       const meta = PART_CATALOG.find((p) => p.id === st.selectedPartId);
       if (meta) {
         const badgeCls =
-          meta.evidenceLevel === '官方确认'
+          meta.evidenceLevel === '공식 확인'
             ? 'ev-official'
-            : meta.evidenceLevel === '图片可见'
+            : meta.evidenceLevel === '사진 확인'
               ? 'ev-visual'
               : 'ev-approx';
         this.partInspectorEl.hidden = false;
@@ -677,13 +677,13 @@ export class AppUI {
               <h3 class="inspector-title">${meta.nameZh}</h3>
               <span class="inspector-en">${meta.nameEn}</span>
             </div>
-            <button type="button" class="inspector-close" id="btn-close-inspector" aria-label="取消选中">✕</button>
+            <button type="button" class="inspector-close" id="btn-close-inspector" aria-label="선택 취소">✕</button>
           </div>
           <div class="inspector-body">
-            <p><strong>真实功能：</strong>${meta.functionDesc}</p>
-            <p><strong>已确认结构：</strong>${meta.confirmedDetail}</p>
-            <p class="inspector-approx"><strong>示意说明：</strong>${meta.approximationNote}</p>
-            <p class="inspector-ref">依据来源：${meta.sourceRef}</p>
+            <p><strong>실제 기능:</strong>${meta.functionDesc}</p>
+            <p><strong>확인된 구조:</strong>${meta.confirmedDetail}</p>
+            <p class="inspector-approx"><strong>도식 설명:</strong>${meta.approximationNote}</p>
+            <p class="inspector-ref">근거 출처:${meta.sourceRef}</p>
           </div>
         `;
         this.partInspectorEl.querySelector('#btn-close-inspector')?.addEventListener('click', () => {
