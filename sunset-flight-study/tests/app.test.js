@@ -17,7 +17,7 @@ test("the film player exposes accessible scene and playback controls", () => {
   ]) {
     assert.ok(html.includes(`id="${id}"`), `${id} is present`);
   }
-  assert.match(html, /lang="zh-CN"/);
+  assert.match(html, /lang="ko"/);
   assert.match(html, /type="range"/);
   assert.match(html, /aria-label=/);
   assert.match(html, /type="module"/);

@@ -21,7 +21,7 @@ test("six named shots cover the loop without gaps or overlaps", () => {
   assert.equal(SHOTS.length, 6);
   assert.deepEqual(
     SHOTS.map((shot) => shot.title),
-    ["掠海", "追逐", "交错", "爬升", "回旋", "远航"],
+    ["해안 스치듯", "추격", "교차", "상승", "선회", "먼 항해"],
   );
   assert.equal(new Set(SHOTS.map((shot) => shot.id)).size, 6);
   SHOTS.forEach((shot, index) => {

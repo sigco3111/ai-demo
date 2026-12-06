@@ -45,7 +45,7 @@ test("reference API exposes four immutable six-second chapters covering the 24-s
   assert.equal(SHOTS.length, 4);
   assert.deepEqual(
     SHOTS.map((shot) => shot.title),
-    ["尾随", "剪刀", "回旋", "俯冲"],
+    ["추적", "가위", "선회", "급강하"],
   );
   assert.equal(new Set(SHOTS.map((shot) => shot.id)).size, 4);
   assert.ok(Object.isFrozen(SHOTS));

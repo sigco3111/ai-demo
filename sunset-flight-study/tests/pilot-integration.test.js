@@ -14,7 +14,7 @@ test("sunset exposes keyboard instructions, live position feedback and native re
   assert.match(html, /↑↓←→/);
   assert.match(html, /id="pilot-status"/);
   assert.match(html, /<button[^>]*type="button"[^>]*id="pilot-reset"/);
-  assert.match(html, /回到航线/);
+  assert.match(html, /항로로 돌아가기/);
   assert.match(css, /\.pilot-help\s*\{[^}]*display:\s*none/s);
   assert.match(
     css,
@@ -103,13 +103,13 @@ test("pilot feedback highlights accepted keys and identifies a travel boundary",
   assert.equal(elements["pilot-right"].dataset.pressed, "true");
   assert.equal(elements["pilot-left"].dataset.pressed, "false");
   assert.equal(elements["pilot-help"].dataset.boundary, "true");
-  assert.match(elements["pilot-status"].textContent, /边界/);
+  assert.match(elements["pilot-status"].textContent, /경계/);
   context.pilot.x = 2;
   runInNewContext(`${fn}; syncPilot()`, context);
-  assert.match(elements["pilot-status"].textContent, /稳定尾随/);
+  assert.match(elements["pilot-status"].textContent, /안정 추적/);
   context.player.paused = true;
   runInNewContext(`${fn}; syncPilot()`, context);
-  assert.match(elements["pilot-status"].textContent, /暂停/);
+  assert.match(elements["pilot-status"].textContent, /일시 정지/);
 });
 
 test("main camera corrections share the motion follow coefficient", () => {
