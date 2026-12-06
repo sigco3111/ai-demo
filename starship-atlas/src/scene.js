@@ -336,7 +336,7 @@ export function createViewer(container) {
   renderer.toneMappingExposure = .67
   const canvas=renderer.domElement
   canvas.style.cssText='display:block;width:100%;height:100%;touch-action:none;cursor:grab'
-  canvas.setAttribute('aria-label','可拖动旋转、双指或滚轮缩放的星舰三维模型')
+  canvas.setAttribute('aria-label','드래그로 회전하고 두 손가락 또는 휠로 확대·축소하는 스타십 3D 모델')
   container.append(canvas)
   const scene=new THREE.Scene()
   const environment=studioReflection(renderer)
