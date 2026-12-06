@@ -22,7 +22,7 @@ try{
   await page.locator('#explode-range').fill('100');await page.locator('#explode-range').dispatchEvent('input');
   await page.waitForFunction(()=>window.__ORBIT__.state.explosion===100);assert.match(await page.locator('#explode-value').innerText(),/100/);
   await page.locator('#explode-range').fill('62');await page.locator('#explode-range').dispatchEvent('input');checks.push({range:true});
-  await page.locator('[data-part="motor"]').click();assert.equal(await page.locator('#part-name').innerText(),'直驱变频电机');
+  await page.locator('[data-part="motor"]').click();assert.equal(await page.locator('#part-name').innerText(),'직결 인버터 모터');
   await page.locator('#focus-part').click();assert.equal(await page.evaluate(()=>window.__ORBIT__.state.focused),true);
   await page.locator('#reset-view').click();assert.equal(await page.evaluate(()=>window.__ORBIT__.state.focused),false);checks.push({selectionAndFocus:true});
   await page.locator('#toggle-labels').click();assert.equal(await page.locator('#toggle-labels').getAttribute('aria-pressed'),'false');await page.locator('#toggle-labels').click();
@@ -34,14 +34,14 @@ try{
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   await page.screenshot({path:'output/ORBIT-interactive-desktop.png'});
   if(process.argv.includes('--export')){
-    for(const [view,name] of [['exploded','01-爆炸图'],['cutaway','02-内部拆解图'],['assembled','03-整机外观'],['thermal','04-热泵循环']]){
+    for(const [view,name] of [['exploded','01-분해도'],['cutaway','02-내부 분해도'],['assembled','03-전체 외관'],['thermal','04-히트펌프 순환']]){
       await page.evaluate(v=>window.__ORBIT__.setView(v,{immediate:true}),view);
       const data=await page.evaluate(()=>window.__ORBIT__.exportPoster());
       const file=`output/${name}.png`;await fs.writeFile(file,Buffer.from(data.split(',')[1],'base64'));checks.push({export:file,bytes:(await fs.stat(file)).size});
     }
     await page.evaluate(()=>window.__ORBIT__.viewConnections('inlet',true));
     const rearPoster=await page.evaluate(()=>window.__ORBIT__.exportPoster());
-    await fs.writeFile('output/05-背面进排水接口.png',Buffer.from(rearPoster.split(',')[1],'base64'));checks.push({rearPortsExport:true});
+    await fs.writeFile('output/05-뒷면 급배수 연결구.png',Buffer.from(rearPoster.split(',')[1],'base64'));checks.push({rearPortsExport:true});
     await page.evaluate(()=>window.__ORBIT__.setView('assembled',{immediate:true}));
     const binary=await page.evaluate(async()=>{const {exportAnimatedModel}=await import('/src/export-model.js');const buf=await exportAnimatedModel(window.__ORBIT__.washer);let s='';const bytes=new Uint8Array(buf);for(let i=0;i<bytes.length;i+=32768)s+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(s);});
     const model=Buffer.from(binary,'base64');assert.equal(model.readUInt32LE(0),0x46546c67);assert.equal(model.readUInt32LE(4),2);

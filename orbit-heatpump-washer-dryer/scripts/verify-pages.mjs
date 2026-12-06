@@ -39,7 +39,7 @@ try {
     assert.equal(await page.locator(`[data-view="${view}"]`).getAttribute('aria-pressed'), 'true');
   }
   await page.locator('#view-connections').click();
-  for (const [part, title] of [['inlet', '冷水进水口与进水阀'], ['outlet', '排水出口与排水软管']]) {
+  for (const [part, title] of [['inlet', '냉수 급수구와 급수 밸브'], ['outlet', '배수 출구와 배수 호스']]) {
     await page.locator(`[data-part="${part}"]`).click();
     assert.equal(await page.locator('#part-name').innerText(), title);
   }
@@ -57,7 +57,7 @@ try {
   const glb = await glbResponse.body();
   assert.equal(glb.readUInt32LE(0), 0x46546c67);
   assert.equal(glb.readUInt32LE(8), glb.length);
-  const pngs = ['01-爆炸图', '02-内部拆解图', '03-整机外观', '04-热泵循环', '05-背面进排水接口'];
+  const pngs = ['01-분해도', '02-내부 분해도', '03-전체 외관', '04-히트펌프 순환', '05-뒷면 급배수 연결구'];
   for (const name of pngs) {
     const pngResponse = await page.request.get(`${url}output/${encodeURIComponent(name)}.png`);
     assert.equal(pngResponse.status(), 200);

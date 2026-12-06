@@ -80,12 +80,12 @@ function createFlows(){
 
 function createLabels(){
   const configs=[
-    ['heatpump','热泵换热模块',[.30,.26,.30],[-14,-36]],
-    ['drum','穿孔不锈钢内筒',[-.55,.37,.71],[-86,-8]],
-    ['motor','铜绕组 · 直驱电机',[.39,.49,-.06],[27,-14]],
-    ['door','复合玻璃舱门',[-.65,-.31,.1],[-104,19]],
-    ['inlet','冷水进水口 · INLET',[0,0,-.21],[20,-24]],
-    ['outlet','排水出口 · DRAIN',[0,0,-.12],[-140,27]],
+    ['heatpump','히트펌프 열교환 모듈',[.30,.26,.30],[-14,-36]],
+    ['drum','천공 스테인리스 내통',[-.55,.37,.71],[-86,-8]],
+    ['motor','구리 권선 · 직결 모터',[.39,.49,-.06],[27,-14]],
+    ['door','복합 유리 도어',[-.65,-.31,.1],[-104,19]],
+    ['inlet','냉수 급수구 · INLET',[0,0,-.21],[20,-24]],
+    ['outlet','배수 출구 · DRAIN',[0,0,-.12],[-140,27]],
   ];
   for(const [id,text,local,offset] of configs){const el=document.createElement('div');el.className='scene-label';el.textContent=text;$('labels').appendChild(el);labelEntries.push({id,el,local:new THREE.Vector3(...local),offset,part:washer.parts.find(p=>p.id===id)});}
 }
@@ -161,7 +161,7 @@ function viewConnections(id='inlet',immediate=false){
   const destination=target.clone().addScaledVector(direction,innerWidth<600?19:11.5);
   if(immediate||motionQuery.matches){camera.position.copy(destination);controls.target.copy(target);cameraTween=null;controls.update();}
   else cameraTween={start:performance.now(),from:camera.position.clone(),to:destination,fromTarget:controls.target.clone(),toTarget:target,duration:1100};
-  $('view-title').textContent='背面进排水接口';$('view-description').textContent='WATER INLET / DRAIN';
+  $('view-title').textContent='뒷면 급배수 연결구';$('view-description').textContent='WATER INLET / DRAIN';
 }
 
 function focusPart(){
@@ -170,31 +170,31 @@ function focusPart(){
   if(!relevant.group.visible){setView('exploded');}
   const center=relevant.group.getWorldPosition(new THREE.Vector3());
   const direction=camera.position.clone().sub(controls.target).normalize();
-  cameraTween={start:performance.now(),from:camera.position.clone(),to:center.clone().addScaledVector(direction,state.selected==='heatpump'?5.4:5.8),fromTarget:controls.target.clone(),toTarget:center,duration:1000};state.focused=true;toast('已聚焦部件 · 双击空白或按 Esc 返回');
+  cameraTween={start:performance.now(),from:camera.position.clone(),to:center.clone().addScaledVector(direction,state.selected==='heatpump'?5.4:5.8),fromTarget:controls.target.clone(),toTarget:center,duration:1000};state.focused=true;toast('포커스된 부품 · 빈 곳을 더블클릭하거나 Esc로 돌아가기');
 }
 
-function stopTour(){state.tour=false;$('tour-button').classList.remove('is-active');$('tour-button').querySelector('span').textContent='自动拆解';}
+function stopTour(){state.tour=false;$('tour-button').classList.remove('is-active');$('tour-button').querySelector('span').textContent='자동 분해';}
 function toggleTour(){
   if(state.tour){stopTour();return;}
-  state.tour=true;tourStart=performance.now();setView('assembled',{keepTour:true,immediate:true});resetCamera();$('tour-button').classList.add('is-active');$('tour-button').querySelector('span').textContent='暂停演示';toast('由完整机身，逐层展开精密内核');
+  state.tour=true;tourStart=performance.now();setView('assembled',{keepTour:true,immediate:true});resetCamera();$('tour-button').classList.add('is-active');$('tour-button').querySelector('span').textContent='시연 일시 정지';toast('완전한 본체에서 정밀한 내부를 층층이 펼칩니다');
 }
 
 function wireControls(){
-  const waterTools=document.createElement('nav');waterTools.className='water-tools';waterTools.setAttribute('aria-label','进排水接口');waterTools.innerHTML='<button id="view-connections" type="button">查看背面接口 <span>↻</span></button><div><button type="button" data-part="inlet">冷水进水</button><button type="button" data-part="outlet">排水出口</button></div>';
+  const waterTools=document.createElement('nav');waterTools.className='water-tools';waterTools.setAttribute('aria-label','급배수 연결구');waterTools.innerHTML='<button id="view-connections" type="button">뒷면 연결구 보기 <span>↻</span></button><div><button type="button" data-part="inlet">냉수 급수</button><button type="button" data-part="outlet">배수 출구</button></div>';
   document.body.append(waterTools);$('view-connections').addEventListener('click',()=>viewConnections());
-  const focus=document.createElement('button');focus.id='focus-part';focus.className='focus-button';focus.innerHTML='近看这一部件 <span>↗</span>';focus.addEventListener('click',focusPart);document.querySelector('.inspector').append(focus);
-  const key=document.createElement('div');key.id='thermal-key';key.className='thermal-key is-hidden';key.innerHTML='<span><i style="background:#6cbdbb"></i>湿空气 · 冷却除湿</span><span><i style="background:#e0a775"></i>干空气 · 回热送风</span><span><i style="background:#d68b60"></i>密闭冷媒回路</span><span><i style="background:#7aa6c8"></i>冷凝排水</span><small>箭流为原理示意 · 并非实际管路尺寸</small>';document.body.append(key);
+  const focus=document.createElement('button');focus.id='focus-part';focus.className='focus-button';focus.innerHTML='이 부품 가까이 보기 <span>↗</span>';focus.addEventListener('click',focusPart);document.querySelector('.inspector').append(focus);
+  const key=document.createElement('div');key.id='thermal-key';key.className='thermal-key is-hidden';key.innerHTML='<span><i style="background:#6cbdbb"></i>젖은 공기 · 냉각 제습</span><span><i style="background:#e0a775"></i>마른 공기 · 재가열 송풍</span><span><i style="background:#d68b60"></i>밀폐 냉매 회로</span><span><i style="background:#7aa6c8"></i>응축수 배수</span><small>화살표 흐름은 원리 예시이며 실제 배관 크기가 아닙니다</small>';document.body.append(key);
   document.querySelectorAll('[data-view]').forEach(el=>el.addEventListener('click',()=>setView(el.dataset.view)));
   document.querySelectorAll('[data-part]').forEach(el=>el.addEventListener('click',()=>{if(['inlet','outlet'].includes(el.dataset.part)){viewConnections(el.dataset.part);return;}stopTour();selectPart(el.dataset.part);if(state.view==='assembled'&&el.dataset.part!=='door'&&el.dataset.part!=='cabinet')setView('exploded');}));
   $('explode-range').addEventListener('input',e=>{stopTour();if(state.view!=='exploded')setView('exploded');state.target=clampExplosion(e.target.value);updateRange(state.target);});
   $('toggle-labels').addEventListener('click',()=>{state.labels=!state.labels;setPressed($('toggle-labels'),state.labels);});
   $('toggle-rotate').addEventListener('click',()=>{state.rotate=!state.rotate;controls.autoRotate=state.rotate;setPressed($('toggle-rotate'),state.rotate);});
-  $('reset-view').addEventListener('click',()=>{stopTour();resetCamera();toast('已重置观察视角');});
+  $('reset-view').addEventListener('click',()=>{stopTour();resetCamera();toast('관찰 시점을 초기화했습니다');});
   $('tour-button').addEventListener('click',toggleTour);
   $('info-button').addEventListener('click',()=>$('help-dialog').showModal());$('close-help').addEventListener('click',()=>$('help-dialog').close());
   $('help-dialog').addEventListener('click',e=>{if(e.target===$('help-dialog')){const rect=$('help-dialog').getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)$('help-dialog').close();}});
-  $('export-image').addEventListener('click',async()=>{try{toast('正在渲染 3K 精细图像…');const data=await exportPoster();const link=document.createElement('a');link.download=`ORBIT-${state.view}-3000.png`;link.href=data;link.click();toast('图像已导出 · 3000 × 2000');}catch(error){console.error(error);toast('图像导出失败，请重试');}});
-  const modelExport=document.createElement('button');modelExport.id='export-model';modelExport.className='focus-button';modelExport.textContent='下载带拆解动画的 3D 模型（GLB）';modelExport.addEventListener('click',async()=>{modelExport.disabled=true;try{const {exportAnimatedModel}=await import('./export-model.js');const binary=await exportAnimatedModel(washer);const url=URL.createObjectURL(new Blob([binary],{type:'model/gltf-binary'}));const a=document.createElement('a');a.href=url;a.download='ORBIT-heatpump-animated.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('3D 模型已导出 · 含拆解动画');}catch(error){console.error(error);toast('模型导出失败，请重试');}finally{modelExport.disabled=false;}});document.querySelector('.dialog-disclaimer').after(modelExport);
+  $('export-image').addEventListener('click',async()=>{try{toast('3K 고해상도 이미지를 렌더링하는 중…');const data=await exportPoster();const link=document.createElement('a');link.download=`ORBIT-${state.view}-3000.png`;link.href=data;link.click();toast('이미지 내보내기 완료 · 3000 × 2000');}catch(error){console.error(error);toast('이미지 내보내기에 실패했어요. 다시 시도해 주세요');}});
+  const modelExport=document.createElement('button');modelExport.id='export-model';modelExport.className='focus-button';modelExport.textContent='분해 애니메이션이 포함된 3D 모델(GLB) 다운로드';modelExport.addEventListener('click',async()=>{modelExport.disabled=true;try{const {exportAnimatedModel}=await import('./export-model.js');const binary=await exportAnimatedModel(washer);const url=URL.createObjectURL(new Blob([binary],{type:'model/gltf-binary'}));const a=document.createElement('a');a.href=url;a.download='ORBIT-heatpump-animated.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);toast('3D 모델 내보내기 완료 · 분해 애니메이션 포함');}catch(error){console.error(error);toast('모델 내보내기에 실패했어요. 다시 시도해 주세요');}finally{modelExport.disabled=false;}});document.querySelector('.dialog-disclaimer').after(modelExport);
   let down;
   renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};cameraTween=null;});
   renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return;const hit=pick(e);if(hit)selectPart(hit);});
@@ -226,7 +226,7 @@ function resize(){
 function renderFrame(time){
   requestAnimationFrame(renderFrame);const dt=Math.min(.05,(time-lastTime)/1000||.016);lastTime=time;frameCount++;
   if(document.hidden)return;
-  if(state.tour){const elapsed=(time-tourStart)/1000;if(elapsed<1.7)state.target=0;else if(elapsed<9.7){state.target=easeInOut(Math.min(1,(elapsed-1.7)/8))*100;state.view='exploded';setPressed(document.querySelector('[data-view="assembled"]'),false);setPressed(document.querySelector('[data-view="exploded"]'),true);$('view-title').textContent='逐层展开';$('view-description').textContent='ANATOMY IN MOTION';}else if(elapsed>11.5){stopTour();state.target=62;toast('拆解完成 · 点击任意部件继续探索');}}
+  if(state.tour){const elapsed=(time-tourStart)/1000;if(elapsed<1.7)state.target=0;else if(elapsed<9.7){state.target=easeInOut(Math.min(1,(elapsed-1.7)/8))*100;state.view='exploded';setPressed(document.querySelector('[data-view="assembled"]'),false);setPressed(document.querySelector('[data-view="exploded"]'),true);$('view-title').textContent='층층이 펼치기';$('view-description').textContent='ANATOMY IN MOTION';}else if(elapsed>11.5){stopTour();state.target=62;toast('분해 완료 · 아무 부품이나 클릭해 계속 탐색하세요');}}
   if(Math.abs(state.explosion-state.target)>.015){updateExplosion(motionQuery.matches?state.target:THREE.MathUtils.damp(state.explosion,state.target,4.4,dt));updateRange(state.explosion);}
   else if(state.explosion!==state.target){updateExplosion(state.target);updateRange(state.target);}
   if(cameraTween){const t=Math.min(1,(time-cameraTween.start)/cameraTween.duration),v=easeInOut(t);camera.position.lerpVectors(cameraTween.from,cameraTween.to,v);controls.target.lerpVectors(cameraTween.fromTarget,cameraTween.toTarget,v);if(t===1)cameraTween=null;}
@@ -245,18 +245,18 @@ export async function exportPoster(width=3000,height=2000){
   ctx.drawImage(renderer.domElement,0,0);const unit=width/1500;
   ctx.fillStyle='#ecece4';ctx.font=`500 ${27*unit}px Segoe UI`;ctx.fillText('ORBIT',56*unit,59*unit);ctx.fillStyle='#829093';ctx.font=`${8*unit}px Segoe UI`;ctx.fillText('F O R M   &   F U N C T I O N',57*unit,79*unit);
   ctx.fillStyle='#c5aa88';ctx.font=`${10*unit}px Segoe UI`;ctx.fillText('HEAT PUMP / WASHER–DRYER',56*unit,124*unit);
-  ctx.fillStyle='#e3e5df';ctx.font=`300 ${34*unit}px Microsoft YaHei`;ctx.fillText(state.rearView?'背面进排水接口':viewState(state.view).title,55*unit,175*unit);
-  ctx.fillStyle='#768487';ctx.font=`${11*unit}px Microsoft YaHei`;ctx.fillText('热泵式洗烘一体机 · 精密结构研究',57*unit,202*unit);
+  ctx.fillStyle='#e3e5df';ctx.font=`300 ${34*unit}px Microsoft YaHei`;ctx.fillText(state.rearView?'뒷면 급배수 연결구':viewState(state.view).title,55*unit,175*unit);
+  ctx.fillStyle='#768487';ctx.font=`${11*unit}px Microsoft YaHei`;ctx.fillText('히트펌프 세탁건조 일체형 · 정밀 구조 연구',57*unit,202*unit);
   if(state.view==='thermal'){
-    const legend=[['#6cbdbb','湿空气 / 冷却除湿'],['#e0a775','干空气 / 回热送风'],['#d68b60','独立密闭冷媒回路'],['#7aa6c8','冷凝水 / 排水支路']];
+    const legend=[['#6cbdbb','젖은 공기 / 냉각 제습'],['#e0a775','마른 공기 / 재가열 송풍'],['#d68b60','독립 밀폐 냉매 회로'],['#7aa6c8','응축수 / 배수 배관']];
     legend.forEach(([color,text],i)=>{const y=(244+i*22)*unit;ctx.fillStyle=color;ctx.beginPath();ctx.arc(60*unit,y-3*unit,2.5*unit,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9caeab';ctx.font=`${10*unit}px Microsoft YaHei`;ctx.fillText(text,72*unit,y);});
   }
   if(state.view!=='assembled'||state.rearView){
-    const labels=state.rearView?[['inlet','11 / 冷水进水口 · 内置进水阀',false,.27],['outlet','12 / 排水出口 · 外接波纹软管',true,.72]]:[['door','01 / 复合玻璃舱门',true,.71],['drum','03 / 不锈钢洗涤内筒',true,.52],['control','08 / 智能控制组件',true,.34],['motor','04 / 同轴直驱电机',false,.44],['heatpump','07 / 压缩机 · 双换热器',false,.23],['pump','09 / 过滤与排水组件',true,.85],['inlet','11 / 冷水进水口与进水阀',false,.34],['outlet','12 / 排水出口与外排软管',false,.75]];
+    const labels=state.rearView?[['inlet','11 / 냉수 급수구 · 내장 급수 밸브',false,.27],['outlet','12 / 배수 출구 · 외부 주름 호스',true,.72]]:[['door','01 / 복합 유리 도어',true,.71],['drum','03 / 스테인리스 세탁 내통',true,.52],['control','08 / 스마트 제어 어셈블리',true,.34],['motor','04 / 동축 직결 모터',false,.44],['heatpump','07 / 압축기 · 이중 열교환기',false,.23],['pump','09 / 필터와 배수 어셈블리',true,.85],['inlet','11 / 냉수 급수구와 급수 밸브',false,.34],['outlet','12 / 배수 출구와 외부 배출 호스',false,.75]];
     for(const [id,name,left,vertical] of labels){const part=washer.parts.find(p=>p.id===id);if(!part.group.visible)continue;const p=part.group.getWorldPosition(new THREE.Vector3()).project(camera);let x=(p.x*.5+.5)*width,y=(-p.y*.5+.5)*height;const endX=width*(left?.225:.80),endY=height*vertical;ctx.strokeStyle='#ab9b8180';ctx.lineWidth=unit*.6;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(endX,endY);ctx.lineTo(endX+(left?-108:108)*unit,endY);ctx.stroke();ctx.fillStyle='#c0b59f';ctx.beginPath();ctx.arc(x,y,2.2*unit,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b8c0b8';ctx.textAlign=left?'right':'left';ctx.font=`${11*unit}px Microsoft YaHei`;ctx.fillText(name,endX+(left?-5:5)*unit,endY-9*unit);ctx.textAlign='left';}
   }
   ctx.strokeStyle='#75808040';ctx.lineWidth=unit*.5;ctx.beginPath();ctx.moveTo(56*unit,height-64*unit);ctx.lineTo(width-56*unit,height-64*unit);ctx.stroke();
-  ctx.fillStyle='#748387';ctx.font=`${9*unit}px Microsoft YaHei`;ctx.fillText('结构与管路为概念示意 · 非特定品牌产品 · 非拆机维修指引',56*unit,height-39*unit);ctx.textAlign='right';ctx.fillText('ORBIT     /     DESIGN ENGINEERING     /     001',width-56*unit,height-39*unit);
+  ctx.fillStyle='#748387';ctx.font=`${9*unit}px Microsoft YaHei`;ctx.fillText('구조와 배관은 컨셉트 예시 · 특정 브랜드 제품 아님 · 분해 정비 안내 아님',56*unit,height-39*unit);ctx.textAlign='right';ctx.fillText('ORBIT     /     DESIGN ENGINEERING     /     001',width-56*unit,height-39*unit);
   camera.copy(oldCamera);renderer.setPixelRatio(oldPixelRatio);renderer.setSize(oldSize.x,oldSize.y,false);composer.setPixelRatio(oldPixelRatio);composer.setSize(oldSize.x,oldSize.y);guideLines.visible=oldLines;composer.render();
   return canvas.toDataURL('image/png');
 }
@@ -265,13 +265,13 @@ async function init(){
   try{
     scene=new THREE.Scene();scene.background=new THREE.Color('#192126');scene.fog=new THREE.FogExp2('#192126',.035);
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;renderer.outputColorSpace=THREE.SRGBColorSpace;
-    renderer.domElement.setAttribute('aria-label','热泵洗烘一体机三维模型；拖动旋转，滚轮缩放，点击选择部件');renderer.domElement.tabIndex=0;$('scene-container').appendChild(renderer.domElement);
+    renderer.domElement.setAttribute('aria-label','히트펌프 세탁건조 일체형 3D 모델. 드래그로 회전하고 휠로 확대·축소하며, 클릭으로 부품을 선택하세요');renderer.domElement.tabIndex=0;$('scene-container').appendChild(renderer.domElement);
     camera=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.1,100);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.minDistance=4;controls.maxDistance=24;controls.minPolarAngle=.3;controls.maxPolarAngle=Math.PI*.49;controls.enablePan=true;controls.autoRotateSpeed=.7;controls.target.copy(defaultTarget);
     washer=createWasher();scene.add(washer.root);createLighting();createStage();createFlows();createPostprocessing();createLabels();wireControls();resize();selectPart('heatpump',false);setView('exploded',{immediate:true});
     window.addEventListener('resize',resize);
-    renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('图形上下文已中断，请刷新页面恢复');});
+    renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('그래픽 컨텍스트가 끊어졌어요. 페이지를 새로 고쳐 복구하세요');});
     window.__ORBIT__={state,scene,camera,washer,renderer,composer,controls,setView,selectPart,exportPoster,resetCamera,viewConnections,ready:true};
     await renderer.compileAsync(scene,camera);composer.render();$('loading').classList.add('is-hidden');requestAnimationFrame(renderFrame);
-  }catch(error){console.error(error);$('loading').innerHTML='<div class="loading-wordmark">ORBIT</div><p>三维视图未能加载<br>请使用支持 WebGL 2 的新版浏览器并启用硬件加速。</p>';window.__ORBIT_ERROR__=error.message;}
+  }catch(error){console.error(error);$('loading').innerHTML='<div class="loading-wordmark">ORBIT</div><p>3D 뷰를 불러오지 못했어요<br>WebGL 2를 지원하는 최신 브라우저에서 하드웨어 가속을 켜 주세요.</p>';window.__ORBIT_ERROR__=error.message;}
 }
 init();
