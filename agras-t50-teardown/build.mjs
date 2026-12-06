@@ -23,14 +23,14 @@ const licenses = [
 ].map(([label, file]) => label + '\n' + fs.readFileSync(file, 'utf8')).join('\n\n');
 
 const html = fs.readFileSync(bundled, 'utf8')
-  .replace('<html lang="en">', '<html lang="zh-CN">')
+  .replace('<html lang="en">', '<html lang="ko">')
   .replace(`<title>${name}</title>`, [
-    '<title>DJI AGRAS T50 · 农业无人机 3D 拆解与飞行</title>',
-    '<meta name="description" content="从左侧索引拆解大疆 T50 农业无人机，观看起飞、前进、喷洒和降落的 3D 动画。">',
+    '<title>DJI AGRAS T50 · 농업 드론 3D 분해와 비행</title>',
+    '<meta name="description" content="왼쪽 색인으로 DJI T50 농업 드론을 분해하고, 이륙·전진·살포·착륙 3D 애니메이션을 감상하세요.">',
     '<meta name="theme-color" content="#f3f6f6">',
     '<link rel="icon" href="data:,">',
   ].join('\n'))
   .replace('</head>', '<!-- Third-party licenses\n' + licenses.replaceAll('--', '—') + '\n-->\n</head>');
 fs.mkdirSync(path.join(directory, 'dist'), {recursive: true});
 fs.writeFileSync(path.join(directory, 'dist', 'index.html'), html);
-console.log('dist/index.html · ' + (Buffer.byteLength(html) / 1024).toFixed(0) + ' KB · 离线单文件');
+console.log('dist/index.html · ' + (Buffer.byteLength(html) / 1024).toFixed(0) + ' KB · 오프라인 단일 파일');
